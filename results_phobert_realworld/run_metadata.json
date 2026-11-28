@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-11-26T15:00:53+0700",
+  "environment": {
+    "OS": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.14",
+    "torch": "2.14.1+cpu",
+    "transformers": "5.20.2",
+    "device": "CPU",
+    "random_seed": 42
+  },
+  "model": {
+    "checkpoint_path": "results_phobert/models/phobert_runs/checkpoint-30",
+    "weights_sha256": "b3956c04e56b642416e92580099a09e22b864da81b7929fc3274f6d4bdf7d0c1",
+    "base_model": "vinai/phobert-base-v2",
+    "num_labels": 2,
+    "id2label": {
+      "0": "NO_SCHEDULE_CONTENT",
+      "1": "HAS_SCHEDULE_CONTENT"
+    },
+    "max_length": 128,
+    "word_segmentation": "pyvi.ViTokenizer"
+  },
+  "evaluation_protocol": {
+    "skill": "skills/phobert-schedule-test/SKILL.md",
+    "batch_size": 1,
+    "threshold": 0.2,
+    "pilot_mode": false
+  }
+}

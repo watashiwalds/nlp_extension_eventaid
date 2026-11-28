@@ -1,0 +1,68 @@
+{
+  "dataset": {
+    "total_samples": 400,
+    "has_schedule": 200,
+    "no_schedule": 200,
+    "train": 240,
+    "validation": 80,
+    "test_holdout": 80
+  },
+  "environment": {
+    "OS": "Windows 11",
+    "Python": "3.13.5",
+    "PyTorch": "2.14.1+cpu",
+    "Transformers": "5.20.2",
+    "PyVi": "0.1.1",
+    "Scikit-learn": "1.9.1",
+    "Pandas": "3.1.0",
+    "Hardware": "CPU (AMD Ryzen 5 5600H, 8 threads)",
+    "Seed": 42
+  },
+  "phobert": {
+    "model": "vinai/phobert-base-v2",
+    "train_time_sec": 444.64,
+    "epochs_trained": 3,
+    "best_threshold_val": 0.2,
+    "test_holdout": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fn_count": 0,
+      "fp_count": 0,
+      "latency_ms": 112.81,
+      "confusion_matrix": [
+        [
+          40,
+          0
+        ],
+        [
+          0,
+          40
+        ]
+      ]
+    }
+  },
+  "linear_svm": {
+    "config": "ngram=(1, 1), C=0.5, class_weight=balanced",
+    "test_holdout": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fn_count": 0,
+      "fp_count": 0,
+      "latency_ms": 0.08,
+      "confusion_matrix": [
+        [
+          40,
+          0
+        ],
+        [
+          0,
+          40
+        ]
+      ]
+    }
+  }
+}

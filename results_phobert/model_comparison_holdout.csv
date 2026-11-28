@@ -1,0 +1,5 @@
+﻿Model,Accuracy,Precision,Recall,F1,Latency (ms),FN (Missed),FP (Extra)
+TF-IDF + Multinomial Naive Bayes,1.0,1.0,1.0,1.0,0.47248125192709267,0,0
+TF-IDF + Logistic Regression,1.0,1.0,1.0,1.0,0.12586749799083918,0,0
+"TF-IDF + Linear SVM (ngram=(1, 1), C=0.5, cw=balanced)",1.0,1.0,1.0,1.0,0.08032375189941376,0,0
+"PhoBERT (vinai/phobert-base-v2, Thresh=0.20)",1.0,1.0,1.0,1.0,112.80906999891158,0,0

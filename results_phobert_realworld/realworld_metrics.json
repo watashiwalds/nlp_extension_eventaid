@@ -1,0 +1,157 @@
+{
+  "dataset": {
+    "input_file": "phobert_public_web_candidates_all_reviewed.xlsx",
+    "total_rows": 60,
+    "valid_rows": 60,
+    "excluded_rows": 0,
+    "positive_ground_truth": 29,
+    "negative_ground_truth": 31,
+    "is_pilot": false
+  },
+  "threshold": {
+    "value": 0.2,
+    "provenance": "Frozen at 0.20 from seed-experiment validation set optimal recall/F1 search. No tuning on holdout."
+  },
+  "metrics": {
+    "accuracy": 0.8666666666666667,
+    "precision": 0.7837837837837838,
+    "recall": 1.0,
+    "f1": 0.8787878787878788,
+    "tp": 29,
+    "tn": 23,
+    "fp": 8,
+    "fn": 0
+  },
+  "latency": {
+    "mean_ms": 334.3556450214237,
+    "p95_ms": 896.6745500685643,
+    "unit": "milliseconds_per_sample"
+  },
+  "bootstrap_95_ci": {
+    "n_resamples": 2000,
+    "f1_ci": [
+      0.7837544065804936,
+      0.9552238805970149
+    ],
+    "recall_ci": [
+      1.0,
+      1.0
+    ]
+  },
+  "category_breakdown": {
+    "cancel": {
+      "count": 1,
+      "status": "count_only (<5 samples)"
+    },
+    "ceremony": {
+      "count": 1,
+      "status": "count_only (<5 samples)"
+    },
+    "conference": {
+      "count": 7,
+      "accuracy": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "status": "reported"
+    },
+    "deadline": {
+      "count": 3,
+      "status": "count_only (<5 samples)"
+    },
+    "exam": {
+      "count": 11,
+      "accuracy": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "status": "reported"
+    },
+    "faq": {
+      "count": 7,
+      "accuracy": 0.8571428571428571,
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "status": "reported"
+    },
+    "form": {
+      "count": 1,
+      "status": "count_only (<5 samples)"
+    },
+    "general_ad": {
+      "count": 1,
+      "status": "count_only (<5 samples)"
+    },
+    "guide": {
+      "count": 12,
+      "accuracy": 1.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "status": "reported"
+    },
+    "holiday": {
+      "count": 1,
+      "status": "count_only (<5 samples)"
+    },
+    "job_fair": {
+      "count": 1,
+      "status": "count_only (<5 samples)"
+    },
+    "library_rule": {
+      "count": 1,
+      "status": "count_only (<5 samples)"
+    },
+    "meeting": {
+      "count": 1,
+      "status": "count_only (<5 samples)"
+    },
+    "navigation": {
+      "count": 1,
+      "status": "count_only (<5 samples)"
+    },
+    "past_event": {
+      "count": 3,
+      "status": "count_only (<5 samples)"
+    },
+    "regulation": {
+      "count": 1,
+      "status": "count_only (<5 samples)"
+    },
+    "reschedule": {
+      "count": 1,
+      "status": "count_only (<5 samples)"
+    },
+    "security_policy": {
+      "count": 1,
+      "status": "count_only (<5 samples)"
+    },
+    "terms": {
+      "count": 1,
+      "status": "count_only (<5 samples)"
+    },
+    "training": {
+      "count": 1,
+      "status": "count_only (<5 samples)"
+    },
+    "web_ui": {
+      "count": 1,
+      "status": "count_only (<5 samples)"
+    },
+    "webinar": {
+      "count": 1,
+      "status": "count_only (<5 samples)"
+    },
+    "workshop": {
+      "count": 1,
+      "status": "count_only (<5 samples)"
+    }
+  },
+  "decision_rule_evaluation": {
+    "false_negative_count": 0,
+    "screen_safe": true,
+    "recommended_extension_mode": "report",
+    "rationale": "Zero false negatives achieved on public-web pilot, but pilot size (N=30 < 50) requires keeping extension default as 'report' until larger multi-source holdout and end-to-end integration test are completed."
+  }
+}

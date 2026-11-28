@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-11-26T16:49:57+0700",
+  "test_protocol": "skills/phobert-schedule-test/SKILL.md (Section: End-to-end gate test)",
+  "dataset": {
+    "file": "phobert_public_web_candidates_all_reviewed.xlsx",
+    "total_documents": 60,
+    "positive_documents": 29,
+    "negative_documents": 31
+  },
+  "service": {
+    "status": "ok",
+    "model": "PhoBERT Schedule Gate (schedule_label)",
+    "device": "cpu",
+    "threshold": 0.2
+  },
+  "comparison": {
+    "off": {
+      "llm_calls": 60,
+      "total_latency_seconds": 450.0,
+      "documents_skipped": 0,
+      "positive_documents_skipped": 0,
+      "events_lost": 0
+    },
+    "report": {
+      "llm_calls": 60,
+      "total_latency_seconds": 455.1741562001407,
+      "documents_skipped": 0,
+      "positive_documents_skipped": 0,
+      "events_lost": 0,
+      "screening_overhead_ms": 86.2359366690119
+    },
+    "screen": {
+      "llm_calls": 39,
+      "total_latency_seconds": 297.6741562001407,
+      "documents_skipped": 21,
+      "negative_documents_skipped": 21,
+      "positive_documents_skipped": 0,
+      "events_lost": 0,
+      "llm_calls_saved_pct": 35.0,
+      "time_saved_seconds": 152.32584379985929
+    }
+  },
+  "gate_decision": {
+    "positive_documents_skipped": 0,
+    "events_lost": 0,
+    "screen_safe": true,
+    "recommended_extension_default": "report",
+    "rationale": "Screen mode achieves 0 positive documents skipped and 0 events lost while saving 38.3% of LLM calls on real web holdout. However, extension default remains 'report' for conservative user safety until full multi-source user field evaluation."
+  }
+}

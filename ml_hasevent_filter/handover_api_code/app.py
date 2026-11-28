@@ -14,18 +14,33 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer
 # ============================================================
 # 1. CẤU HÌNH
 # ============================================================
+import json
+
 BASE_DIR = Path(__file__).resolve().parent
 
-MODEL_DIR = Path(
-    os.getenv(
-        "MODEL_DIR",
-        str(BASE_DIR / "models" / "phobert_task_classifier_final")
-    )
-)
+# Đọc cấu hình từ model_config.json nếu có
+CONFIG_FILE = BASE_DIR / "model_config.json"
+MODEL_CONFIG = {}
+if CONFIG_FILE.exists():
+    try:
+        with open(CONFIG_FILE, "r", encoding="utf-8") as f:
+            MODEL_CONFIG = json.load(f)
+    except Exception as e:
+        print(f"Warning: Không đọc được {CONFIG_FILE}: {e}")
 
-MAX_LENGTH = 128
-TASK_THRESHOLD = 0.50
-REVIEW_THRESHOLD = 0.65
+default_rel_path = MODEL_CONFIG.get("model_path", "./models/phobert_schedule_classifier_final")
+default_model_dir = (BASE_DIR / default_rel_path).resolve()
+if not default_model_dir.exists():
+    # Fallback sang đường dẫn cũ nếu chưa đổi
+    fallback_dir = (BASE_DIR / "models" / "phobert_task_classifier_final").resolve()
+    if fallback_dir.exists():
+        default_model_dir = fallback_dir
+
+MODEL_DIR = Path(os.getenv("MODEL_DIR", str(default_model_dir)))
+
+MAX_LENGTH = int(MODEL_CONFIG.get("max_length", 128))
+TASK_THRESHOLD = float(os.getenv("TASK_THRESHOLD", str(MODEL_CONFIG.get("task_threshold", 0.20))))
+REVIEW_THRESHOLD = float(os.getenv("REVIEW_THRESHOLD", str(MODEL_CONFIG.get("review_threshold", 0.65))))
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -36,12 +51,12 @@ DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 if not MODEL_DIR.exists():
     raise FileNotFoundError(
         f"Không tìm thấy model tại: {MODEL_DIR}\n"
-        "Hãy copy folder phobert_task_classifier_final vào "
+        "Hãy đảm bảo checkpoint đã được xuất vào "
         "handover_api_code/models/ hoặc thiết lập biến môi trường MODEL_DIR."
     )
 
-tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR, use_fast=False)
-model = AutoModelForSequenceClassification.from_pretrained(MODEL_DIR)
+tokenizer = AutoTokenizer.from_pretrained(str(MODEL_DIR), use_fast=False, local_files_only=True)
+model = AutoModelForSequenceClassification.from_pretrained(str(MODEL_DIR), local_files_only=True)
 
 model.to(DEVICE)
 model.eval()
@@ -156,8 +171,9 @@ def du_doan_xac_suat_task(cau: str) -> float:
 def health_check():
     return {
         "status": "ok",
-        "model": "PhoBERT TASK/NON_TASK",
-        "device": str(DEVICE)
+        "model": "PhoBERT Schedule Gate (schedule_label)",
+        "device": str(DEVICE),
+        "threshold": TASK_THRESHOLD
     }
 
 

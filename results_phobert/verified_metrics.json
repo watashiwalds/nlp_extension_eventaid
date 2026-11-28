@@ -1,0 +1,225 @@
+{
+  "config_log": {
+    "OS": "Windows-11-10.0.26200-SP0",
+    "Python_version": "3.13.5",
+    "Processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "Machine": "AMD64",
+    "Logical_CPUs (os.cpu_count)": 8,
+    "Torch_threads (torch.get_num_threads)": 4,
+    "Torch_interop_threads (torch.get_num_interop_threads)": 4,
+    "CUDA_available": false,
+    "Random_seed": 42,
+    "Package_versions": {
+      "torch": "2.14.1+cpu",
+      "transformers": "5.20.2",
+      "pyvi": "0.1.1",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.0"
+    }
+  },
+  "crosstab_task_vs_schedule": {
+    "NON_TASK_NO_SCHEDULE": 110,
+    "NON_TASK_HAS_SCHEDULE": 150,
+    "TASK_NO_SCHEDULE": 90,
+    "TASK_HAS_SCHEDULE": 50,
+    "TOTAL": 400
+  },
+  "early_stopping": {
+    "configured_max_epochs": 5,
+    "total_configured_steps": 150,
+    "steps_per_epoch": 30,
+    "actual_completed_steps": 90,
+    "actual_completed_epochs": 3,
+    "early_stopping_patience": 2,
+    "metric_for_best_model": "f1_schedule",
+    "checkpoint_epoch_1 (step 30)": {
+      "eval_f1_schedule": 1.0,
+      "eval_loss": 0.0852,
+      "is_best": true
+    },
+    "checkpoint_epoch_2 (step 60)": {
+      "eval_f1_schedule": 1.0,
+      "eval_loss": 0.0194,
+      "improvement_over_1.0": false,
+      "patience_counter": 1
+    },
+    "checkpoint_epoch_3 (step 90)": {
+      "eval_f1_schedule": 1.0,
+      "eval_loss": 0.0118,
+      "improvement_over_1.0": false,
+      "patience_counter": 2,
+      "action": "EARLY_STOPPING_HALT"
+    },
+    "model_loaded_at_end": "checkpoint-30 (best model at epoch 1)"
+  },
+  "validation_threshold_search": [
+    {
+      "threshold": 0.1,
+      "accuracy": 0.825,
+      "precision": 0.7407,
+      "recall": 1.0,
+      "f1": 0.8511,
+      "fn": 0,
+      "fp": 14
+    },
+    {
+      "threshold": 0.2,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0
+    },
+    {
+      "threshold": 0.3,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0
+    },
+    {
+      "threshold": 0.4,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0
+    },
+    {
+      "threshold": 0.8,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0
+    },
+    {
+      "threshold": 0.9,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0
+    }
+  ],
+  "selected_threshold_from_validation": 0.2,
+  "test_holdout_results": {
+    "n_samples": 80,
+    "n_pos": 40,
+    "n_neg": 40,
+    "PhoBERT": {
+      "model_name": "vinai/phobert-base-v2",
+      "threshold": 0.2,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "bootstrap_95ci": {
+        "Accuracy_mean": 1.0,
+        "Accuracy_95CI": [
+          1.0,
+          1.0
+        ],
+        "Precision_mean": 1.0,
+        "Precision_95CI": [
+          1.0,
+          1.0
+        ],
+        "Recall_mean": 1.0,
+        "Recall_95CI": [
+          1.0,
+          1.0
+        ],
+        "F1_mean": 1.0,
+        "F1_95CI": [
+          1.0,
+          1.0
+        ]
+      },
+      "latency_ms_per_sample": 112.81,
+      "false_negatives": 0,
+      "false_positives": 0
+    },
+    "Linear_SVM": {
+      "config": "ngram=(1, 1), C=0.5, class_weight=balanced",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "bootstrap_95ci": {
+        "Accuracy_mean": 1.0,
+        "Accuracy_95CI": [
+          1.0,
+          1.0
+        ],
+        "Precision_mean": 1.0,
+        "Precision_95CI": [
+          1.0,
+          1.0
+        ],
+        "Recall_mean": 1.0,
+        "Recall_95CI": [
+          1.0,
+          1.0
+        ],
+        "F1_mean": 1.0,
+        "F1_95CI": [
+          1.0,
+          1.0
+        ]
+      },
+      "latency_ms_per_sample": 0.08,
+      "false_negatives": 0,
+      "false_positives": 0
+    },
+    "Multinomial_NB": {
+      "config": "ngram=(1, 2), alpha=0.5, sublinear_tf=True",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms_per_sample": 0.47
+    },
+    "Logistic_Regression": {
+      "config": "ngram=(1, 2), C=2.0, class_weight=balanced",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms_per_sample": 0.13
+    }
+  }
+}
