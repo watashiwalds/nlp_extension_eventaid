@@ -19,8 +19,15 @@ export async function captureTab(tabId: number): Promise<CapturePayload> {
   return payload;
 }
 
-export async function activeTabId(): Promise<number | null> {
+export async function activeTab(): Promise<chrome.tabs.Tab | null> {
   const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+  if (tab && !tab.url?.startsWith('chrome-extension://')) return tab;
+  const [normalTab] = await chrome.tabs.query({ active: true, windowType: 'normal' }).catch(() => []);
+  return normalTab ?? tab ?? null;
+}
+
+export async function activeTabId(): Promise<number | null> {
+  const tab = await activeTab();
   return tab?.id ?? null;
 }
 

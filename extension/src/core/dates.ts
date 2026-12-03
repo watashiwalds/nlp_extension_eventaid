@@ -223,6 +223,17 @@ export function daysFromToday(value: string, now: Date = new Date()): number | n
   return Math.round((startOfDay(date) - startOfDay(now)) / DAY_MS);
 }
 
+/** Nhãn khoảng cách ngày thuần túy (không kèm giờ), dùng cho thẻ 3 cột. */
+export function relativeDayLabel(value: string, now: Date = new Date()): string {
+  const days = daysFromToday(value, now);
+  if (days === null) return 'Chưa xác định';
+  if (days === 0) return 'Hôm nay';
+  if (days === 1) return 'Ngày mai';
+  if (days === -1) return 'Hôm qua';
+  if (days > 1) return `Còn ${days} ngày`;
+  return `Đã qua ${Math.abs(days)} ngày`;
+}
+
 /** Nhãn tương đối: "Hôm nay · 09:00", "Còn 3 ngày", "Đã qua 2 ngày". */
 export function relativeLabel(value: string, now: Date = new Date()): string {
   const days = daysFromToday(value, now);

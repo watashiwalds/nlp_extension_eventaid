@@ -65,9 +65,12 @@ export interface DedupInput {
   startValue: string | null;
   /** `YYYY-MM-DD` khi chỉ biết ngày; dùng thay `startValue` để so trùng. */
   startDate?: string | null;
+  /** ID sự kiện đã có trong DB (nếu có) để truy vết chính xác bản ghi trùng. */
+  eventId?: string;
 }
 
 export interface DedupResult {
   kept: EventCandidate[];
   duplicates: EventCandidate[];
+  duplicateMatchedEventIds?: string[];
 }

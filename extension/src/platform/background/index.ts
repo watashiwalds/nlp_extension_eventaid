@@ -33,9 +33,24 @@ import {
   showDoneNotification,
   showFailureNotification,
 } from './notifications';
+import { OVERDUE_ALARM_NAME, checkOverdueEvents } from './overdue';
 
 // Phải đăng ký ở top-level để Chrome đánh thức SW khi người dùng bấm notification.
 registerNotificationHandlers();
+
+function ensureOverdueAlarm(): void {
+  try {
+    chrome.alarms?.create(OVERDUE_ALARM_NAME, { periodInMinutes: 1 });
+  } catch {
+    // ignore
+  }
+}
+
+chrome.alarms?.onAlarm?.addListener((alarm) => {
+  if (alarm.name === OVERDUE_ALARM_NAME) {
+    void checkOverdueEvents();
+  }
+});
 
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : 'Đã xảy ra lỗi không xác định.';
@@ -69,7 +84,7 @@ function clearActionHint(): void {
 }
 
 chrome.runtime.onInstalled.addListener(() => {
-  void chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: false }).catch((error: unknown) => {
+  void chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch((error: unknown) => {
     console.warn('[background] Không đặt được hành vi side panel', error);
   });
   void chrome.storage.session.remove(PENDING_CAPTURE_KEY);
@@ -78,11 +93,24 @@ chrome.runtime.onInstalled.addListener(() => {
   void chrome.notifications.clear(EXTRACTION_NOTIFICATION_ID).catch(() => undefined);
   void closeOffscreenDocument().catch(() => undefined);
   registerContextMenus();
+  ensureOverdueAlarm();
+  void checkOverdueEvents();
 });
 
 chrome.runtime.onStartup.addListener(() => {
+  void chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => undefined);
   void chrome.storage.session.remove(PENDING_CAPTURE_KEY);
   registerContextMenus();
+  ensureOverdueAlarm();
+  void checkOverdueEvents();
+});
+
+chrome.action?.onClicked?.addListener((tab) => {
+  if (tab?.id !== undefined) {
+    void chrome.sidePanel.open({ tabId: tab.id }).catch((error: unknown) => {
+      console.warn('[background] Không mở được side panel từ action click', error);
+    });
+  }
 });
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
@@ -95,6 +123,7 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
   const pending: PendingCapture = {
     mode: isSelection ? 'selection' : 'page',
     ...(isSelection ? { selectionText: info.selectionText ?? '' } : {}),
+    autoExtract: true,
     requestedAt: Date.now(),
   };
 
@@ -238,6 +267,12 @@ async function handleProgress(message: Extract<RuntimeMessage, { type: 'JOB_PROG
   );
 }
 
+async function isSidePanelOpen(): Promise<boolean> {
+  if (!chrome.runtime.getContexts) return false;
+  const contexts = await chrome.runtime.getContexts({ contextTypes: ['SIDE_PANEL'] }).catch(() => []);
+  return contexts.length > 0;
+}
+
 async function handleDone(message: Extract<RuntimeMessage, { type: 'JOB_DONE' }>): Promise<void> {
   if (!beginFinish()) return;
   let done: ExtractionJob | null = null;
@@ -258,7 +293,7 @@ async function handleDone(message: Extract<RuntimeMessage, { type: 'JOB_DONE' }>
   } finally {
     endFinish();
   }
-  if (done) await showDoneNotification(done);
+  if (done && !(await isSidePanelOpen())) await showDoneNotification(done);
 }
 
 async function handleFailed(message: Extract<RuntimeMessage, { type: 'JOB_FAILED' }>): Promise<void> {
@@ -283,7 +318,7 @@ async function handleFailed(message: Extract<RuntimeMessage, { type: 'JOB_FAILED
   } finally {
     endFinish();
   }
-  if (failed) await showFailureNotification(failed);
+  if (failed && !(await isSidePanelOpen())) await showFailureNotification(failed);
 }
 
 async function handleCancelled(

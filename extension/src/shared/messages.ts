@@ -61,7 +61,10 @@ export const RuntimeMessageSchema = z.union([
     jobId: z.string().min(1),
     candidateCount: z.number().int().nonnegative(),
     savedCount: z.number().int().nonnegative(),
+    eventIds: z.array(z.string()).default([]),
+    savedEventIds: z.array(z.string()).default([]),
     duplicateCount: z.number().int().nonnegative(),
+    duplicateEventIds: z.array(z.string()).default([]),
     chunkCount: z.number().int().nonnegative(),
     truncated: z.boolean(),
     /** Bộ trường sàng lọc — mặc định để message cũ vẫn parse được. */
@@ -114,12 +117,13 @@ export interface PendingCapture {
   mode?: 'page' | 'selection';
   /** Vùng chọn do context menu lưu, dự phòng khi selection trên trang đã mất. */
   selectionText?: string;
+  autoExtract?: boolean;
   requestedAt: number;
 }
 
 /** Cờ mở side panel đúng tab sau khi bấm notification. */
 export interface PendingOpen {
   tab: 'events';
-  status?: EventStatus;
+  status?: EventStatus | 'overdue';
   requestedAt: number;
 }

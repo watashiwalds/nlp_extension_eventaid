@@ -34,9 +34,9 @@ export const LABEL_TEXT: Record<Label, string> = {
 };
 
 export const STATUS_TEXT: Record<EventStatus, string> = {
-  nhap: 'Nháp',
-  dang_theo_doi: 'Đang theo dõi',
-  hoan_thanh: 'Hoàn thành',
+  nhap: 'Chưa lưu',
+  dang_theo_doi: 'Chưa hoàn thành',
+  hoan_thanh: 'Đã hoàn thành',
   huy: 'Đã huỷ',
 };
 
@@ -73,6 +73,7 @@ export const UNCERTAIN_TEXT: Record<string, string> = {
   ngay_khong_khop: 'Ngày không khớp với nguồn',
   /** Prompt v5: suy đoán CÓ GẮN CỜ — giá trị điền được nhưng phải soát khi duyệt. */
   nam_suy_doan: 'Năm suy đoán từ ngữ cảnh (ngày hiện tại)',
+  ngay_suy_doan: 'Ngày suy đoán từ ngữ cảnh (tháng/năm hiện tại)',
   gio_suy_doan: 'Giờ suy đoán từ cách nói mơ hồ',
 };
 
@@ -119,18 +120,18 @@ export const FILTER_MODE_TEXT: Record<FilterMode, string> = {
 
 export const FILTER_DECISION_TEXT: Record<FilterDecision, string> = {
   has_event: 'Có nội dung đáng trích',
-  no_event: 'Không thấy nội dung công việc',
+  no_event: 'Không thấy nội dung lịch trình',
   uncertain: 'Chưa đủ chắc để bỏ qua',
 };
 
 /** Ghi chú fail-open: dịch vụ lọc lỗi/timeout nhưng job vẫn chạy tiếp với toàn văn. */
-export const FILTER_FAIL_OPEN_NOTE = 'Sàng lọc không phản hồi — đã trích xuất toàn bộ';
+export const FILTER_FAIL_OPEN_NOTE = 'Kiểm tra nhanh không phản hồi — đã gửi thẳng cho AI';
 
-/** Trạng thái job khi bước sàng lọc kết luận chắc chắn không có nội dung công việc. */
-export const FILTER_SKIPPED_STAGE = 'Bước sàng lọc cho thấy không có nội dung công việc.';
+/** Trạng thái job khi bước sàng lọc kết luận chắc chắn không có nội dung lịch trình. */
+export const FILTER_SKIPPED_STAGE = 'Bước kiểm tra nhanh cho thấy không có nội dung lịch trình.';
 
 /** Chế độ `report` kết luận `no_event` nhưng vẫn gửi toàn văn cho LLM. */
-export const FILTER_REPORT_NOTE = 'Chế độ chỉ báo cáo nên vẫn trích xuất toàn bộ.';
+export const FILTER_REPORT_NOTE = 'Chế độ phân tích: vẫn gửi toàn văn cho AI.';
 
 /** Kết luận khi tài liệu rỗng hoặc quá ngắn để kết luận. */
-export const FILTER_EMPTY_NOTE = 'Sàng lọc không thấy nội dung công việc nào. Bạn có thể trích xuất toàn bộ.';
+export const FILTER_EMPTY_NOTE = 'Kiểm tra nhanh không thấy nội dung lịch trình nào. Bạn vẫn có thể phân tích toàn bộ nếu cần.';

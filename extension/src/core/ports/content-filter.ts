@@ -22,6 +22,8 @@ export interface FilterAnalysis {
   needsReview: boolean;
   evidence: FilterSentenceAnalysis[];
   totalSentences: number;
+  /** Số câu thực sự được mô hình chấm điểm (loại trừ câu xã giao thuần túy). */
+  scoredSentences?: number;
   latencyMs: number;
 }
 

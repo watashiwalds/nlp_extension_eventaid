@@ -36,7 +36,6 @@ export function snapshotPage(): PageSnapshot {
     'canvas',
     'iframe',
     'nav',
-    'header',
     'footer',
     'aside',
     '[role="navigation"]',
@@ -49,12 +48,28 @@ export function snapshotPage(): PageSnapshot {
   const APP_SHELL_SELECTOR =
     '#app, #root, #__next, #___gatsby, [data-reactroot], [ng-version], [data-v-app]';
 
+  const isNavHeader = (header: Element): boolean => {
+    const role = header.getAttribute('role');
+    if (role === 'banner' || role === 'navigation') return true;
+    if (header.querySelector('nav, [role="navigation"], [role="banner"]')) return true;
+    const links = header.querySelectorAll('a');
+    const text = (header.textContent ?? '').trim();
+    if (text.length === 0) return true;
+    let linkTextLen = 0;
+    for (const a of links) linkTextLen += (a.textContent ?? '').trim().length;
+    if (links.length >= 2 && (linkTextLen / text.length > 0.4 || text.length < 50)) return true;
+    return false;
+  };
+
   const textOf = (node: Element | null): string =>
     (node?.textContent ?? '').replace(/\s+/g, ' ').trim();
 
   const cleanClone = (source: Element): Element => {
     const clone = source.cloneNode(true) as Element;
     for (const noisy of clone.querySelectorAll(NOISE_SELECTOR)) noisy.remove();
+    for (const h of clone.querySelectorAll('header')) {
+      if (isNavHeader(h)) h.remove();
+    }
     return clone;
   };
 
@@ -70,6 +85,15 @@ export function snapshotPage(): PageSnapshot {
   }
 
   let cleaned = cleanClone(root);
+  if (root !== document.body) {
+    // Giữ header bài viết đứng trước <main> hoặc ngoài root (ISSUE-CAP-02).
+    const outsideHeaders = Array.from(document.querySelectorAll('header')).filter(
+      (h) => !root?.contains(h) && !isNavHeader(h),
+    );
+    for (const h of outsideHeaders) {
+      cleaned.insertBefore(cleanClone(h), cleaned.firstChild);
+    }
+  }
   let text = textOf(cleaned);
 
   // Trang có <main> rỗng (SPA chưa render) nhưng body còn nội dung: dùng body đã lọc.

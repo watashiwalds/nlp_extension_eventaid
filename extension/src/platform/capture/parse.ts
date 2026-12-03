@@ -43,6 +43,65 @@ export interface ParseOptions {
   forceRaw?: boolean;
 }
 
+/** Giữ ranh giới ô (' | ') và hàng ('\n') của bảng dữ liệu để tránh dính chữ (ISSUE-CAP-01). */
+function formatTables(doc: Document): void {
+  for (const table of doc.querySelectorAll('table')) {
+    for (const tr of table.querySelectorAll('tr')) {
+      const cells = Array.from(tr.querySelectorAll('th, td'));
+      for (const [idx, cell] of cells.entries()) {
+        const trimmed = (cell.textContent ?? '').trim();
+        cell.textContent = trimmed + (idx < cells.length - 1 ? ' | ' : '\n');
+      }
+    }
+  }
+}
+
+function isNavHeader(header: Element): boolean {
+  const role = header.getAttribute('role');
+  if (role === 'banner' || role === 'navigation') return true;
+  if (header.querySelector('nav, [role="navigation"], [role="banner"]')) return true;
+  const links = header.querySelectorAll('a');
+  const text = (header.textContent ?? '').trim();
+  if (text.length === 0) return true;
+  let linkTextLen = 0;
+  for (const a of links) linkTextLen += (a.textContent ?? '').trim().length;
+  if (links.length >= 2 && (linkTextLen / text.length > 0.4 || text.length < 50)) return true;
+  return false;
+}
+
+/** Chuyển <header> nội dung thành <div> (và đưa vào <main>/<article> nếu nằm ngoài) để Readability không lột bỏ mốc ngày/tiêu đề (ISSUE-CAP-02). */
+function preserveContentHeaders(doc: Document): void {
+  const mainContainer = doc.querySelector('main, article');
+  for (const h of doc.querySelectorAll('header')) {
+    if (isNavHeader(h)) {
+      h.remove();
+    } else {
+      const div = doc.createElement('div');
+      div.className = 'content-header';
+      div.innerHTML = h.innerHTML;
+      if (mainContainer && !mainContainer.contains(h)) {
+        h.remove();
+        mainContainer.prepend(div);
+      } else {
+        h.replaceWith(div);
+      }
+    }
+  }
+}
+
+/** Ghép tiêu đề với nội dung bài viết khi Readability bóc h1 ra làm title (ISSUE-CAP-02). */
+function combineTitleAndContent(title: string, content: string): string {
+  const t = title.trim();
+  const c = content.trim();
+  if (!t) return c;
+  if (!c) return t;
+  const firstLine = c.split('\n')[0]?.trim() ?? '';
+  if (firstLine.toLowerCase() === t.toLowerCase() || c.toLowerCase().startsWith(t.toLowerCase())) {
+    return c;
+  }
+  return `${t}\n\n${c}`;
+}
+
 /**
  * Chuẩn hoá nội dung trang: ưu tiên Readability, thất bại thì rơi về DOM thô.
  * Vùng bôi đen được ưu tiên hơn Readability (theo AGENTS.md §4).
@@ -65,6 +124,9 @@ export function parseCapture(payload: CapturePayload, options: ParseOptions = {}
   }
 
   const dom = new DOMParser().parseFromString(payload.html, 'text/html');
+  formatTables(dom);
+  preserveContentHeaders(dom);
+
   let text = '';
   let title = payload.title;
   let usedFallback = true;
@@ -74,8 +136,8 @@ export function parseCapture(payload: CapturePayload, options: ParseOptions = {}
       const article = new Readability(dom, { charThreshold: MIN_ARTICLE_CHARS }).parse();
       const content = article?.textContent?.trim() ?? '';
       if (content.length >= MIN_ARTICLE_CHARS) {
-        text = content;
         title = article?.title || payload.title;
+        text = combineTitleAndContent(title, content);
         usedFallback = false;
       }
     } catch (error) {
@@ -84,7 +146,8 @@ export function parseCapture(payload: CapturePayload, options: ParseOptions = {}
   }
 
   if (usedFallback) {
-    text = dom.body?.textContent ?? '';
+    const rawContent = dom.body?.textContent ?? '';
+    text = combineTitleAndContent(title, rawContent);
   }
 
   return {

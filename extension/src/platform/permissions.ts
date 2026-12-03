@@ -84,3 +84,48 @@ export async function removeHostPermission(origin: string): Promise<boolean> {
     return false;
   }
 }
+
+let allHttpsGranted = false;
+let activeTabHasAccess = true;
+
+/**
+ * Cập nhật trước trạng thái quyền đọc tab hiện tại để khi người dùng bấm
+ * nút trong Side Panel có thể gọi `chrome.permissions.request` đồng bộ
+ * (trước mọi `await`), giữ nguyên user gesture của cú click.
+ */
+export async function refreshTabReadState(): Promise<void> {
+  const api = permissionsApi();
+  if (api && typeof api.contains === 'function') {
+    allHttpsGranted = await api.contains({ origins: ['https://*/*'] }).catch(() => false);
+  }
+  if (typeof chrome !== 'undefined' && chrome.tabs?.query) {
+    let [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true }).catch(() => []);
+    if (tab?.url?.startsWith('chrome-extension://')) {
+      const [normalTab] = await chrome.tabs.query({ active: true, windowType: 'normal' }).catch(() => []);
+      if (normalTab) tab = normalTab;
+    }
+    activeTabHasAccess = Boolean(tab?.url);
+  }
+}
+
+/**
+ * Gọi ĐỒNG BỘ ngay trong click handler của Side Panel trước mọi `await`.
+ * Nếu tab hiện tại chưa có quyền `activeTab` (do chuyển từ tab khác sang) và chưa có
+ * quyền HTTPS tuỳ chọn, xin quyền ngay để người dùng không phải chuột phải từng tab.
+ */
+export function requestWebReadPermissionIfNeeded(): Promise<boolean> {
+  if (allHttpsGranted || activeTabHasAccess) return Promise.resolve(true);
+  const api = permissionsApi();
+  if (!api || typeof api.request !== 'function') return Promise.resolve(false);
+  try {
+    return api.request({ origins: ['https://*/*'] }).then(
+      (granted) => {
+        if (granted) allHttpsGranted = true;
+        return granted;
+      },
+      () => false,
+    );
+  } catch {
+    return Promise.resolve(false);
+  }
+}

@@ -195,11 +195,10 @@ export type FilterDecision = z.infer<typeof FilterDecisionSchema>;
 export const DEFAULT_FILTER_ENDPOINT = 'http://127.0.0.1:8081';
 
 /**
- * Chế độ mặc định. Giữ `report` (an toàn) cho tới khi F3 đo xong và chứng minh
- * **0 tài liệu dương bị bỏ sót** (kế hoạch §11.4, §12.4); chỉ khi đó mới đổi sang
- * `screen` để bước sàng lọc thực sự bỏ qua lần gọi LLM.
+ * Chế độ sàng lọc theo Slice F. Theo kết quả benchmark Chương 5 (Kịch bản 2),
+ * mặc định bật 'screen' với PhoBERT (8081) để sàng lọc trước khi gọi LLM.
  */
-export const DEFAULT_FILTER_MODE: FilterMode = 'report';
+export const DEFAULT_FILTER_MODE: FilterMode = 'screen';
 
 /** Cấu hình bước sàng lọc PhoBERT cục bộ — đọc lên phải validate bằng Zod. */
 export const FilterSettingsSchema = z.object({
@@ -236,8 +235,14 @@ export const ExtractionJobSchema = z.object({
   candidateCount: z.number().int().nonnegative(),
   /** Số sự kiện nháp đã ghi DB (đã trừ trùng). */
   savedCount: z.number().int().nonnegative().default(0),
+  /** Danh sách ID các sự kiện vừa được tạo trong lần chạy này. */
+  eventIds: z.array(z.string()).default([]),
+  /** Danh sách ID các sự kiện đã lưu trong đúng lượt chạy này (alias cho QA/tests). */
+  savedEventIds: z.array(z.string()).optional(),
   /** Số candidate bị bỏ vì trùng. */
   duplicateCount: z.number().int().nonnegative().default(0),
+  /** Danh sách ID sự kiện đã có khớp với các candidate bị bỏ trùng. */
+  duplicateEventIds: z.array(z.string()).optional(),
   /** Tài liệu dài hơn giới hạn nên chỉ xử lý phần đầu. */
   truncated: z.boolean().default(false),
   /** Bước sàng lọc đã chạy và có kết quả dùng được cho toàn tài liệu. */

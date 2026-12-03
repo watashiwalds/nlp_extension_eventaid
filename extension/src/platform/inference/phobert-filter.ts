@@ -24,17 +24,29 @@ const EvidenceSchema = z.object({
   task_confidence: z.number().min(0).max(1),
 });
 
-const AnalyzeResponseSchema = z.object({
-  has_task: z.boolean(),
-  confidence: z.number().min(0).max(1),
-  needs_review: z.boolean(),
-  evidence: z.array(EvidenceSchema),
-  total_sentences: z.number().int().nonnegative(),
-});
+const AnalyzeResponseSchema = z
+  .object({
+    has_task: z.boolean(),
+    confidence: z.number().min(0).max(1),
+    needs_review: z.boolean(),
+    evidence: z.array(EvidenceSchema),
+    total_sentences: z.number().int().nonnegative(),
+    scored_sentences: z.number().int().nonnegative().optional(),
+  })
+  .refine(
+    (data) =>
+      data.scored_sentences === undefined ||
+      data.scored_sentences <= data.total_sentences,
+    {
+      message: 'scored_sentences không được vượt quá total_sentences.',
+      path: ['scored_sentences'],
+    },
+  );
 
 const HealthResponseSchema = z.object({
   status: z.string().optional(),
   device: z.string().optional(),
+  error: z.string().optional(),
 });
 
 export interface PhobertFilterOptions {
@@ -60,11 +72,14 @@ export class PhobertTaskFilter implements ContentFilter {
       const response = await this.request('/health', { method: 'GET' }, FILTER_HEALTH_TIMEOUT_MS);
       if (response.ok) {
         const parsed = HealthResponseSchema.safeParse(await response.json().catch(() => null));
+        if (parsed.success && parsed.data.status === 'error') {
+          return { ok: false, reason: parsed.data.error || 'Dịch vụ sàng lọc báo lỗi mô hình.' };
+        }
         const device = parsed.success ? parsed.data.device?.trim() : undefined;
         return device ? { ok: true, device } : { ok: true };
       }
       if (response.status === 503) {
-        return { ok: false, reason: 'Dịch vụ sàng lọc đang tải model, hãy thử lại sau ít phút.' };
+        return { ok: false, reason: 'Dịch vụ sàng lọc đang tải model hoặc checkpoint không hợp lệ.' };
       }
       return { ok: false, reason: `Dịch vụ sàng lọc trả mã ${response.status}.` };
     } catch (error) {
@@ -112,6 +127,7 @@ export class PhobertTaskFilter implements ContentFilter {
         taskConfidence: item.task_confidence,
       })),
       totalSentences: data.total_sentences,
+      scoredSentences: data.scored_sentences,
       latencyMs: Date.now() - started,
     };
   }

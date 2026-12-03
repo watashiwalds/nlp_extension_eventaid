@@ -77,6 +77,19 @@ function textOf(event: Event): string {
   return quote || event.summary.join(' ');
 }
 
+export function isSummaryRedundant(title: string, summaryLine: string): boolean {
+  const t = normalizeTitleKey(title);
+  const s = normalizeTitleKey(summaryLine);
+  if (!t || !s) return false;
+  if (t === s || s.includes(t) || t.includes(s)) return true;
+  const tokT = tokens(title);
+  const tokS = tokens(summaryLine);
+  if (tokT.size === 0 || tokS.size === 0) return false;
+  let shared = 0;
+  for (const w of tokS) if (tokT.has(w)) shared++;
+  return shared / tokS.size > 0.75 || jaccard(tokT, tokS) > 0.75;
+}
+
 export function duplicateSuggestionKey(a: string, b: string): string {
   return [a, b].sort().join('|');
 }

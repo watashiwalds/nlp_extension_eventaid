@@ -40,7 +40,10 @@ export interface ExtractionJobDeps {
 export interface ExtractionJobResult {
   candidateCount: number;
   savedCount: number;
+  eventIds: string[];
+  savedEventIds: string[];
   duplicateCount: number;
+  duplicateEventIds: string[];
   chunkCount: number;
   truncated: boolean;
   filterApplied: boolean;
@@ -212,7 +215,10 @@ export async function runExtractionJob(
     return {
       candidateCount: 0,
       savedCount: 0,
+      eventIds: [],
+      savedEventIds: [],
       duplicateCount: 0,
+      duplicateEventIds: [],
       chunkCount: 0,
       truncated: false,
       ...filterFields(report),
@@ -252,9 +258,12 @@ export async function runExtractionJob(
     });
   }
 
+  const savedEventIds: string[] = [];
   for (const { candidate, run } of outcome.items) {
     if (signal?.aborted) throw new Error('Đã huỷ trích xuất.');
-    await deps.saveEvent(candidateToEvent(candidate, { document, run }, now));
+    const event = candidateToEvent(candidate, { document, run }, now);
+    await deps.saveEvent(event);
+    savedEventIds.push(event.id);
   }
   if (signal?.aborted) throw new Error('Đã huỷ trích xuất.');
 
@@ -264,7 +273,10 @@ export async function runExtractionJob(
   return {
     candidateCount,
     savedCount: outcome.items.length,
+    eventIds: savedEventIds,
+    savedEventIds,
     duplicateCount: outcome.duplicates.length,
+    duplicateEventIds: outcome.duplicateEventIds ?? [],
     chunkCount: outcome.chunkCount,
     truncated: outcome.truncated,
     ...filterFields(report, reportNote),

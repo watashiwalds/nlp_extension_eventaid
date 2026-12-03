@@ -69,7 +69,10 @@ describe('events', () => {
     expect(event.validation.uncertain).not.toContain('chua_ro_thoi_diem');
     expect(event.validation.uncertain).not.toContain('chua_ro_ket_thuc');
     expect(eventTiming(event, NOW)).toBe('upcoming');
-    expect(upcomingEvents([event], NOW).map((item) => item.id)).toEqual([event.id]);
+    // Theo Phase 1.1: sự kiện nháp không nằm trong upcomingEvents; chỉ dang_theo_doi mới được vào Lịch sắp tới
+    expect(upcomingEvents([event], NOW).map((item) => item.id)).toEqual([]);
+    const tracked = setEventStatus(event, 'dang_theo_doi', NOW);
+    expect(upcomingEvents([tracked], NOW).map((item) => item.id)).toEqual([tracked.id]);
   });
 
   it('chỉ cho phép chuyển trạng thái hợp lệ', () => {

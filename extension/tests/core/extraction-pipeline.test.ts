@@ -82,7 +82,7 @@ describe('pipeline trích xuất', () => {
       runId: outcome.runId,
       provider: 'mock',
       model: 'mock-v1',
-      promptVersion: 'v5',
+      promptVersion: 'v6',
       chunkIndex: 0,
       chunkCount: 1,
     });

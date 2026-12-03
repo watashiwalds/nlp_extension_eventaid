@@ -10,12 +10,16 @@ export type MockFilterResponse = FilterAnalysis | Error;
 
 /** Kết quả "không có việc" mặc định: 10 câu, chắc chắn 95%. */
 export function mockAnalysis(overrides: Partial<FilterAnalysis> = {}): FilterAnalysis {
+  const totalSentences = overrides.totalSentences ?? 10;
+  const scoredSentences =
+    'scoredSentences' in overrides ? overrides.scoredSentences : totalSentences;
   return {
     hasTask: false,
     confidence: 0.95,
     needsReview: false,
     evidence: [],
-    totalSentences: 10,
+    totalSentences,
+    scoredSentences,
     latencyMs: 0,
     ...overrides,
   };

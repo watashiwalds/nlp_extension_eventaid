@@ -5,6 +5,7 @@ import {
   normalizeDateTime,
   normalizeEvent,
 } from '../../src/core/extraction/normalize';
+import { buildSystemPrompt } from '../../src/core/extraction/prompt';
 import { RawEventSchema } from '../../src/core/extraction/schema';
 import { MOCK_EXTRACTION } from '../../src/core/extraction/mock-provider';
 import { makeEvent, updateEvent } from '../../src/core/events';
@@ -324,5 +325,145 @@ describe('events với origin', () => {
     const edited = updateEvent(llmEvent, input({ title: 'Họp nhóm (sửa)' }), NOW);
     expect(edited.origin).toBe('llm');
     expect(edited.extractionMeta?.runId).toBe('run_1');
+  });
+});
+
+describe('xử lý hạn nộp / deadline là một MỐC ("trước ngày X")', () => {
+  const NOV_30 = new Date(2026, 10, 30, 20, 26, 0); // 2026-11-30 20:26
+
+  it('nộp trước 01/12/2026 (chỉ có ngày, model đặt ở end) → giữ đúng 1 mốc 01/12/2026, thiếu giờ', () => {
+    const candidate = normalizeEvent(
+      raw({
+        title: 'Nộp bài',
+        start: null,
+        end: '2026-12-01',
+        startRaw: '',
+        endRaw: 'trước 1/12/2026',
+        quote: 'Hãy nộp bài trước 1/12/2026.',
+      }),
+      {
+        now: NOV_30,
+        timezone: 'Asia/Ho_Chi_Minh',
+        sourceText: 'Hãy nộp bài trước 1/12/2026.',
+      },
+    );
+    expect(candidate.start.date).toBe('2026-12-01');
+    expect(candidate.start.value).toBeNull();
+    expect(candidate.end).toBeNull();
+    expect(candidate.uncertain).toContain('gio_chua_ro');
+    expect(candidate.uncertain).not.toContain('ngay_khong_khop');
+  });
+
+  it('nộp trước 17:00 ngày 01/12 (model đặt start=hiện tại, end=17:00 01/12) → giữ 1 mốc 17:00 01/12', () => {
+    const candidate = normalizeEvent(
+      raw({
+        title: 'Nộp báo cáo',
+        start: '2026-11-30T20:26',
+        end: '2026-12-01T17:00',
+        startRaw: 'hiện tại',
+        endRaw: 'trước 17:00 ngày 1/12/2026',
+        quote: 'Nộp báo cáo trước 17:00 ngày 1/12/2026.',
+      }),
+      {
+        now: NOV_30,
+        timezone: 'Asia/Ho_Chi_Minh',
+        sourceText: 'Nộp báo cáo trước 17:00 ngày 1/12/2026.',
+      },
+    );
+    expect(candidate.start.value).toBe('2026-12-01T17:00');
+    expect(candidate.end).toBeNull();
+    expect(candidate.uncertain).not.toContain('ngay_khong_khop');
+  });
+
+  it('nộp trước 17:00 hôm nay khi quét lúc 20:26 → giữ mốc 17:00, không đảo start/end', () => {
+    const candidate = normalizeEvent(
+      raw({
+        title: 'Nộp bài tập',
+        start: '2026-11-30T20:26',
+        end: '2026-11-30T17:00',
+        startRaw: 'hiện tại',
+        endRaw: 'trước 17:00 ngày 30/11/2026',
+        quote: 'Nộp bài tập trước 17:00 ngày 30/11/2026.',
+      }),
+      {
+        now: NOV_30,
+        timezone: 'Asia/Ho_Chi_Minh',
+        sourceText: 'Nộp bài tập trước 17:00 ngày 30/11/2026.',
+      },
+    );
+    expect(candidate.start.value).toBe('2026-11-30T17:00');
+    expect(candidate.end).toBeNull();
+  });
+
+  it('nhận diện ngày kiểu Google Classroom ("Đến hạn 13:00 6 thg 4") khi suy năm ngữ cảnh', () => {
+    const candidate = normalizeEvent(
+      raw({
+        title: 'Nộp bài tập và chữa bài',
+        start: '2026-04-06T13:00',
+        end: null,
+        startRaw: 'Đến hạn 13:00 6 thg 4',
+        endRaw: '',
+        uncertain: ['nam_suy_doan'],
+        quote: 'Đến hạn 13:00 6 thg 4',
+      }),
+      {
+        now: NOV_30,
+        timezone: 'Asia/Ho_Chi_Minh',
+        sourceText: 'Homework Day 10 - Lớp học\nĐến hạn 13:00 6 thg 4\nNộp bài tập và chữa bài',
+      },
+    );
+    expect(candidate.start.value).toBe('2026-04-06T13:00');
+    expect(candidate.uncertain).toContain('nam_suy_doan');
+    expect(candidate.uncertain).not.toContain('nam_chua_ro');
+  });
+
+  it('cắt T00:00 giả khi nguồn không nói nửa đêm → trả về date-only + gio_chua_ro', () => {
+    const out = normalizeDateTime(
+      '2026-12-12T00:00:00',
+      'trước ngày 12/12/2026',
+      'Asia/Ho_Chi_Minh',
+      'Báo bug trước ngày 12/12/2026',
+      2026,
+    );
+    expect(out.ref.value).toBeNull();
+    expect(out.ref.date).toBe('2026-12-12');
+    expect(out.uncertain).toContain('gio_chua_ro');
+  });
+
+  it('giữ 00:00 khi nguồn có từ khóa nửa đêm / 00:00', () => {
+    const out = normalizeDateTime(
+      '2026-12-12T00:00:00',
+      '00:00 ngày 12/12/2026',
+      'Asia/Ho_Chi_Minh',
+      'Bảo trì từ 00:00 ngày 12/12/2026',
+      2026,
+    );
+    expect(out.ref.value).toBe('2026-12-12T00:00');
+    expect(out.ref.date).toBeNull();
+  });
+
+  it('nhận diện ngày chỉ nêu số ngày ("trước ngày 12") kèm cờ ngay_suy_doan', () => {
+    const out = normalizeDateTime(
+      '2026-12-12T00:00',
+      'trước ngày 12',
+      'Asia/Ho_Chi_Minh',
+      'Báo bug trước ngày 12 để kịp release.',
+      2026,
+    );
+    expect(out.ref.value).toBeNull();
+    expect(out.ref.date).toBe('2026-12-12');
+    expect(out.uncertain).toContain('ngay_suy_doan');
+    expect(out.uncertain).toContain('gio_chua_ro');
+  });
+
+  it('buildSystemPrompt chèn sẵn lịch tham chiếu 14 ngày tới', () => {
+    const sys = buildSystemPrompt({
+      now: new Date(2026, 11, 3, 19, 0, 0),
+      timezone: 'Asia/Ho_Chi_Minh',
+      document: { title: 'Test', sourceUrl: '' },
+    });
+    expect(sys).toContain('Lịch tham chiếu (14 ngày tới):');
+    expect(sys).toContain('Mai = 2026-12-04 (Thứ sáu)');
+    expect(sys).toContain('Thứ 3 tuần sau / Thứ ba tuần tới = 2026-12-08');
   });
 });

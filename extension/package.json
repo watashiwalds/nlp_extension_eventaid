@@ -11,6 +11,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:ui-ux": "npx tsx tools/ui-ux-eval/run-ui-ux-eval.ts && cd .. && tar -a -c -f ui-ux-review.zip -C extension/reports/ui-ux .",
     "icons": "node scripts/make-icons.mjs"
   },
   "dependencies": {
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "@crxjs/vite-plugin": "^3.0.0",
+    "@playwright/test": "^1.65.1",
     "@types/chrome": "^0.3.5",
     "eslint": "^9.39.5",
     "fake-indexeddb": "^6.2.6",

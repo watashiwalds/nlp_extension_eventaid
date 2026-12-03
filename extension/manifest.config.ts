@@ -3,15 +3,16 @@ import pkg from './package.json';
 
 export default defineManifest({
   manifest_version: 3,
-  name: 'Lịch trình cá nhân (demo)',
+  name: 'EventAid – Trích xuất lịch trình',
   description:
-    'Đọc nội dung trang web, trích sự kiện lịch trình bằng mô hình cục bộ hoặc endpoint bạn chọn. Dữ liệu lưu cục bộ.',
+    'Đọc thông báo, trích sự kiện lịch trình bằng AI cục bộ hoặc dịch vụ bạn chọn. Dữ liệu sự kiện lưu an toàn trên máy.',
   version: pkg.version,
   minimum_chrome_version: '120',
   permissions: [
     'activeTab',
     'scripting',
     'storage',
+    'alarms',
     'offscreen',
     'notifications',
     'sidePanel',
@@ -19,11 +20,13 @@ export default defineManifest({
   ],
   host_permissions: [
     'http://127.0.0.1:8080/*',
-    /* Dịch vụ sàng lọc PhoBERT cục bộ: 8081 là mặc định hiện tại, 8000 là alias. */
+    /* Dịch vụ sàng lọc cục bộ: PhoBERT (8081 mặc định, 8000 alias) và TF-IDF + Naive Bayes (8082). */
     'http://127.0.0.1:8081/*',
     'http://localhost:8081/*',
     'http://127.0.0.1:8000/*',
     'http://localhost:8000/*',
+    'http://127.0.0.1:8082/*',
+    'http://localhost:8082/*',
   ],
   /*
    * Quyền host cho endpoint ngoài chỉ được xin lúc chạy, trong thao tác của người dùng.
@@ -32,8 +35,7 @@ export default defineManifest({
    */
   optional_host_permissions: ['https://*/*', 'http://localhost:8080/*', 'http://[::1]:8080/*'],
   action: {
-    default_title: 'Lịch trình cá nhân',
-    default_popup: 'src/ui/popup.html',
+    default_title: 'EventAid – Tìm lịch trình',
     default_icon: {
       16: 'icons/icon16.png',
       48: 'icons/icon48.png',
@@ -54,6 +56,6 @@ export default defineManifest({
   },
   content_security_policy: {
     extension_pages:
-      "script-src 'self'; object-src 'self'; connect-src http://127.0.0.1:8080 http://localhost:8080 http://[::1]:8080 http://127.0.0.1:8081 http://localhost:8081 http://127.0.0.1:8000 http://localhost:8000 https://*",
+      "script-src 'self'; object-src 'self'; connect-src http://127.0.0.1:8080 http://localhost:8080 http://[::1]:8080 http://127.0.0.1:8081 http://localhost:8081 http://127.0.0.1:8000 http://localhost:8000 http://127.0.0.1:8082 http://localhost:8082 https://*",
   },
 });

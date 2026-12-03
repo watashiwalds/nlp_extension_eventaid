@@ -94,8 +94,26 @@ export function aggregateDecision(
   if (succeeded.some((entry) => entry.analysis.hasTask)) return 'has_event';
   if (succeeded.length !== windows.length) return 'uncertain';
 
-  const totalSentences = succeeded.reduce((sum, entry) => sum + entry.analysis.totalSentences, 0);
-  if (totalSentences < settings.minSentencesToSkip) return 'uncertain';
+  // Với tài liệu được đánh giá là âm tính (không có TASK):
+  // Phải có số câu thực sự được chấm điểm (scoredSentences) và quan hệ phải hợp lệ: 0 <= scoredSentences <= totalSentences.
+  // 1. Nếu thiếu scoredSentences (API đời cũ): không được điền total_sentences để đủ điều kiện bỏ qua.
+  //    Phản hồi thiếu số câu thực sự được chấm buộc phải coi là chưa đủ bằng chứng -> trả về 'uncertain'.
+  // 2. Nếu scoredSentences sai quan hệ (< 0 hoặc > totalSentences): không đủ bằng chứng tin cậy -> trả về 'uncertain'.
+  for (const entry of succeeded) {
+    const scored = entry.analysis.scoredSentences;
+    if (scored === undefined || scored === null) {
+      return 'uncertain';
+    }
+    if (scored < 0 || scored > entry.analysis.totalSentences) {
+      return 'uncertain';
+    }
+  }
+
+  const totalScored = succeeded.reduce(
+    (sum, entry) => sum + (entry.analysis.scoredSentences ?? 0),
+    0,
+  );
+  if (totalScored < settings.minSentencesToSkip) return 'uncertain';
 
   const weakest = Math.min(...succeeded.map((entry) => entry.analysis.confidence));
   return weakest >= settings.skipConfidence ? 'no_event' : 'uncertain';

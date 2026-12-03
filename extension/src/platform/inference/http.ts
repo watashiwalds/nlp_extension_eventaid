@@ -73,11 +73,20 @@ export function firstModelId(data: ModelsBody | null): string | null {
  * một cách mù quáng có thể chọn nhầm `gemini-embedding-*`.
  */
 export function firstChatModelId(data: ModelsBody | null): string | null {
+  const valid: string[] = [];
   for (const candidate of modelCandidates(data)) {
     const id = normalizeModelId(candidate);
-    if (id && !NON_CHAT_MODEL.test(id)) return id;
+    if (id && !NON_CHAT_MODEL.test(id)) valid.push(id);
   }
-  return null;
+  if (valid.length === 0) return null;
+
+  // Gemini /models thường liệt kê bản cũ (gemini-2.5-flash) trước bản mới (gemini-3.8-flash),
+  // trong khi Google chặn 2.5 cho key mới → ưu tiên chọn Gemini 3.x mới nhất nếu có.
+  const preferredGemini =
+    valid.find((id) => /^gemini-3\.8-flash$/i.test(id)) ??
+    valid.find((id) => /^gemini-3\..*flash/i.test(id)) ??
+    valid.find((id) => /^gemini-3\./i.test(id));
+  return preferredGemini ?? valid[0] ?? null;
 }
 
 export function retryAfterMs(headers: Headers): number | null {
@@ -144,7 +153,8 @@ export async function fetchWithTimeout(
         `Máy chủ mô hình không phản hồi sau ${Math.round(timeoutMs / 1_000)} giây.`,
       );
     }
-    throw new InferenceError('network', networkMessage || messageOf(error));
+    const detail = error instanceof Error && error.message ? ` (${error.message})` : '';
+    throw new InferenceError('network', `${networkMessage || messageOf(error)}${detail}`);
   } finally {
     clearTimeout(timer);
     outerSignal?.removeEventListener('abort', onAbort);

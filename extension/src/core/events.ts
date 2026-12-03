@@ -43,6 +43,8 @@ export interface EventFilter {
   label?: Label | 'all';
   /** Lọc đúng một nhãn tuỳ chỉnh; `'all'`/rỗng = không lọc. */
   tag?: string | 'all';
+  /** Lọc theo hồ sơ liên quan; `'all'`/rỗng = không lọc, `'unassigned'` = chưa gán hồ sơ nào. */
+  profileId?: string | 'all' | 'unassigned';
   query?: string;
 }
 
@@ -241,6 +243,13 @@ export function filterEvents(events: Event[], filter: EventFilter, now: Date = n
     if (filter.status && filter.status !== 'all' && event.status !== filter.status) return false;
     if (filter.label && filter.label !== 'all' && event.label !== filter.label) return false;
     if (tag && tag !== 'all' && !event.tags.some((item) => item.toLowerCase() === tag)) return false;
+    if (filter.profileId && filter.profileId !== 'all') {
+      if (filter.profileId === 'unassigned') {
+        if (event.relatedProfiles.length > 0) return false;
+      } else if (!event.relatedProfiles.includes(filter.profileId)) {
+        return false;
+      }
+    }
     if (!query) return true;
     const haystack = [
       event.title,
@@ -277,6 +286,20 @@ export function countByStatus(events: Event[]): Record<EventStatus, number> {  c
   return counts;
 }
 
+export type EventDisplayKind = 'event' | 'deadline' | 'task';
+
+const DEADLINE_RE =
+  /\b(?:hạn\s*chót|hạn|deadline|nộp|thanh toán|đóng|rep|trả lời|gửi lại|hoàn tất|trước\s+ngày|trước\s+\d{1,2}\s*(?:h|giờ|:))\b/i;
+const EVENT_KEYWORD_RE =
+  /\b(?:họp|buổi|ra mắt|tổng duyệt|phỏng vấn|khám|chạy\s*(?:bản\s*)?beta|hội thảo|sự kiện|khai mạc|bế mạc|tiệc|sinh nhật)\b/i;
+
+export function classifyEventDisplayKind(event: Pick<Event, 'title' | 'start' | 'sources'>): EventDisplayKind {
+  const text = `${event.title} ${event.sources[0]?.quote ?? ''}`;
+  if (DEADLINE_RE.test(text)) return 'deadline';
+  if (event.start.value || EVENT_KEYWORD_RE.test(text)) return 'event';
+  return 'task';
+}
+
 export function isOverdue(event: Event, now: Date = new Date()): boolean {
   return event.status === 'dang_theo_doi' && eventTiming(event, now) === 'past';
 }
@@ -284,7 +307,7 @@ export function isOverdue(event: Event, now: Date = new Date()): boolean {
 export function upcomingEvents(events: Event[], now: Date = new Date(), limit = 3): Event[] {
   return sortEvents(
     events.filter((event) => {
-      if (event.status !== 'dang_theo_doi' && event.status !== 'nhap') return false;
+      if (event.status !== 'dang_theo_doi') return false;
       const timing = eventTiming(event, now);
       return timing === 'ongoing' || timing === 'upcoming';
     }),

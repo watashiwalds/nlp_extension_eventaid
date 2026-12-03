@@ -148,7 +148,7 @@ describe('job trích xuất có bước sàng lọc', () => {
       filterNote: null,
     });
     expect(progress.some((item) => item.stage.includes('Đang sàng lọc nội dung'))).toBe(true);
-    expect(progress.at(-1)?.stage).toContain('không có nội dung công việc');
+    expect(progress.at(-1)?.stage).toContain('không có nội dung lịch trình');
   });
 
   it('screen + has_event: LLM nhận nguyên văn và lưu nháp', async () => {

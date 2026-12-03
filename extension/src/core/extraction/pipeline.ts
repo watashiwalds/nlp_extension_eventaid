@@ -54,6 +54,7 @@ export interface ExtractionOutcome {
   runId: string;
   items: ExtractedCandidate[];
   duplicates: EventCandidate[];
+  duplicateEventIds?: string[];
   chunkCount: number;
   /** `true` khi tài liệu dài hơn `maxChunks × chunkChars`. */
   truncated: boolean;
@@ -143,6 +144,7 @@ export async function extractEvents(request: ExtractRequest): Promise<Extraction
     runId,
     items: collected.filter((item) => !duplicateSet.has(item.candidate)),
     duplicates: deduped.duplicates,
+    duplicateEventIds: deduped.duplicateMatchedEventIds ?? [],
     chunkCount: chunks.length,
     truncated,
     totalChars,

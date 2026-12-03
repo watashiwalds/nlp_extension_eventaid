@@ -48,7 +48,7 @@ describe('dedup', () => {
       {
         title: 'hop nhom do an',
         label: 'công_vụ',
-        startValue: '2026-11-03T09:00',
+        startValue: '2026-11-02T09:00',
         endValue: null,
         durationMinutesInput: null,
         summary: [],
@@ -60,6 +60,16 @@ describe('dedup', () => {
     const result = dedupeCandidates([candidate()], [eventDedupInput(existing)]);
     expect(result.kept).toHaveLength(0);
     expect(result.duplicates).toHaveLength(1);
+  });
+
+  it('RES-F-11 & RES-F-12: cùng tên khác giờ (09:00 vs 09:04 vs 14:00) hoặc hôm sau (01/12 vs 02/12) giữ tất cả', () => {
+    const a = candidate({ title: 'Họp nhóm', start: { value: '2026-12-01T09:00', date: null, raw: '09:00' } });
+    const a2 = candidate({ title: 'Họp nhóm', start: { value: '2026-12-01T09:04', date: null, raw: '09:04' } });
+    const b = candidate({ title: 'Họp nhóm', start: { value: '2026-12-01T14:00', date: null, raw: '14:00' } });
+    const c = candidate({ title: 'Họp nhóm', start: { value: '2026-12-02T09:00', date: null, raw: '09:00' } });
+    const result = dedupeCandidates([a, a2, b, c], []);
+    expect(result.kept).toHaveLength(4);
+    expect(result.duplicates).toHaveLength(0);
   });
 
   it('lệch hơn 1 ngày thì giữ lại', () => {

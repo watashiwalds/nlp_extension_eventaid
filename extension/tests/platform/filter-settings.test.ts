@@ -16,7 +16,7 @@ describe('cài đặt sàng lọc nội dung', () => {
   it('trả mặc định khi chưa có bản ghi', async () => {
     expect(await loadFilterSettings()).toEqual(DEFAULT_FILTER_SETTINGS);
     expect(DEFAULT_FILTER_SETTINGS).toMatchObject({
-      mode: 'report',
+      mode: 'screen',
       endpoint: 'http://127.0.0.1:8081',
       timeoutMs: 15_000,
       windowChars: 4_000,
