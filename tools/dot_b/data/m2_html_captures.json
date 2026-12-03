@@ -1,0 +1,38 @@
+{
+  "M2-DEV-HTML-MAINT": {
+    "fixture": "tools/dot_b/fixtures/m2_dev_table_maintenance.html",
+    "fixtureSha256": "5f5758fe210e0c65544f88069c21419728985dd3950ea9ddb4b565565bdc2e37",
+    "url": "https://constructed.local/dot-b/m2-dev-maint",
+    "rootName": "main",
+    "usedFallback": false,
+    "extractionMethod": "readability",
+    "extensionText": "Thông báo nâng cấp hạ tầng mạng khu vực phòng đọc\n Trung tâm Thông tin thông báo lịch tạm ngưng phục vụ từng khu vực để bảo trì định kỳ:\n \n Khu vựcNgày thực hiệnThời gianGhi chú\n Phòng đọc tầng 208/12/202607:30 - 11:30Ngắt điện cục bộ\n Phòng máy tra cứu09/12/202613:30 - 16:30Cập nhật phần mềm"
+  },
+  "M2-TF-HTML-GRAD": {
+    "fixture": "tools/dot_b/fixtures/m2_tf_table_grading.html",
+    "fixtureSha256": "612d473cfb89d2e1cee5332cf13cbaabda4026d5b45af46fe03df7da330247c0",
+    "url": "https://constructed.local/dot-b/m2-tf-grad",
+    "rootName": "main",
+    "usedFallback": false,
+    "extractionMethod": "readability",
+    "extensionText": "Kế hoạch nghiệm thu bài tập lớn môn Trí tuệ nhân tạo\n Sinh viên các nhóm chuẩn bị mã nguồn và slide trình bày đúng khung giờ quy định dưới đây:\n \n NhómNgày chấmGiờ bắt đầuPhòng\n Nhóm 01 - Chatbot19/12/202608:30B1-301\n Nhóm 02 - Thị giác máy19/12/202610:00B1-301"
+  },
+  "M2-TF-HTML-VISIT": {
+    "fixture": "tools/dot_b/fixtures/m2_tf_header_lost_visit.html",
+    "fixtureSha256": "767f9c75bd427d6815acb52eca212615abc81c38555b752362676fd3893b1aef",
+    "url": "https://constructed.local/dot-b/m2-tf-visit",
+    "rootName": "main",
+    "usedFallback": false,
+    "extractionMethod": "readability",
+    "extensionText": "Sinh viên tập trung tại cổng trường trước giờ xe xuất phát 15 phút và mặc đồng phục khoa khi tham gia hoạt động tập thể:\n\nĐoàn 1: 07:15 – Tập trung điểm danh lên xe\nĐoàn 2: 13:00 – Khởi hành ca chiều\n\nLưu ý mang theo thẻ sinh viên để kiểm tra an ninh tại cổng khu công nghệ cao."
+  },
+  "M2-TF-HTML-LAB": {
+    "fixture": "tools/dot_b/fixtures/m2_tf_header_lost_lab.html",
+    "fixtureSha256": "eb1eac1ebc1093f822a2b220e5da759fa6e7ef24b8aed155c926e6e358853cd9",
+    "url": "https://constructed.local/dot-b/m2-tf-lab",
+    "rootName": "main",
+    "usedFallback": false,
+    "extractionMethod": "readability",
+    "extensionText": "Phòng Quản trị thiết bị triển khai các ca hướng dẫn vận hành an toàn thiết bị đo lường tại tầng 3 nhà T2 như sau:\n\nCa 1: 08:30 – Lớp Điện tử 01\nCa 2: 14:00 – Lớp Tự động hóa 02"
+  }
+}

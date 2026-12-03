@@ -1,0 +1,633 @@
+{
+  "milestone": "M3",
+  "dataset_source": "EventAid_M2_QA.zip -> data_m2/m2_fragments.csv (split == 'dev', n = 40; test_final untouched)",
+  "qa_dev_label_audit": {
+    "total_dev": 40,
+    "qa_final_label_populated": 6,
+    "qa_final_label_blank": 34,
+    "note": "Trong EventAid_M2_QA.zip chỉ 6 mẫu M1S-F01..F06 có final_label PO chốt; 34 mẫu còn lại (8 M1 gốc + 26 M2 dev mới) giữ final_label trống và dùng nhãn tham chiếu làm việc tạm từ M1 v1.1 + m2_ai_proposals_INTERNAL_ONLY.csv khi tính chỉ số định lượng toàn tập 40 mẫu dev."
+  },
+  "protocol": {
+    "unit": "fragment / sentence level (exact_input)",
+    "phobert_checkpoint": "D:\\Ky1Nam5\\XuLyNNTN\\nlp_extension_eventaid\\ml_hasevent_filter\\handover_api_code\\models\\phobert_schedule_classifier_final",
+    "phobert_weights_sha256": "b3956c04e56b642416e92580099a09e22b864da81b7929fc3274f6d4bdf7d0c1",
+    "phobert_threshold": 0.2,
+    "train_dataset": "D:\\Ky1Nam5\\XuLyNNTN\\nlp_extension_eventaid\\phobert_schedule_gate_dataset.xlsx",
+    "train_dataset_sha256": "50b895e2a23d17177b0d3ad0685d3604c6252f7aabd27bbced6cbdb2138efcc4",
+    "train_rows": 240,
+    "val_rows_for_svm_selection": 80,
+    "seed": 42,
+    "latency_protocol": "Sequential single-sample wall-clock perf_counter() over 40 dev fragments after 3 warmup calls, end-to-end from raw exact_input string to final binary prediction.",
+    "environment": {
+      "os": "Windows-11-10.0.26200-SP0",
+      "python": "3.13.14",
+      "device": "cpu",
+      "torch": "2.14.1+cpu",
+      "transformers": "5.20.2",
+      "sklearn": "1.9.1",
+      "pandas": "3.1.0"
+    }
+  },
+  "models": {
+    "phobert_t020": {
+      "description": "PhoBERT Schedule Gate (thresh=0.20, serving app.py)",
+      "role": "official_baseline",
+      "latency_stats": {
+        "mean_ms": 58.8156,
+        "median_ms": 57.8715,
+        "p95_ms": 68.6488,
+        "min_ms": 42.2583,
+        "max_ms": 74.8697,
+        "total_40_ms": 2352.7331
+      },
+      "metrics_dev40_working_ref": {
+        "n_total": 40,
+        "n_binary": 33,
+        "n_pos_binary": 17,
+        "n_neg_binary": 16,
+        "binary_accuracy": 0.5455,
+        "binary_precision_has": 0.5312,
+        "binary_recall_has": 1.0,
+        "binary_f1_has": 0.6939,
+        "binary_macro_f1": 0.4058,
+        "confusion_matrix_binary": {
+          "tn_trueNO_predNO": 1,
+          "fp_trueNO_predHAS": 15,
+          "fn_trueHAS_predNO": 0,
+          "tp_trueHAS_predHAS": 17
+        },
+        "needs_context": {
+          "n_needs_context": 7,
+          "pred_has_forwarded": 6,
+          "pred_no_dropped": 1,
+          "forward_rate_pct": 85.71,
+          "drop_rate_pct": 14.29
+        },
+        "matrix_3x2": {
+          "true_HAS": {
+            "pred_HAS": 17,
+            "pred_NO": 0
+          },
+          "true_NO": {
+            "pred_HAS": 15,
+            "pred_NO": 1
+          },
+          "true_NEEDS_CONTEXT": {
+            "pred_HAS": 6,
+            "pred_NO": 1
+          }
+        },
+        "sensitivity_forward_non_no_all": {
+          "n_should_forward": 24,
+          "precision": 0.6053,
+          "recall": 0.9583,
+          "f1": 0.7419
+        }
+      },
+      "metrics_dev6_po_final": {
+        "n_total": 6,
+        "n_binary": 4,
+        "n_pos_binary": 3,
+        "n_neg_binary": 1,
+        "binary_accuracy": 0.75,
+        "binary_precision_has": 0.75,
+        "binary_recall_has": 1.0,
+        "binary_f1_has": 0.8571,
+        "binary_macro_f1": 0.4286,
+        "confusion_matrix_binary": {
+          "tn_trueNO_predNO": 0,
+          "fp_trueNO_predHAS": 1,
+          "fn_trueHAS_predNO": 0,
+          "tp_trueHAS_predHAS": 3
+        },
+        "needs_context": {
+          "n_needs_context": 2,
+          "pred_has_forwarded": 2,
+          "pred_no_dropped": 0,
+          "forward_rate_pct": 100.0,
+          "drop_rate_pct": 0.0
+        },
+        "matrix_3x2": {
+          "true_HAS": {
+            "pred_HAS": 3,
+            "pred_NO": 0
+          },
+          "true_NO": {
+            "pred_HAS": 1,
+            "pred_NO": 0
+          },
+          "true_NEEDS_CONTEXT": {
+            "pred_HAS": 2,
+            "pred_NO": 0
+          }
+        },
+        "sensitivity_forward_non_no_all": {
+          "n_should_forward": 5,
+          "precision": 0.8333,
+          "recall": 1.0,
+          "f1": 0.9091
+        }
+      }
+    },
+    "tfidf_nb": {
+      "description": "TF-IDF + MultinomialNB (ngram=(1,2), sublinear_tf=True, MultinomialNB(alpha=0.5))",
+      "role": "official_baseline",
+      "latency_stats": {
+        "mean_ms": 1.3132,
+        "median_ms": 1.3605,
+        "p95_ms": 1.7137,
+        "min_ms": 0.8194,
+        "max_ms": 1.7911,
+        "total_40_ms": 52.57
+      },
+      "metrics_dev40_working_ref": {
+        "n_total": 40,
+        "n_binary": 33,
+        "n_pos_binary": 17,
+        "n_neg_binary": 16,
+        "binary_accuracy": 0.6364,
+        "binary_precision_has": 0.5862,
+        "binary_recall_has": 1.0,
+        "binary_f1_has": 0.7391,
+        "binary_macro_f1": 0.5696,
+        "confusion_matrix_binary": {
+          "tn_trueNO_predNO": 4,
+          "fp_trueNO_predHAS": 12,
+          "fn_trueHAS_predNO": 0,
+          "tp_trueHAS_predHAS": 17
+        },
+        "needs_context": {
+          "n_needs_context": 7,
+          "pred_has_forwarded": 6,
+          "pred_no_dropped": 1,
+          "forward_rate_pct": 85.71,
+          "drop_rate_pct": 14.29
+        },
+        "matrix_3x2": {
+          "true_HAS": {
+            "pred_HAS": 17,
+            "pred_NO": 0
+          },
+          "true_NO": {
+            "pred_HAS": 12,
+            "pred_NO": 4
+          },
+          "true_NEEDS_CONTEXT": {
+            "pred_HAS": 6,
+            "pred_NO": 1
+          }
+        },
+        "sensitivity_forward_non_no_all": {
+          "n_should_forward": 24,
+          "precision": 0.6571,
+          "recall": 0.9583,
+          "f1": 0.7797
+        }
+      },
+      "metrics_dev6_po_final": {
+        "n_total": 6,
+        "n_binary": 4,
+        "n_pos_binary": 3,
+        "n_neg_binary": 1,
+        "binary_accuracy": 0.75,
+        "binary_precision_has": 0.75,
+        "binary_recall_has": 1.0,
+        "binary_f1_has": 0.8571,
+        "binary_macro_f1": 0.4286,
+        "confusion_matrix_binary": {
+          "tn_trueNO_predNO": 0,
+          "fp_trueNO_predHAS": 1,
+          "fn_trueHAS_predNO": 0,
+          "tp_trueHAS_predHAS": 3
+        },
+        "needs_context": {
+          "n_needs_context": 2,
+          "pred_has_forwarded": 2,
+          "pred_no_dropped": 0,
+          "forward_rate_pct": 100.0,
+          "drop_rate_pct": 0.0
+        },
+        "matrix_3x2": {
+          "true_HAS": {
+            "pred_HAS": 3,
+            "pred_NO": 0
+          },
+          "true_NO": {
+            "pred_HAS": 1,
+            "pred_NO": 0
+          },
+          "true_NEEDS_CONTEXT": {
+            "pred_HAS": 2,
+            "pred_NO": 0
+          }
+        },
+        "sensitivity_forward_non_no_all": {
+          "n_should_forward": 5,
+          "precision": 0.8333,
+          "recall": 1.0,
+          "f1": 0.9091
+        }
+      }
+    },
+    "tfidf_logreg": {
+      "description": "TF-IDF + LogisticRegression (ngram=(1,2), LogisticRegression(C=2.0, class_weight=balanced))",
+      "role": "official_baseline",
+      "latency_stats": {
+        "mean_ms": 1.1866,
+        "median_ms": 1.1462,
+        "p95_ms": 1.5941,
+        "min_ms": 0.8284,
+        "max_ms": 1.7538,
+        "total_40_ms": 47.5072
+      },
+      "metrics_dev40_working_ref": {
+        "n_total": 40,
+        "n_binary": 33,
+        "n_pos_binary": 17,
+        "n_neg_binary": 16,
+        "binary_accuracy": 0.6364,
+        "binary_precision_has": 0.5862,
+        "binary_recall_has": 1.0,
+        "binary_f1_has": 0.7391,
+        "binary_macro_f1": 0.5696,
+        "confusion_matrix_binary": {
+          "tn_trueNO_predNO": 4,
+          "fp_trueNO_predHAS": 12,
+          "fn_trueHAS_predNO": 0,
+          "tp_trueHAS_predHAS": 17
+        },
+        "needs_context": {
+          "n_needs_context": 7,
+          "pred_has_forwarded": 6,
+          "pred_no_dropped": 1,
+          "forward_rate_pct": 85.71,
+          "drop_rate_pct": 14.29
+        },
+        "matrix_3x2": {
+          "true_HAS": {
+            "pred_HAS": 17,
+            "pred_NO": 0
+          },
+          "true_NO": {
+            "pred_HAS": 12,
+            "pred_NO": 4
+          },
+          "true_NEEDS_CONTEXT": {
+            "pred_HAS": 6,
+            "pred_NO": 1
+          }
+        },
+        "sensitivity_forward_non_no_all": {
+          "n_should_forward": 24,
+          "precision": 0.6571,
+          "recall": 0.9583,
+          "f1": 0.7797
+        }
+      },
+      "metrics_dev6_po_final": {
+        "n_total": 6,
+        "n_binary": 4,
+        "n_pos_binary": 3,
+        "n_neg_binary": 1,
+        "binary_accuracy": 0.75,
+        "binary_precision_has": 0.75,
+        "binary_recall_has": 1.0,
+        "binary_f1_has": 0.8571,
+        "binary_macro_f1": 0.4286,
+        "confusion_matrix_binary": {
+          "tn_trueNO_predNO": 0,
+          "fp_trueNO_predHAS": 1,
+          "fn_trueHAS_predNO": 0,
+          "tp_trueHAS_predHAS": 3
+        },
+        "needs_context": {
+          "n_needs_context": 2,
+          "pred_has_forwarded": 2,
+          "pred_no_dropped": 0,
+          "forward_rate_pct": 100.0,
+          "drop_rate_pct": 0.0
+        },
+        "matrix_3x2": {
+          "true_HAS": {
+            "pred_HAS": 3,
+            "pred_NO": 0
+          },
+          "true_NO": {
+            "pred_HAS": 1,
+            "pred_NO": 0
+          },
+          "true_NEEDS_CONTEXT": {
+            "pred_HAS": 2,
+            "pred_NO": 0
+          }
+        },
+        "sensitivity_forward_non_no_all": {
+          "n_should_forward": 5,
+          "precision": 0.8333,
+          "recall": 1.0,
+          "f1": 0.9091
+        }
+      }
+    },
+    "tfidf_linearsvm": {
+      "description": "TF-IDF + LinearSVM (ngram=(1, 1), LinearSVC(C=0.5, cw=balanced))",
+      "role": "official_baseline",
+      "latency_stats": {
+        "mean_ms": 1.3318,
+        "median_ms": 1.3068,
+        "p95_ms": 1.9486,
+        "min_ms": 0.7794,
+        "max_ms": 2.7759,
+        "total_40_ms": 53.3271
+      },
+      "metrics_dev40_working_ref": {
+        "n_total": 40,
+        "n_binary": 33,
+        "n_pos_binary": 17,
+        "n_neg_binary": 16,
+        "binary_accuracy": 0.697,
+        "binary_precision_has": 0.6296,
+        "binary_recall_has": 1.0,
+        "binary_f1_has": 0.7727,
+        "binary_macro_f1": 0.6591,
+        "confusion_matrix_binary": {
+          "tn_trueNO_predNO": 6,
+          "fp_trueNO_predHAS": 10,
+          "fn_trueHAS_predNO": 0,
+          "tp_trueHAS_predHAS": 17
+        },
+        "needs_context": {
+          "n_needs_context": 7,
+          "pred_has_forwarded": 6,
+          "pred_no_dropped": 1,
+          "forward_rate_pct": 85.71,
+          "drop_rate_pct": 14.29
+        },
+        "matrix_3x2": {
+          "true_HAS": {
+            "pred_HAS": 17,
+            "pred_NO": 0
+          },
+          "true_NO": {
+            "pred_HAS": 10,
+            "pred_NO": 6
+          },
+          "true_NEEDS_CONTEXT": {
+            "pred_HAS": 6,
+            "pred_NO": 1
+          }
+        },
+        "sensitivity_forward_non_no_all": {
+          "n_should_forward": 24,
+          "precision": 0.697,
+          "recall": 0.9583,
+          "f1": 0.807
+        }
+      },
+      "metrics_dev6_po_final": {
+        "n_total": 6,
+        "n_binary": 4,
+        "n_pos_binary": 3,
+        "n_neg_binary": 1,
+        "binary_accuracy": 0.75,
+        "binary_precision_has": 0.75,
+        "binary_recall_has": 1.0,
+        "binary_f1_has": 0.8571,
+        "binary_macro_f1": 0.4286,
+        "confusion_matrix_binary": {
+          "tn_trueNO_predNO": 0,
+          "fp_trueNO_predHAS": 1,
+          "fn_trueHAS_predNO": 0,
+          "tp_trueHAS_predHAS": 3
+        },
+        "needs_context": {
+          "n_needs_context": 2,
+          "pred_has_forwarded": 2,
+          "pred_no_dropped": 0,
+          "forward_rate_pct": 100.0,
+          "drop_rate_pct": 0.0
+        },
+        "matrix_3x2": {
+          "true_HAS": {
+            "pred_HAS": 3,
+            "pred_NO": 0
+          },
+          "true_NO": {
+            "pred_HAS": 1,
+            "pred_NO": 0
+          },
+          "true_NEEDS_CONTEXT": {
+            "pred_HAS": 2,
+            "pred_NO": 0
+          }
+        },
+        "sensitivity_forward_non_no_all": {
+          "n_should_forward": 5,
+          "precision": 0.8333,
+          "recall": 1.0,
+          "f1": 0.9091
+        }
+      }
+    },
+    "rule_vi_temporal": {
+      "description": "Baseline luật thời gian tiếng Việt (Guideline v1.1)",
+      "role": "official_baseline",
+      "latency_stats": {
+        "mean_ms": 0.0455,
+        "median_ms": 0.0393,
+        "p95_ms": 0.0834,
+        "min_ms": 0.0072,
+        "max_ms": 0.0938,
+        "total_40_ms": 1.8347
+      },
+      "metrics_dev40_working_ref": {
+        "n_total": 40,
+        "n_binary": 33,
+        "n_pos_binary": 17,
+        "n_neg_binary": 16,
+        "binary_accuracy": 0.9697,
+        "binary_precision_has": 1.0,
+        "binary_recall_has": 0.9412,
+        "binary_f1_has": 0.9697,
+        "binary_macro_f1": 0.9697,
+        "confusion_matrix_binary": {
+          "tn_trueNO_predNO": 16,
+          "fp_trueNO_predHAS": 0,
+          "fn_trueHAS_predNO": 1,
+          "tp_trueHAS_predHAS": 16
+        },
+        "needs_context": {
+          "n_needs_context": 7,
+          "pred_has_forwarded": 3,
+          "pred_no_dropped": 4,
+          "forward_rate_pct": 42.86,
+          "drop_rate_pct": 57.14
+        },
+        "matrix_3x2": {
+          "true_HAS": {
+            "pred_HAS": 16,
+            "pred_NO": 1
+          },
+          "true_NO": {
+            "pred_HAS": 0,
+            "pred_NO": 16
+          },
+          "true_NEEDS_CONTEXT": {
+            "pred_HAS": 3,
+            "pred_NO": 4
+          }
+        },
+        "sensitivity_forward_non_no_all": {
+          "n_should_forward": 24,
+          "precision": 1.0,
+          "recall": 0.7917,
+          "f1": 0.8837
+        }
+      },
+      "metrics_dev6_po_final": {
+        "n_total": 6,
+        "n_binary": 4,
+        "n_pos_binary": 3,
+        "n_neg_binary": 1,
+        "binary_accuracy": 1.0,
+        "binary_precision_has": 1.0,
+        "binary_recall_has": 1.0,
+        "binary_f1_has": 1.0,
+        "binary_macro_f1": 1.0,
+        "confusion_matrix_binary": {
+          "tn_trueNO_predNO": 1,
+          "fp_trueNO_predHAS": 0,
+          "fn_trueHAS_predNO": 0,
+          "tp_trueHAS_predHAS": 3
+        },
+        "needs_context": {
+          "n_needs_context": 2,
+          "pred_has_forwarded": 1,
+          "pred_no_dropped": 1,
+          "forward_rate_pct": 50.0,
+          "drop_rate_pct": 50.0
+        },
+        "matrix_3x2": {
+          "true_HAS": {
+            "pred_HAS": 3,
+            "pred_NO": 0
+          },
+          "true_NO": {
+            "pred_HAS": 0,
+            "pred_NO": 1
+          },
+          "true_NEEDS_CONTEXT": {
+            "pred_HAS": 1,
+            "pred_NO": 1
+          }
+        },
+        "sensitivity_forward_non_no_all": {
+          "n_should_forward": 5,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8889
+        }
+      }
+    },
+    "diag_hhmm_only": {
+      "description": "Chẩn đoán riêng: Luật HH:MM thuần cú pháp",
+      "role": "diagnostic_only",
+      "latency_stats": {
+        "mean_ms": 0.0058,
+        "median_ms": 0.0054,
+        "p95_ms": 0.0097,
+        "min_ms": 0.0014,
+        "max_ms": 0.0239,
+        "total_40_ms": 0.2454
+      },
+      "metrics_dev40_working_ref": {
+        "n_total": 40,
+        "n_binary": 33,
+        "n_pos_binary": 17,
+        "n_neg_binary": 16,
+        "binary_accuracy": 0.4848,
+        "binary_precision_has": 0.5,
+        "binary_recall_has": 0.4118,
+        "binary_f1_has": 0.4516,
+        "binary_macro_f1": 0.4829,
+        "confusion_matrix_binary": {
+          "tn_trueNO_predNO": 9,
+          "fp_trueNO_predHAS": 7,
+          "fn_trueHAS_predNO": 10,
+          "tp_trueHAS_predHAS": 7
+        },
+        "needs_context": {
+          "n_needs_context": 7,
+          "pred_has_forwarded": 2,
+          "pred_no_dropped": 5,
+          "forward_rate_pct": 28.57,
+          "drop_rate_pct": 71.43
+        },
+        "matrix_3x2": {
+          "true_HAS": {
+            "pred_HAS": 7,
+            "pred_NO": 10
+          },
+          "true_NO": {
+            "pred_HAS": 7,
+            "pred_NO": 9
+          },
+          "true_NEEDS_CONTEXT": {
+            "pred_HAS": 2,
+            "pred_NO": 5
+          }
+        },
+        "sensitivity_forward_non_no_all": {
+          "n_should_forward": 24,
+          "precision": 0.5625,
+          "recall": 0.375,
+          "f1": 0.45
+        }
+      },
+      "metrics_dev6_po_final": {
+        "n_total": 6,
+        "n_binary": 4,
+        "n_pos_binary": 3,
+        "n_neg_binary": 1,
+        "binary_accuracy": 0.5,
+        "binary_precision_has": 0.6667,
+        "binary_recall_has": 0.6667,
+        "binary_f1_has": 0.6667,
+        "binary_macro_f1": 0.3333,
+        "confusion_matrix_binary": {
+          "tn_trueNO_predNO": 0,
+          "fp_trueNO_predHAS": 1,
+          "fn_trueHAS_predNO": 1,
+          "tp_trueHAS_predHAS": 2
+        },
+        "needs_context": {
+          "n_needs_context": 2,
+          "pred_has_forwarded": 1,
+          "pred_no_dropped": 1,
+          "forward_rate_pct": 50.0,
+          "drop_rate_pct": 50.0
+        },
+        "matrix_3x2": {
+          "true_HAS": {
+            "pred_HAS": 2,
+            "pred_NO": 1
+          },
+          "true_NO": {
+            "pred_HAS": 1,
+            "pred_NO": 0
+          },
+          "true_NEEDS_CONTEXT": {
+            "pred_HAS": 1,
+            "pred_NO": 1
+          }
+        },
+        "sensitivity_forward_non_no_all": {
+          "n_should_forward": 5,
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6667
+        }
+      }
+    }
+  }
+}

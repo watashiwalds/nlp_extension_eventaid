@@ -1,0 +1,11 @@
+﻿item_id,level,v1_1_proposed_label,rationale
+M1S-F01,fragment,HAS_SCHEDULE_CONTENT,Hành động xác nhận danh sách gắn hạn 20:00 (ghi thuộc tính thiếu ngày theo Q1).
+M1S-F02,fragment,NEEDS_CONTEXT,"Chỉ có giờ 'Trước 20:00.', thiếu cả hành động lẫn ngày theo Q1."
+M1S-F03,fragment,HAS_SCHEDULE_CONTENT,Đổi lịch xác định rõ sự kiện (Phiên họp kiểm thử tích hợp EventAid) và cập nhật sang chiều thứ Năm tuần tới (không cần giờ cũ).
+M1S-F04,fragment,NEEDS_CONTEXT,Đổi lịch thiếu đối tượng/tên sự kiện.
+M1S-F05,fragment,NO_SCHEDULE_CONTENT,Giờ phục vụ hành chính định kỳ hàng tuần theo Q4.
+M1S-F06,fragment,HAS_SCHEDULE_CONTENT,Thông báo mở cửa phục vụ trở lại gắn ngày cụ thể 04/01/2027 và giờ 08:00 theo Q4.
+M1S-D01 (RAW),document_raw,HAS_SCHEDULE_CONTENT,Bảng lịch báo cáo chuyên đề đủ ngày giờ địa điểm.
+M1S-D01 (EXT),document_ext,HAS_SCHEDULE_CONTENT,"Dù dính chữ ô bảng vẫn xác định rõ chuyên đề, ngày báo cáo và khung giờ (theo Q2)."
+M1S-D02 (RAW),document_raw,HAS_SCHEDULE_CONTENT,Tiêu đề nêu rõ mở cổng đăng ký tín chỉ ngày 15/01/2027 cùng khung giờ Nhóm A/B.
+M1S-D02 (EXT),document_ext,NEEDS_CONTEXT,Mất thẻ <header> chứa tên sự kiện đăng ký tín chỉ và ngày; đoạn còn lại chỉ nói phân luồng truy cập hệ thống khung 08:00-10:00/14:00-16:00 không rõ hoạt động gì và ngày nào (theo Q2/Q3).

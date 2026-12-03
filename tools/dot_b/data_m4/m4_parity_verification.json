@@ -1,0 +1,106 @@
+{
+  "note": "Bản Python decide_b0_from_scores() mô phỏng quyết định trên đầu vào có điểm hợp lệ (khớp app.py round(..., 4) + prefilter.ts aggregateDecision). Các ca lỗi HTTP/null/sai quan hệ scored_sentences được kiểm tra ở Extension TypeScript (dot-a-regression.test.ts).",
+  "all_passed": true,
+  "case_count": 9,
+  "cases": [
+    {
+      "case": "just_below_0.20",
+      "decision": "uncertain",
+      "action": "FORWARD",
+      "confidence": null,
+      "evidence_count": 0,
+      "total_sentences": 3,
+      "scored_sentences": 3,
+      "window_count": 1,
+      "reason": "low_neg_conf (min_non_task_conf=0.8000 < 0.85, fail_open)"
+    },
+    {
+      "case": "exact_0.20",
+      "decision": "has_event",
+      "action": "FORWARD",
+      "confidence": 0.2,
+      "evidence_count": 1,
+      "total_sentences": 3,
+      "scored_sentences": 3,
+      "window_count": 1,
+      "reason": "has_task (ev=1, max_p=0.2000 >= 0.20)"
+    },
+    {
+      "case": "just_below_0.85_after_rounding",
+      "decision": "uncertain",
+      "action": "FORWARD",
+      "confidence": null,
+      "evidence_count": 0,
+      "total_sentences": 3,
+      "scored_sentences": 3,
+      "window_count": 1,
+      "reason": "low_neg_conf (min_non_task_conf=0.8499 < 0.85, fail_open)"
+    },
+    {
+      "case": "exact_0.85_after_4dec_rounding",
+      "decision": "no_event",
+      "action": "SKIP",
+      "confidence": 0.85,
+      "evidence_count": 0,
+      "total_sentences": 3,
+      "scored_sentences": 3,
+      "window_count": 1,
+      "reason": "no_event (min_non_task_conf=0.8500 >= 0.85, scored=3)"
+    },
+    {
+      "case": "exact_0.85",
+      "decision": "no_event",
+      "action": "SKIP",
+      "confidence": 0.85,
+      "evidence_count": 0,
+      "total_sentences": 3,
+      "scored_sentences": 3,
+      "window_count": 1,
+      "reason": "no_event (min_non_task_conf=0.8500 >= 0.85, scored=3)"
+    },
+    {
+      "case": "below_3_scored_with_social",
+      "decision": "uncertain",
+      "action": "FORWARD",
+      "confidence": null,
+      "evidence_count": 0,
+      "total_sentences": 3,
+      "scored_sentences": 2,
+      "window_count": 1,
+      "reason": "scored_sentences=2 < min=3 (fail_open)"
+    },
+    {
+      "case": "multi_window_one_weak_conf",
+      "decision": "uncertain",
+      "action": "FORWARD",
+      "confidence": null,
+      "evidence_count": 0,
+      "total_sentences": 6,
+      "scored_sentences": 6,
+      "window_count": 2,
+      "reason": "low_neg_conf (min_non_task_conf=0.8499 < 0.85, fail_open)"
+    },
+    {
+      "case": "multi_window_one_social_only_0scored",
+      "decision": "uncertain",
+      "action": "FORWARD",
+      "confidence": null,
+      "evidence_count": 0,
+      "total_sentences": 6,
+      "scored_sentences": 4,
+      "window_count": 2,
+      "reason": "low_neg_conf (min_non_task_conf=0.0000 < 0.85, fail_open)"
+    },
+    {
+      "case": "multi_window_both_valid_skip",
+      "decision": "no_event",
+      "action": "SKIP",
+      "confidence": 0.92,
+      "evidence_count": 0,
+      "total_sentences": 4,
+      "scored_sentences": 4,
+      "window_count": 2,
+      "reason": "no_event (min_non_task_conf=0.9200 >= 0.85, scored=4)"
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+	<title>Th&#x1B0; vi&#x1EC7;n Tr&#x1B0;&#x1EDD;ng &#x110;&#x1EA1;i h&#x1ECD;c Ngo&#x1EA1;i th&#x1B0;&#x1A1;ng</title>
+	<link rel="shortcut icon" href="/img/publishImg/favicon.ico" type="image/x-icon" />
+	
+	<!-- Facebook share image default-->
+	<meta property="og:image" content="/img/publishImg/default_img.webp" />
+	<meta property="og:image:type" content="image/jpg">
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="" />
+	<meta property="og:title" content="Thư viện Ngoại Thương" />
+	<meta property="og:description" content=" " />
+	<!-- Font Awesome -->
+	<link rel="stylesheet" href="/plugins/fontawesome/css/all.min.css" />
+	<!-- normalize -->
+	<link rel="stylesheet" href="/css/publishCSS/normalize.min.css" />
+	<!-- Bootstrap CSS -->
+	<link href="/css/bootstrap.min.css" rel="stylesheet" />
+	<!-- css -->
+	<link rel="stylesheet" href="/css/publishCSS/base.css" />
+
+	<!-- jQuery -->
+	<script src="/js/jquery-3.7.1.min.js"></script>
+
+	<script type='text/javascript'>
+		var base_url_api = 'https://thuvien.ftu.edu.vn:5530/Services/CmsFtu/';
+		var base_url_core = 'https://thuvien.ftu.edu.vn:5530/Services/Core/';
+		var base_url_blib = 'https://thuvien.ftu.edu.vn:5530/Services/BlibAppFTU/';
+		var img_prefix = 'https://thuvien.ftu.edu.vn:5530/static/';
+		var defaultImg = '/img/publishImg/default_img.webp';
+		var url_opac_api = 'https://thuvien.ftu.edu.vn:5530/Services/OpacFTU/';
+		var opac_web_url = 'https://thuvien.ftu.edu.vn:8083';
+		var app_code = 'cms';
+		var lang = 'vi';
+		var client_site = 'tvftu';
+		var locationVal = '';
+	</script>
+	<script src="/js/uc-helpers.js"></script>
+	
+</head>
+
+<body>
+	<div class="app">
+		
+
+
+
+<link rel="stylesheet" href="/css/publishCSS/PHome/header.css"/>
+
+<section class="top-bar w-100 overflow-hidden d-xl-block d-none">
+    <div class="top-bar-line"></div>
+
+<div class="container top-bar-container d-flex justify-content-between"> <a href="/" class="d-block top-bar-logo h-100 pt-2 pb-2 align-self-center"> <img class="object-fit-cover h-100" src="/img/PublishImg/logo_ftu_library_mobile.png" alt="" onerror="this.onerror=null; this.src='/img/publishImg/default_img.webp';"> </a> 
+<a href="/noi-dung/thoi-gian-phuc-vu" class="top-bar-open-hour ps-4 pt-2 pb-2">
+                        <img src="/img/publishImg/icon/icon_clock.svg" alt="" />
+                        <div class="top-bar-open-hour-info">
+                            <p class="mb-0" style="font-size: 18px">
+                                Giờ hoạt động | <span class="top-bar-open-hour-detail fst-italic">Chi tiết</span>
+                            </p>
+                            <p class="mb-0 fw-semibold" style="font-size: 22px">Thứ 2 đến thứ 7</p>
+                        </div>
+                    </a> 
+</div></section>
+
+<div class="container d-flex justify-content-center opacity-25 d-none d-md-flex">
+    <hr class="m-0 w-75 border-0 bg-black" style="height: 1px"/>
+</div>
+
+<section class="nav-bar w-100">
+    <div class="top-bar-line d-xl-none"></div>
+    <div class="container nav-bar-container py-2 py-xl-0">
+
+<a href="" class="nav-bar-logo d-xl-none d-block h-100"> <img class="object-fit-cover h-100" src="/img/PublishImg/logo_ftu_library_mobile.png" alt="" onerror="this.onerror=null; this.src=/img/publishImg/default_img.webp';"> </a>
+        <div id="navbarMain"
+             class="nav-bar-main d-flex align-items-center justify-content-between h-100 w-100">
+            <div class="w-0 h-0 d-none"></div>
+            <nav class="nav-bar-links h-100">
+                <ul class="d-flex h-100 align-items-center gap-xl-5 gap-md-2">
+                            <li class="nav-bar-link hover-underline-wrapper ">
+                                    <a href="/?lang=vi" target="_self">
+                                        <p class="hover-underline ">
+                                            Trang ch&#x1EE7;
+                                        </p>
+                                    </a>
+
+                            </li>
+                            <li class="nav-bar-link hover-underline-wrapper ">
+                                    <div class="cursor-default nav-bar-sub-toggle">
+                                        <p class="hover-underline ">
+                                            Gi&#x1EDB;i thi&#x1EC7;u
+                                                <i class="fa fa-chevron-down ms-1 d-md-none p-md-0 p-3 position-relative"></i>
+                                        </p>
+                                    </div>
+
+                                    <ul class="nav-bar-link-sub">
+                                                <div class="nav-bar-link-sub-col">
+                                                        <li>
+                                                            <a href="/gioi-thieu/gioi-thieu?lang=vi"
+                                                                   target="_self">Gi&#x1EDB;i thi&#x1EC7;u chung</a></li>
+                                                        <li>
+                                                            <a href="/gioi-thieu/quy-dinh?lang=vi"
+                                                                   target="_self">Quy &#x111;&#x1ECB;nh</a></li>
+                                                        <li>
+                                                            <a href="/gioi-thieu/noi-quy-phuc-vu-tai-lieu-so?lang=vi"
+                                                                   target="_self">N&#x1ED9;i quy ph&#x1EE5;c v&#x1EE5; t&#xE0;i li&#x1EC7;u s&#x1ED1;</a></li>
+                                                        <li>
+                                                            <a href="https://script.google.com/a/macros/ftu.edu.vn/s/AKfycbzTQJTevETq-bXsv6gQ6NembRPM7F3UV6S7hcBXNtgXyizAwrmliTsxsLqOQ9JuEo0N/exec?lang=vi"
+                                                                   target="_blank">C&#x1EA9;m nang s&#x1EED; d&#x1EE5;ng th&#x1B0; vi&#x1EC7;n</a></li>
+                                                </div>
+                                    </ul>
+                            </li>
+                            <li class="nav-bar-link hover-underline-wrapper ">
+                                    <a href="/dich-vu?lang=vi" target="_self">
+                                        <p class="hover-underline ">
+                                            S&#x1EA3;n ph&#x1EA9;m - d&#x1ECB;ch v&#x1EE5;
+                                        </p>
+                                    </a>
+
+                            </li>
+                            <li class="nav-bar-link hover-underline-wrapper ">
+                                    <a href="https://thuvien.ftu.edu.vn:8083?lang=vi" target="_blank">
+                                        <p class="hover-underline ">
+                                            T&#xEC;m ki&#x1EBF;m
+                                        </p>
+                                    </a>
+
+                            </li>
+                            <li class="nav-bar-link hover-underline-wrapper ">
+                                    <a href="/gop-y?lang=vi" target="_self">
+                                        <p class="hover-underline ">
+                                            G&#xF3;p &#xFD;
+                                        </p>
+                                    </a>
+
+                            </li>
+                </ul>
+            </nav>
+
+            <div class="nav-bar-group-btn d-flex align-items-center gap-3">
+                <button class="nav-bar-btn-login">
+                    <span class="circle">
+                        <i class="fa-solid fa-user"></i>
+                    </span>
+                <span class="text-primary">&#x110;&#x103;ng nh&#x1EAD;p</span>
+                </button>
+                
+
+<button id="change-language-cms" class="rectangle overflow-hidden bg-white">
+		<img loading="lazy" class="w-100 h-100" src="/img/publishImg/icon/flag_england.webp"
+			alt="flag england">
+</button>
+
+<script>
+	$(document).ready(function () {
+		const locationVal = "";
+
+		function ChangeLanguage(lang) {
+			$.ajax({
+				type: "POST",
+				contentType: "application/json",
+				dataType: "json",
+				url: '/Language/SetLanguage?culture=' + lang + '&returnUrl=' + '/noi-dung/thoi-gian-phuc-vu',
+				success: function (res) {
+					window.location.href = locationVal + res.returnUrl;
+				},
+				error: function () {
+
+				}
+			});
+		}
+
+		$("#change-language-cms").on("click", function () {
+			let changeLang;
+			if (lang == "vi") {
+				changeLang = 'en'
+			} else {
+				changeLang = 'vi'
+			}
+			ChangeLanguage(changeLang)
+		})
+	})
+</script>
+
+            </div>
+        </div>
+
+        <button class="nav-bar-toggle" id="navbarToggle">
+        <img src="/img/publishImg/icon/menu_bar_icon.svg" alt="nav bar toggle" style="width: 24px; height: 20pxgit "/>
+        </button>
+    </div>
+</section>
+<div class="nav-bar-layer"></div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // scroll navbar
+        const navbar = document.querySelector('.nav-bar');
+        const navbarHeight = navbar.offsetHeight;
+
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > navbarHeight) {
+                navbar.classList.add('sticky');
+            } else {
+                navbar.classList.remove('sticky');
+            }
+        });
+
+        // btn login
+        document.querySelector(".nav-bar-btn-login").addEventListener("click", function () {
+            window.open(`${opac_web_url}?showLogin=true`, "_blank");
+        });
+
+        // đóng mở menu trên mobile
+        const navbarToggle = document.getElementById('navbarToggle');
+        const navbarMain = document.getElementById('navbarMain');
+        const navbarLayer = document.querySelector('.nav-bar-layer');
+
+        navbarToggle.addEventListener('click', function () {
+            navbarMain.classList.toggle('active');
+            navbarLayer.classList.toggle('active');
+        });
+
+        navbarLayer.addEventListener('click', (e) => {
+            navbarMain.classList.remove('active');
+            navbarLayer.classList.remove('active');
+
+            toggleOpen.style.display = 'block';
+            toggleClose.style.display = 'none';
+        });
+
+        // đóng mở submenu
+        const toggleSubmenu = document.querySelectorAll('.nav-bar-sub-toggle');
+        toggleSubmenu.forEach((item) => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (window.innerWidth <= 768) {
+                    const parentLink = item.closest('.nav-bar-link');
+                    if (parentLink) {
+                        parentLink.classList.toggle('active');
+                    }
+
+                    const submenu = parentLink.querySelector('.nav-bar-link-sub');
+                    if (submenu) {
+                        submenu.classList.toggle('active');
+                    }
+                }
+            });
+        });
+    })
+</script>
+
+		
+<div class="btn-list d-none">
+    <button type="button" class="btn btn-warning me-1 btn-wave" id="solidwarningToastBtn">Warning</button>
+    <button type="button" class="btn btn-info me-1 btn-wave" id="solidinfoToastBtn">Info</button>
+    <button type="button" class="btn btn-success me-1 btn-wave" id="solidsuccessToastBtn">Success</button>
+    <button type="button" class="btn btn-danger me-1 btn-wave" id="soliddangerToastBtn">Danger</button>
+</div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="solid-warningToast" class="toast colored-toast bg-warning text-dark" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header bg-warning text-dark">
+            <strong class="me-auto" id="solidwarningToastTitle">Th&#xF4;ng b&#xE1;o</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body" id="solidwarningToastContent">
+        </div>
+    </div>
+    <div id="solid-infoToast" class="toast colored-toast bg-info text-fixed-white" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header bg-info text-fixed-white">
+            <strong class="me-auto" id="solidinfoToastTitle">Toast/Default.me-auto_ThongTin</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body" id="solidinfoToastContent">
+        </div>
+    </div>
+    <div id="solid-successToast" class="toast colored-toast bg-success text-white" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header bg-success text-white">
+            <strong class="me-auto" id="solidsuccessToastTitle">Th&#xF4;ng b&#xE1;o</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body" id="solidsuccessToastContent">
+        </div>
+    </div>
+    <div id="solid-dangerToast" class="toast colored-toast bg-danger text-fixed-white" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header bg-danger text-fixed-white">
+            <strong class="me-auto" id="soliddangerToastTitle">Th&#xF4;ng b&#xE1;o</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body" id="soliddangerToastContent">
+        </div>
+    </div>
+</div>
+
+		
+
+<style>
+	.container img {
+		max-width: 100%;
+		height: auto;
+	}
+</style>
+
+<link rel="stylesheet" href="/css/PublishCss/PIntroduce/style.css" />
+
+<div style="text-align: justify">
+<div class="d-flex flex-column w-100 justify-content-center align-self-middle" style="height:200px;"><h1 class="text-white text-center fw-bold mb-3">Giờ hoạt động</h1></div><div class="hero_section"><div class="wrapper_intro_body container pb-5"><div class="row mt-3"><div class="col-md-9 col-12 d-flex flex-column lh-lg"><p><span class="mt-2 fw-bold fs-5">Phục vụ theo giờ hành chính: &nbsp;P.Dịch vụ TT&nbsp;</span></p><p><span class="text-justify ps-2 fw-semibold">- Từ thứ 2 - thứ 6</span></p><div class="ps-4 d-flex flex-column lh-lg"><span class="ps-4 text-decoration-underline">Sáng</span><span class="ps-4">: 8h00 - 11h45 </span><span class="ps-4 text-decoration-underline">Chiều</span><span class="ps-4">: 13h30 - 17h00&nbsp;</span></div><p><span class="fw-bold fs-5">Phục vụ theo giờ làm ca: P. Mượn, P. Báo tạp chí, P. Đọc mở, P.Multimedia, P. Đọc tài liệu nội sinh&nbsp;</span></p><p><span class="text-justify ps-2 fw-semibold">- Từ thứ 2 - thứ 5&nbsp;</span></p><div class="ps-4 d-flex flex-column lh-lg"><span class="ps-4 text-decoration-underline">Ca sáng</span><span class="ps-4">: 8h00 - 13h30 </span><span class="ps-4 text-decoration-underline">Ca chiều</span><span class="ps-4">: 13h30 - 21h00&nbsp;</span></div><p><span class="text-justify ps-2 fw-semibold">- Thứ 6&nbsp;</span></p><div class="ps-4 d-flex flex-column lh-lg"><span class="ps-4 text-decoration-underline">Ca sáng </span><span class="ps-4">: 8h00 - 13h30&nbsp;</span></div><p><span class="text-justify ps-2 fw-semibold">- Thứ 7&nbsp;</span></p><div class="ps-4 d-flex flex-column lh-lg"><span class="ps-4 text-decoration-underline">Ca sáng</span><span class="ps-4">: 8h00 - 11h45 </span><span class="ps-4 text-decoration-underline">Ca chiều</span><span class="ps-4">: 13h30 - 17h00&nbsp;</span></div><p><span class="mt-2 fst-italic text-decoration-underline">GHI CHÚ</span><span class="mt-2 fst-italic">: Chiều thứ 6 nghỉ phục vụ để vệ sinh kho&nbsp;</span></p></div><div class="col-md-3 col-0"><img class="image_resized" style="max-height:80vh;width:100%;" src="/img/PublishImg/col_book.png"></div></div></div></div></div>
+
+
+
+		
+
+
+<link rel="stylesheet" href="/css/publishCSS/PHome/footer.css" />
+
+<footer class="footer position-relative pt-5">
+        <div class="section-triangle border-0"></div>
+    <div class="container footer-main border-0">
+        <div class="footer-main-content">
+<div class="footer-main-logo"> <img src="/img/PublishImg/logo_ftu_library_light.png" alt="logo"> </div>
+
+<div><p><strong>Liên hệ</strong></p><p>Địa chỉ: <span>Nhà G - 91 phố Chùa Láng, phường Láng, TP Hà Nội</span></p><p>Website: <a target="_blank" rel="noopener noreferrer" href="https://thuvien.ftu.edu.vn/">https://thuvien.ftu.edu.vn</a></p><p>Email: <span>thuvien@ftu.edu.vn</span></p><p>Fanpage: <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/thuvien.ftu.edu">Thư viện FTU - The Tour Series</a></p></div>
+            <div class="footer-main-visit">
+                <p class="footer-main-visit-number mb-1">Trong ng&#xE0;y: <b>604</b></p>
+                <p class="footer-main-visit-number">S&#x1ED1; l&#x1B0;&#x1EE3;t truy c&#x1EAD;p: <b>1.266</b></p>
+            </div>
+        </div>
+    </div>
+    <div class="footer-copyright w-100 pt-3 pb-3">
+        <div class="container d-flex align-items-center justify-content-between">
+<p class="mb-0 fw-medium">Copyright © Foreign Trade University 2024. All Rights Reserved.</p><div class="footer-social d-flex align-items-center gap-3 mt-md-0 mt-3"> <a href="https://www.facebook.com/thuvien.ftu.edu"><i class="fa-brands fa-facebook"></i></a> <a href="https://www.youtube.com/@foreigntradeuniversityviet1210"><i class="fa-brands fa-youtube"></i></a> <a href="javascript:void(0)" class="position-relative qr-code-btn"> <i class="fa-solid fa-qrcode"></i> <div class="qr-code-block"> <img class="w-100 h-100 object-fit-cover" src="/img/publishImg/qr_code.png" onerror="this.onerror=null; this.src='/img/publishImg/default_img.webp';" alt=""> </div> </a> </div>
+        </div>
+    </div>
+</footer>
+
+		<div class="group-btn-fixed">
+			<a href="tel:0904799598" target="_blank" class="btn-fixed btn-hotline">
+				<i class="fa-solid fa-phone-volume fa-shake"></i>
+			</a>
+			<a href="https://m.me/thuvien.ftu.edu" target="_blank" class="btn-fixed btn-messenger ">
+				<img src="/img/publishImg/icon/messenger_logo.svg" />
+			</a>
+			<a href="#" class="btn-fixed btn-back-to-top">
+				<i class="fa-solid fa-chevron-up"></i>
+			</a>
+		</div>
+</div>
+	<!-- Bootstrap Bundle JS -->
+	<script src="/js/bootstrap.bundle.min.js"></script>
+
+	<script src="/js/const.js?v=9XUPkxna2voNjHas4RnZzyQp_Lk2D8QMfERMHxOofeU"></script>
+	<script src="/js/uc-helpers.js"></script>
+	<script src="/js/ucform-helpers.js"></script>
+	<script src="/js/toast.js?v=PuBkuT-1bTPVcs4ib6kLWXCswN6kSF1_Ab7O3hVMzuo"></script>
+	<script src="/plugins/toastr/toastr.js"></script>
+	<script src="/plugins/swiper/package/swiper-bundle.min.js"></script>
+	<script src="/js/uc-ajax.js"></script>
+	<script>
+		$.ajaxSetup({
+            headers: {
+                UcSite: client_site,
+            }
+        });
+
+		function openLoader() {
+			$(document.body).addClass("loader-modal-open");
+			$("#loaderModal").css("display", "flex");
+		}
+
+		function closeLoader() {
+			$(document.body).removeClass("loader-modal-open");
+			setTimeout(() => $("#loaderModal").hide(), 300);
+		}
+
+		// button back to top
+		const backToTopButton = document.querySelector('.btn-back-to-top');
+
+		window.addEventListener('scroll', () => {
+			if (window.scrollY > 200) {
+				backToTopButton.classList.add("show")
+			} else {
+				backToTopButton.classList.remove("show");
+			}
+		});
+	</script>
+	
+</body>
+</html>

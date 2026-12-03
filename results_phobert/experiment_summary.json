@@ -1,68 +1,62 @@
 {
-  "dataset": {
-    "total_samples": 400,
-    "has_schedule": 200,
-    "no_schedule": 200,
-    "train": 240,
-    "validation": 80,
-    "test_holdout": 80
-  },
   "environment": {
-    "OS": "Windows 11",
-    "Python": "3.13.5",
+    "OS": "Windows-11-10.0.26300-SP0",
+    "Python": "3.13.14",
     "PyTorch": "2.14.1+cpu",
     "Transformers": "5.20.2",
-    "PyVi": "0.1.1",
+    "PyVi": "pyvi",
     "Scikit-learn": "1.9.1",
     "Pandas": "3.1.0",
-    "Hardware": "CPU (AMD Ryzen 5 5600H, 8 threads)",
-    "Seed": 42
+    "CUDA_available": false,
+    "Device": "CPU",
+    "CPU_count": 8,
+    "Random_Seed": 42
   },
-  "phobert": {
-    "model": "vinai/phobert-base-v2",
-    "train_time_sec": 444.64,
-    "epochs_trained": 3,
-    "best_threshold_val": 0.2,
-    "test_holdout": {
-      "accuracy": 1.0,
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
-      "fn_count": 0,
-      "fp_count": 0,
-      "latency_ms": 112.81,
-      "confusion_matrix": [
-        [
-          40,
-          0
-        ],
-        [
-          0,
-          40
-        ]
-      ]
+  "train_time_seconds": 935.0406091999903,
+  "best_threshold_validation": 0.2,
+  "comparison": [
+    {
+      "Model": "TF-IDF + Multinomial Naive Bayes",
+      "Accuracy": 0.9,
+      "Precision": 0.8636363636363636,
+      "Recall": 0.95,
+      "F1": 0.9047619047619048,
+      "Latency (ms)": 0.65609624980425,
+      "FN (Missed)": 2,
+      "FP (Extra)": 6
+    },
+    {
+      "Model": "TF-IDF + Logistic Regression",
+      "Accuracy": 0.9375,
+      "Precision": 0.926829268292683,
+      "Recall": 0.95,
+      "F1": 0.9382716049382716,
+      "Latency (ms)": 0.15370125001936685,
+      "FN (Missed)": 2,
+      "FP (Extra)": 3
+    },
+    {
+      "Model": "TF-IDF + Linear SVM (ngram=(1, 1), C=0.5, cw=balanced)",
+      "Accuracy": 0.95,
+      "Precision": 0.9285714285714286,
+      "Recall": 0.975,
+      "F1": 0.9512195121951219,
+      "Latency (ms)": 0.09862874976533931,
+      "FN (Missed)": 1,
+      "FP (Extra)": 3
+    },
+    {
+      "Model": "PhoBERT (vinai/phobert-base-v2, Thresh=0.20)",
+      "Accuracy": 0.9875,
+      "Precision": 0.975609756097561,
+      "Recall": 1.0,
+      "F1": 0.9876543209876543,
+      "Latency (ms)": 96.92266999991261,
+      "FN (Missed)": 0,
+      "FP (Extra)": 1
     }
-  },
-  "linear_svm": {
-    "config": "ngram=(1, 1), C=0.5, class_weight=balanced",
-    "test_holdout": {
-      "accuracy": 1.0,
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
-      "fn_count": 0,
-      "fp_count": 0,
-      "latency_ms": 0.08,
-      "confusion_matrix": [
-        [
-          40,
-          0
-        ],
-        [
-          0,
-          40
-        ]
-      ]
-    }
-  }
+  ],
+  "phobert_fn_count": 0,
+  "phobert_fp_count": 1,
+  "phobert_false_negatives": []
 }

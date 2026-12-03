@@ -1,0 +1,42 @@
+[
+  {
+    "issue_id": "ISSUE-CAP-01",
+    "sample_id": "M1-D03",
+    "related_samples": ["M1-D03", "M1S-D01"],
+    "title": "Dính nội dung ô bảng HTML khi Readability/textContent trích xuất",
+    "status": "OPEN",
+    "target_phase": "Tích hợp và sản phẩm (ngoài phạm vi Đợt B; Đợt B chỉ ghi nhận và đo ảnh hưởng)",
+    "html_fixture_path": "tools/dot_b/fixtures/m1_d03_exam_table.html",
+    "html_fixture_sha256": "bef72c66ae911a654e79f6eeea80992c36bb74cd7bee3ae1914d05f4cd27e556",
+    "repro_script": "node tools/dot_b/capture_html_cases.mjs",
+    "capture_json_path": "tools/dot_b/data/m1_html_captures.json",
+    "affected_information": "Mất dấu phân tách cột <th>/<td>, ghép dính tên môn học + ngày + giờ + phòng (vd: 'Xử lý ngôn ngữ tự nhiên18/12/202607:30D3-201').",
+    "labels": {
+      "v1_0_proposed_raw": "HAS_SCHEDULE_CONTENT",
+      "v1_0_proposed_extension": "HAS_SCHEDULE_CONTENT",
+      "v1_1_proposed_raw": "HAS_SCHEDULE_CONTENT",
+      "v1_1_proposed_extension": "HAS_SCHEDULE_CONTENT",
+      "adjudicated_status": "PENDING"
+    }
+  },
+  {
+    "issue_id": "ISSUE-CAP-02",
+    "sample_id": "M1-D04",
+    "related_samples": ["M1-D04", "M1S-D02"],
+    "title": "Mất thẻ <header> chứa ngày và tiêu đề sự kiện do snapshotPage NOISE_SELECTOR",
+    "status": "OPEN",
+    "target_phase": "Tích hợp và sản phẩm (ngoài phạm vi Đợt B; Đợt B chỉ ghi nhận và đo ảnh hưởng)",
+    "html_fixture_path": "tools/dot_b/fixtures/m1_d04_header_list.html",
+    "html_fixture_sha256": "5b9bc3b9199e4079ec4eb7048670fa83072f104c8c69c27a2eb785e6eae3725b",
+    "repro_script": "node tools/dot_b/capture_html_cases.mjs",
+    "capture_json_path": "tools/dot_b/data/m1_html_captures.json",
+    "affected_information": "Mất hoàn toàn tiêu đề sự kiện ('LỊCH BẢO VỆ ĐỒ ÁN TỐT NGHIỆP') và ngày ('10/12/2026'); mất bullet <ul>/<li>.",
+    "labels": {
+      "v1_0_proposed_raw": "HAS_SCHEDULE_CONTENT",
+      "v1_0_proposed_extension": "NEEDS_CONTEXT",
+      "v1_1_proposed_raw": "HAS_SCHEDULE_CONTENT",
+      "v1_1_proposed_extension": "HAS_SCHEDULE_CONTENT",
+      "adjudicated_status": "PENDING"
+    }
+  }
+]

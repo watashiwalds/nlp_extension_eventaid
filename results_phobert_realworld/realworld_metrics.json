@@ -13,25 +13,25 @@
     "provenance": "Frozen at 0.20 from seed-experiment validation set optimal recall/F1 search. No tuning on holdout."
   },
   "metrics": {
-    "accuracy": 0.8666666666666667,
-    "precision": 0.7837837837837838,
+    "accuracy": 1.0,
+    "precision": 1.0,
     "recall": 1.0,
-    "f1": 0.8787878787878788,
+    "f1": 1.0,
     "tp": 29,
-    "tn": 23,
-    "fp": 8,
+    "tn": 31,
+    "fp": 0,
     "fn": 0
   },
   "latency": {
-    "mean_ms": 334.3556450214237,
-    "p95_ms": 896.6745500685643,
+    "mean_ms": 128.02163999828431,
+    "p95_ms": 151.80113498936407,
     "unit": "milliseconds_per_sample"
   },
   "bootstrap_95_ci": {
     "n_resamples": 2000,
     "f1_ci": [
-      0.7837544065804936,
-      0.9552238805970149
+      1.0,
+      1.0
     ],
     "recall_ci": [
       1.0,
@@ -69,7 +69,7 @@
     },
     "faq": {
       "count": 7,
-      "accuracy": 0.8571428571428571,
+      "accuracy": 1.0,
       "recall": 0.0,
       "precision": 0.0,
       "f1": 0.0,

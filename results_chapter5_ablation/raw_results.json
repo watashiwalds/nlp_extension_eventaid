@@ -1,0 +1,2053 @@
+{
+  "s1": [
+    {
+      "sample_id": "REAL_082",
+      "text": "Lịch bảo vệ đề cương nghiên cứu khoa học cấp khoa diễn ra vào 08h00 sáng thứ Bảy ngày 12/12/2026.",
+      "label": 1,
+      "case_type": "academic_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Lịch bảo vệ đề cương nghiên cứu khoa học cấp khoa",
+          "start": "2026-12-12T08:00:00",
+          "startRaw": "08h00 sáng thứ Bảy ngày 12/12/2026"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 0.0,
+      "llm_ms": 17127.89,
+      "total_ms": 17127.89
+    },
+    {
+      "sample_id": "POS_18_06",
+      "text": "Mốc chốt danh sách khách mời là 15:30 ngày 18/12.",
+      "label": 1,
+      "case_type": "deadline",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Mốc chốt danh sách khách mời",
+          "start": "2026-12-18T15:30:00",
+          "startRaw": "15:30 ngày 18/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 0.0,
+      "llm_ms": 7179.66,
+      "total_ms": 7179.66
+    },
+    {
+      "sample_id": "REAL_083",
+      "text": "Thông báo đổi lịch: Buổi họp phụ huynh cuối kỳ 1 dời từ sáng thứ Bảy sang 14h00 chiều Chủ Nhật ngày 20/12.",
+      "label": 1,
+      "case_type": "rescheduled_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Buổi họp phụ huynh cuối kỳ 1",
+          "start": "2026-12-20T14:00:00+07:00",
+          "startRaw": "14h00 chiều Chủ Nhật ngày 20/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 0.0,
+      "llm_ms": 6521.81,
+      "total_ms": 6521.81
+    },
+    {
+      "sample_id": "REAL_297",
+      "text": "Xe buýt tuyến 08B tăng cường tần suất chạy mỗi 10 phút một chuyến vào khung giờ cao điểm 06:30 - 08:30 các ngày thứ Hai đến thứ Sáu.",
+      "label": 1,
+      "case_type": "recurring_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 0.0,
+      "llm_ms": 1795.29,
+      "total_ms": 1795.29
+    },
+    {
+      "sample_id": "REAL_098",
+      "text": "Nhờ bạn gửi lại bản slide thuyết trình đã chỉnh sửa trước 08h30 sáng mai để mình in tài liệu phát cho hội đồng.",
+      "label": 1,
+      "case_type": "deadline",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 0.0,
+      "llm_ms": 1608.96,
+      "total_ms": 1608.96
+    },
+    {
+      "sample_id": "REAL_097",
+      "text": "Chủ Nhật tuần này lúc 07h30 sáng câu lạc bộ chạy bộ sẽ tập trung tại cổng công viên Thống Nhất.",
+      "label": 1,
+      "case_type": "social_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Tập luyện câu lạc bộ chạy bộ",
+          "start": "2026-12-06T07:30:00",
+          "startRaw": "Chủ Nhật tuần này lúc 07h30 sáng"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 0.0,
+      "llm_ms": 5862.77,
+      "total_ms": 5862.77
+    },
+    {
+      "sample_id": "REAL_291",
+      "text": "Người nộp thuế lưu ý thời hạn nộp tờ khai thuế thu nhập cá nhân quý 4 là chậm nhất ngày 31/12.",
+      "label": 1,
+      "case_type": "deadline",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Hạn chót nộp tờ khai thuế thu nhập cá nhân quý 4",
+          "start": "2026-12-31",
+          "startRaw": "31/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 0.0,
+      "llm_ms": 4911.75,
+      "total_ms": 4911.75
+    },
+    {
+      "sample_id": "REAL_084",
+      "text": "Mỗi tối thứ Ba và thứ Năm lúc 20:30 mình có lịch dạy kèm online cho nhóm học sinh lớp 12.",
+      "label": 1,
+      "case_type": "recurring_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Lịch dạy kèm online cho nhóm học sinh lớp 12",
+          "start": "2026-12-09TH20:30",
+          "startRaw": "Thứ Ba lúc 20:30"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 0.0,
+      "llm_ms": 5476.63,
+      "total_ms": 5476.63
+    },
+    {
+      "sample_id": "POS_19_07",
+      "text": "Buổi demo sản phẩm dự kiến diễn ra thứ Sáu tuần này, lúc 16:00, tại phòng họp số 2.",
+      "label": 1,
+      "case_type": "scheduled_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Buổi demo sản phẩm",
+          "start": "2026-12-05T16:00:00",
+          "startRaw": "thứ Sáu tuần này, lúc 16:00"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 0.0,
+      "llm_ms": 5491.61,
+      "total_ms": 5491.61
+    },
+    {
+      "sample_id": "REAL_293",
+      "text": "Lịch thi thực hành môn Mạng máy tính ca 2 được dời từ phòng Lab 201 sang phòng Lab 405 vào lúc 15:30 ngày 14/12.",
+      "label": 1,
+      "case_type": "rescheduled_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Lịch thi thực hành môn Mạng máy tính ca 2",
+          "start": "2026-12-14TH15:30",
+          "startRaw": "15:30 ngày 14/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 0.0,
+      "llm_ms": 5907.31,
+      "total_ms": 5907.31
+    },
+    {
+      "sample_id": "REAL_094",
+      "text": "Sinh viên đăng ký dự thi cải thiện điểm học phần hạn chót đến 16h30 ngày 18/12/2026 tại phòng Đào tạo.",
+      "label": 1,
+      "case_type": "deadline",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Đăng ký dự thi cải thiện điểm học",
+          "start": "2026-12-18T16:30:00",
+          "startRaw": "16h30 ngày 18/12/2026"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 0.0,
+      "llm_ms": 6299.19,
+      "total_ms": 6299.19
+    },
+    {
+      "sample_id": "REAL_289",
+      "text": "Hội đồng xét duyệt đề tài nghiên cứu khoa học sinh viên sẽ họp đánh giá vào 08:30 sáng ngày 16/12 tại phòng hội thảo Tạ Quang Bửu.",
+      "label": 1,
+      "case_type": "scheduled_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Hội đồng xét duyệt đề tài nghiên cứu khoa học sinh viên họp đánh giá",
+          "start": "2026-12-16T08:30:00",
+          "startRaw": "08:30 sáng ngày 16/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 0.0,
+      "llm_ms": 6314.79,
+      "total_ms": 6314.79
+    },
+    {
+      "sample_id": "REAL_096",
+      "text": "Hủy cuộc họp định kỳ lúc 14h00 chiều nay do toàn bộ team tập trung xử lý sự cố server.",
+      "label": 1,
+      "case_type": "cancelled_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Hủy cuộc họp định kỳ",
+          "start": null,
+          "startRaw": "14h00 chiều nay"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 0.0,
+      "llm_ms": 3665.34,
+      "total_ms": 3665.34
+    },
+    {
+      "sample_id": "REAL_091",
+      "text": "Tối nay 20h00 team mình họp chốt kịch bản quay video TikTok cho chiến dịch Giáng sinh nha.",
+      "label": 1,
+      "case_type": "chat_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Họp chốt kịch bản quay video TikTok cho chiến dịch Giáng sinh",
+          "start": "2026-12-03T20:00:00+07:00",
+          "startRaw": "Tối nay 20h00"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 0.0,
+      "llm_ms": 6161.59,
+      "total_ms": 6161.59
+    },
+    {
+      "sample_id": "REAL_085",
+      "text": "Hạn cuối thanh toán hóa đơn tiền điện tháng này là 23h59 ngày 15/12 để tránh bị ngắt điện tự động.",
+      "label": 1,
+      "case_type": "deadline",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Hạn cuối thanh toán hóa đơn tiền điện tháng này",
+          "start": "2026-12-15T23:59",
+          "startRaw": "23h59 ngày 15/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 0.0,
+      "llm_ms": 5742.16,
+      "total_ms": 5742.16
+    },
+    {
+      "sample_id": "REAL_295",
+      "text": "Các nhóm tham dự cuộc thi Sáng tạo trẻ cần hoàn thiện sản phẩm mẫu và nộp video giới thiệu trước 22:00 ngày 18/12.",
+      "label": 1,
+      "case_type": "deadline",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Hạn chót nộp sản phẩm mẫu và video giới thiệu cuộc thi Sáng tạo trẻ",
+          "start": "2026-12-18T22:00:00",
+          "startRaw": "22:00 ngày 18/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 0.0,
+      "llm_ms": 6490.7,
+      "total_ms": 6490.7
+    },
+    {
+      "sample_id": "REAL_296",
+      "text": "Phòng khám nha khoa nhắc anh Minh có lịch hẹn lấy cao răng định kỳ vào 17:30 chiều thứ Năm ngày 11/12.",
+      "label": 1,
+      "case_type": "scheduled_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Lấy cao răng định kỳ",
+          "start": "2026-12-17T17:30:00",
+          "startRaw": "17:30 chiều thứ Năm ngày 11/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 0.0,
+      "llm_ms": 5876.88,
+      "total_ms": 5876.88
+    },
+    {
+      "sample_id": "REAL_099",
+      "text": "Hàng tuần vào lúc 10:00 sáng thứ Bảy bộ phận kho tiến hành kiểm kê hàng hóa định kỳ.",
+      "label": 1,
+      "case_type": "recurring_task",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Kiểm kê hàng hóa định kỳ",
+          "start": "2026-12-05 10:00",
+          "startRaw": "10:00 sáng thứ Bảy"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 0.0,
+      "llm_ms": 4848.81,
+      "total_ms": 4848.81
+    },
+    {
+      "sample_id": "REAL_086",
+      "text": "Sáng mai 9h15 có cuộc gọi phỏng vấn nhanh 20 phút với bạn HR bên công ty ABC qua điện thoại.",
+      "label": 1,
+      "case_type": "interview_invite",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Cuộc gọi phỏng vấn nhanh với HR công ty ABC",
+          "start": "2026-12-04T09:15:00",
+          "startRaw": "Sáng mai 9h15"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 0.0,
+      "llm_ms": 5575.91,
+      "total_ms": 5575.91
+    },
+    {
+      "sample_id": "POS_HANDOVER_REAL",
+      "text": "Hôm nay t đau lưng quá nên xin về sớm tầm 4h hơn nha. M check giùm t cái mail đối tác, rep trước 5h30 nhé. À mai 9r họp với sếp Cường ở phòng kính, còn đơn shipper để t nhận hộ.",
+      "label": 1,
+      "case_type": "handover_chat",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Họp với sếp Cường",
+          "start": "2026-12-04T09:00:00",
+          "startRaw": "mai 9r"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 0.0,
+      "llm_ms": 5382.25,
+      "total_ms": 5382.25
+    },
+    {
+      "sample_id": "REAL_396",
+      "text": "Khách hàng vui lòng giữ lại hóa đơn mua hàng bản giấy để thuận tiện cho việc đổi trả nếu sản phẩm lỗi.",
+      "label": 0,
+      "case_type": "hard_neg_task_no_deadline",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 0.0,
+      "llm_ms": 1561.9,
+      "total_ms": 1561.9
+    },
+    {
+      "sample_id": "REAL_395",
+      "text": "Chương trình khuyến mãi giảm giá cuối mùa sẽ áp dụng cho tới khi hết số lượng hàng tồn kho.",
+      "label": 0,
+      "case_type": "hard_neg_vague_time",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 0.0,
+      "llm_ms": 1409.27,
+      "total_ms": 1409.27
+    },
+    {
+      "sample_id": "REAL_184",
+      "text": "Báo cáo tổng kết hoạt động kinh doanh năm 2025 đã được lưu trữ trong kho dữ liệu.",
+      "label": 0,
+      "case_type": "hard_neg_past_year",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 0.0,
+      "llm_ms": 1447.51,
+      "total_ms": 1447.51
+    },
+    {
+      "sample_id": "REAL_188",
+      "text": "Thời lượng trung bình của mỗi video bài giảng là khoảng 20 phút.",
+      "label": 0,
+      "case_type": "hard_neg_duration",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 0.0,
+      "llm_ms": 1314.58,
+      "total_ms": 1314.58
+    },
+    {
+      "sample_id": "REAL_390",
+      "text": "Buổi lễ khai giảng năm học mới đã diễn ra trang trọng hồi tháng 9 với sự tham dự của đông đảo tân sinh viên.",
+      "label": 0,
+      "case_type": "hard_neg_past_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 0.0,
+      "llm_ms": 1597.64,
+      "total_ms": 1597.64
+    },
+    {
+      "sample_id": "REAL_183",
+      "text": "Siêu thị mở cửa từ 07h30 sáng đến 22h00 tối tất cả các ngày trong tuần kể cả ngày lễ.",
+      "label": 0,
+      "case_type": "hard_neg_business_hours",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 0.0,
+      "llm_ms": 1599.94,
+      "total_ms": 1599.94
+    },
+    {
+      "sample_id": "REAL_186",
+      "text": "Chương trình khuyến mãi áp dụng cho khách hàng có ngày sinh nhật trong tháng 12.",
+      "label": 0,
+      "case_type": "hard_neg_month_only",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 0.0,
+      "llm_ms": 1400.45,
+      "total_ms": 1400.45
+    },
+    {
+      "sample_id": "REAL_389",
+      "text": "Nhà hàng sẽ mở thêm chi nhánh tại quận Cầu Giấy vào dịp đầu năm mới với nhiều ưu đãi hấp dẫn.",
+      "label": 0,
+      "case_type": "hard_neg_vague_time",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 0.0,
+      "llm_ms": 1466.76,
+      "total_ms": 1466.76
+    },
+    {
+      "sample_id": "REAL_191",
+      "text": "Lúc 10h sáng hôm qua bên ngân hàng đã gọi điện xác nhận mở thẻ thành công cho mình rồi.",
+      "label": 0,
+      "case_type": "hard_neg_past_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 0.0,
+      "llm_ms": 1468.12,
+      "total_ms": 1468.12
+    },
+    {
+      "sample_id": "REAL_182",
+      "text": "Bạn đợi hệ thống đồng bộ dữ liệu trong khoảng 5 phút rồi tải lại trang nhé.",
+      "label": 0,
+      "case_type": "hard_neg_countdown",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 0.0,
+      "llm_ms": 2416.57,
+      "total_ms": 2416.57
+    },
+    {
+      "sample_id": "REAL_397",
+      "text": "Điểm chuẩn trúng tuyển ngành Khoa học máy tính năm ngoái là 27,5 điểm theo tổ hợp A00.",
+      "label": 0,
+      "case_type": "hard_neg_number_noise",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 0.0,
+      "llm_ms": 1477.37,
+      "total_ms": 1477.37
+    },
+    {
+      "sample_id": "REAL_194",
+      "text": "Số hợp đồng 15/12-HĐKT đã được hai bên ký kết và lưu giữ mỗi bên một bản.",
+      "label": 0,
+      "case_type": "hard_neg_date_as_code",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 0.0,
+      "llm_ms": 1680.31,
+      "total_ms": 1680.31
+    },
+    {
+      "sample_id": "REAL_398",
+      "text": "Lớp học bơi cơ bản khóa tháng 11 đã tổng kết và cấp chứng chỉ hoàn thành cho 30 học viên.",
+      "label": 0,
+      "case_type": "hard_neg_past_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 0.0,
+      "llm_ms": 1619.71,
+      "total_ms": 1619.71
+    },
+    {
+      "sample_id": "REAL_181",
+      "text": "Tối qua lúc 20h00 đội tuyển Việt Nam đã giành chiến thắng thuyết phục trong trận giao hữu.",
+      "label": 0,
+      "case_type": "hard_neg_past_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 0.0,
+      "llm_ms": 1528.52,
+      "total_ms": 1528.52
+    },
+    {
+      "sample_id": "REAL_393",
+      "text": "Đoàn kiểm tra liên ngành đã hoàn thành công tác thanh tra an toàn thực phẩm tại các bếp ăn tập thể tuần qua.",
+      "label": 0,
+      "case_type": "hard_neg_past_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 0.0,
+      "llm_ms": 1503.9,
+      "total_ms": 1503.9
+    },
+    {
+      "sample_id": "REAL_197",
+      "text": "Sự cố mất điện sáng nay đã được khắc phục hoàn toàn sau 40 phút xử lý.",
+      "label": 0,
+      "case_type": "hard_neg_past_duration",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 0.0,
+      "llm_ms": 1563.23,
+      "total_ms": 1563.23
+    },
+    {
+      "sample_id": "REAL_400",
+      "text": "Bác tài xế đang đứng chờ ở cổng sau, sẽ tới đón bạn trong vòng 3 phút nữa.",
+      "label": 0,
+      "case_type": "hard_neg_countdown",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 0.0,
+      "llm_ms": 1473.29,
+      "total_ms": 1473.29
+    },
+    {
+      "sample_id": "REAL_392",
+      "text": "Chính sách đổi trả miễn phí áp dụng trong vòng 7 ngày đầu nếu phát hiện lỗi kỹ thuật từ nhà sản xuất.",
+      "label": 0,
+      "case_type": "hard_neg_number_noise",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 0.0,
+      "llm_ms": 1618.37,
+      "total_ms": 1618.37
+    },
+    {
+      "sample_id": "REAL_195",
+      "text": "Đừng quên kiểm tra lại kết nối mạng và micro trước khi tham gia cuộc họp trực tuyến.",
+      "label": 0,
+      "case_type": "generic_task_no_time",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 0.0,
+      "llm_ms": 1642.43,
+      "total_ms": 1642.43
+    },
+    {
+      "sample_id": "REAL_196",
+      "text": "Khu vực đỗ xe máy của nhân viên nằm ở tầng hầm B1 và B2 của tòa nhà.",
+      "label": 0,
+      "case_type": "facility_info",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 0.0,
+      "llm_ms": 1610.16,
+      "total_ms": 1610.16
+    }
+  ],
+  "s2": [
+    {
+      "sample_id": "REAL_082",
+      "text": "Lịch bảo vệ đề cương nghiên cứu khoa học cấp khoa diễn ra vào 08h00 sáng thứ Bảy ngày 12/12/2026.",
+      "label": 1,
+      "case_type": "academic_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Lịch bảo vệ đề cương nghiên cứu khoa học cấp khoa",
+          "start": "2026-12-12T08:00:00",
+          "startRaw": "08h00 sáng thứ Bảy ngày 12/12/2026"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 1840.72,
+      "llm_ms": 7908.51,
+      "total_ms": 9749.23
+    },
+    {
+      "sample_id": "POS_18_06",
+      "text": "Mốc chốt danh sách khách mời là 15:30 ngày 18/12.",
+      "label": 1,
+      "case_type": "deadline",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Mốc chốt danh sách khách mời",
+          "start": "2026-12-18T15:30:00",
+          "startRaw": "15:30 ngày 18/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 147.21,
+      "llm_ms": 6143.05,
+      "total_ms": 6290.26
+    },
+    {
+      "sample_id": "REAL_083",
+      "text": "Thông báo đổi lịch: Buổi họp phụ huynh cuối kỳ 1 dời từ sáng thứ Bảy sang 14h00 chiều Chủ Nhật ngày 20/12.",
+      "label": 1,
+      "case_type": "rescheduled_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Buổi họp phụ huynh cuối kỳ 1",
+          "start": "2026-12-20T14:00:00",
+          "startRaw": "14h00 chiều Chủ Nhật ngày 20/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 129.44,
+      "llm_ms": 7441.95,
+      "total_ms": 7571.38
+    },
+    {
+      "sample_id": "REAL_297",
+      "text": "Xe buýt tuyến 08B tăng cường tần suất chạy mỗi 10 phút một chuyến vào khung giờ cao điểm 06:30 - 08:30 các ngày thứ Hai đến thứ Sáu.",
+      "label": 1,
+      "case_type": "recurring_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 145.18,
+      "llm_ms": 1950.59,
+      "total_ms": 2095.77
+    },
+    {
+      "sample_id": "REAL_098",
+      "text": "Nhờ bạn gửi lại bản slide thuyết trình đã chỉnh sửa trước 08h30 sáng mai để mình in tài liệu phát cho hội đồng.",
+      "label": 1,
+      "case_type": "deadline",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 156.35,
+      "llm_ms": 1617.8,
+      "total_ms": 1774.15
+    },
+    {
+      "sample_id": "REAL_097",
+      "text": "Chủ Nhật tuần này lúc 07h30 sáng câu lạc bộ chạy bộ sẽ tập trung tại cổng công viên Thống Nhất.",
+      "label": 1,
+      "case_type": "social_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Tập luyện câu lạc bộ chạy bộ",
+          "start": "2026-12-06T07:30:00+07:00",
+          "startRaw": "Chủ Nhật tuần này lúc 07h30 sáng"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 86.92,
+      "llm_ms": 6353.82,
+      "total_ms": 6440.75
+    },
+    {
+      "sample_id": "REAL_291",
+      "text": "Người nộp thuế lưu ý thời hạn nộp tờ khai thuế thu nhập cá nhân quý 4 là chậm nhất ngày 31/12.",
+      "label": 1,
+      "case_type": "deadline",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Hạn chót nộp tờ khai thuế thu nhập cá nhân quý 4",
+          "start": "2026-12-31",
+          "startRaw": "31/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 124.23,
+      "llm_ms": 5316.96,
+      "total_ms": 5441.19
+    },
+    {
+      "sample_id": "REAL_084",
+      "text": "Mỗi tối thứ Ba và thứ Năm lúc 20:30 mình có lịch dạy kèm online cho nhóm học sinh lớp 12.",
+      "label": 1,
+      "case_type": "recurring_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Lịch dạy kèm online cho nhóm học sinh lớp 12",
+          "start": "2026-12-09TH20:30",
+          "startRaw": "Thứ Ba lúc 20:30"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 81.56,
+      "llm_ms": 5875.29,
+      "total_ms": 5956.85
+    },
+    {
+      "sample_id": "POS_19_07",
+      "text": "Buổi demo sản phẩm dự kiến diễn ra thứ Sáu tuần này, lúc 16:00, tại phòng họp số 2.",
+      "label": 1,
+      "case_type": "scheduled_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Buổi demo sản phẩm",
+          "start": "2026-12-05T16:00:00",
+          "startRaw": "thứ Sáu tuần này, lúc 16:00"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 92.24,
+      "llm_ms": 6101.88,
+      "total_ms": 6194.13
+    },
+    {
+      "sample_id": "REAL_293",
+      "text": "Lịch thi thực hành môn Mạng máy tính ca 2 được dời từ phòng Lab 201 sang phòng Lab 405 vào lúc 15:30 ngày 14/12.",
+      "label": 1,
+      "case_type": "rescheduled_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Lịch thi thực hành môn Mạng máy tính ca 2",
+          "start": "2026-12-14T15:30:00",
+          "startRaw": "15:30 ngày 14/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 156.34,
+      "llm_ms": 5998.75,
+      "total_ms": 6155.09
+    },
+    {
+      "sample_id": "REAL_094",
+      "text": "Sinh viên đăng ký dự thi cải thiện điểm học phần hạn chót đến 16h30 ngày 18/12/2026 tại phòng Đào tạo.",
+      "label": 1,
+      "case_type": "deadline",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Đăng ký dự thi cải thiện điểm học",
+          "start": "2026-12-18T16:30:00",
+          "startRaw": "16h30 ngày 18/12/2026"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 62.25,
+      "llm_ms": 6216.48,
+      "total_ms": 6278.72
+    },
+    {
+      "sample_id": "REAL_289",
+      "text": "Hội đồng xét duyệt đề tài nghiên cứu khoa học sinh viên sẽ họp đánh giá vào 08:30 sáng ngày 16/12 tại phòng hội thảo Tạ Quang Bửu.",
+      "label": 1,
+      "case_type": "scheduled_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Hội đồng xét duyệt đề tài nghiên cứu khoa học sinh viên họp đánh giá",
+          "start": "2026-12-16T08:30:00",
+          "startRaw": "08:30 sáng ngày 16/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 90.96,
+      "llm_ms": 6688.82,
+      "total_ms": 6779.78
+    },
+    {
+      "sample_id": "REAL_096",
+      "text": "Hủy cuộc họp định kỳ lúc 14h00 chiều nay do toàn bộ team tập trung xử lý sự cố server.",
+      "label": 1,
+      "case_type": "cancelled_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Hủy cuộc họp định kỳ",
+          "start": null,
+          "startRaw": "14h00 chiều nay"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 142.77,
+      "llm_ms": 3654.2,
+      "total_ms": 3796.98
+    },
+    {
+      "sample_id": "REAL_091",
+      "text": "Tối nay 20h00 team mình họp chốt kịch bản quay video TikTok cho chiến dịch Giáng sinh nha.",
+      "label": 1,
+      "case_type": "chat_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Họp chốt kịch bản quay video TikTok cho chiến dịch Giáng sinh",
+          "start": "2026-12-03T20:00:00+07:00",
+          "startRaw": "Tối nay 20h00"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 72.66,
+      "llm_ms": 6192.81,
+      "total_ms": 6265.46
+    },
+    {
+      "sample_id": "REAL_085",
+      "text": "Hạn cuối thanh toán hóa đơn tiền điện tháng này là 23h59 ngày 15/12 để tránh bị ngắt điện tự động.",
+      "label": 1,
+      "case_type": "deadline",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Hạn cuối thanh toán hóa đơn tiền điện tháng này",
+          "start": "2026-12-15T23:59",
+          "startRaw": "23h59 ngày 15/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 156.43,
+      "llm_ms": 5813.19,
+      "total_ms": 5969.61
+    },
+    {
+      "sample_id": "REAL_295",
+      "text": "Các nhóm tham dự cuộc thi Sáng tạo trẻ cần hoàn thiện sản phẩm mẫu và nộp video giới thiệu trước 22:00 ngày 18/12.",
+      "label": 1,
+      "case_type": "deadline",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Hạn chót nộp sản phẩm mẫu và video giới thiệu cuộc thi Sáng tạo trẻ",
+          "start": "2026-12-18T22:00:00",
+          "startRaw": "22:00 ngày 18/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 78.63,
+      "llm_ms": 6636.89,
+      "total_ms": 6715.52
+    },
+    {
+      "sample_id": "REAL_296",
+      "text": "Phòng khám nha khoa nhắc anh Minh có lịch hẹn lấy cao răng định kỳ vào 17:30 chiều thứ Năm ngày 11/12.",
+      "label": 1,
+      "case_type": "scheduled_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Lấy cao răng định kỳ",
+          "start": "2026-12-17T17:30:00",
+          "startRaw": "17:30 chiều thứ Năm ngày 11/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 68.11,
+      "llm_ms": 5780.2,
+      "total_ms": 5848.31
+    },
+    {
+      "sample_id": "REAL_099",
+      "text": "Hàng tuần vào lúc 10:00 sáng thứ Bảy bộ phận kho tiến hành kiểm kê hàng hóa định kỳ.",
+      "label": 1,
+      "case_type": "recurring_task",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Kiểm kê hàng hóa định kỳ",
+          "start": "2026-12-05T10:00:00",
+          "startRaw": "10:00 sáng thứ Bảy"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 205.82,
+      "llm_ms": 5452.78,
+      "total_ms": 5658.6
+    },
+    {
+      "sample_id": "REAL_086",
+      "text": "Sáng mai 9h15 có cuộc gọi phỏng vấn nhanh 20 phút với bạn HR bên công ty ABC qua điện thoại.",
+      "label": 1,
+      "case_type": "interview_invite",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Cuộc gọi phỏng vấn nhanh với HR công ty ABC",
+          "start": "2026-12-04T09:15:00",
+          "startRaw": "Sáng mai 9h15"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 67.83,
+      "llm_ms": 5469.4,
+      "total_ms": 5537.23
+    },
+    {
+      "sample_id": "POS_HANDOVER_REAL",
+      "text": "Hôm nay t đau lưng quá nên xin về sớm tầm 4h hơn nha. M check giùm t cái mail đối tác, rep trước 5h30 nhé. À mai 9r họp với sếp Cường ở phòng kính, còn đơn shipper để t nhận hộ.",
+      "label": 1,
+      "case_type": "handover_chat",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Họp với sếp Cường",
+          "start": "2026-12-04T09:00:00",
+          "startRaw": "mai 9r"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 168.14,
+      "llm_ms": 5284.03,
+      "total_ms": 5452.17
+    },
+    {
+      "sample_id": "REAL_396",
+      "text": "Khách hàng vui lòng giữ lại hóa đơn mua hàng bản giấy để thuận tiện cho việc đổi trả nếu sản phẩm lỗi.",
+      "label": 0,
+      "case_type": "hard_neg_task_no_deadline",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 88.92,
+      "llm_ms": 0.0,
+      "total_ms": 88.92
+    },
+    {
+      "sample_id": "REAL_395",
+      "text": "Chương trình khuyến mãi giảm giá cuối mùa sẽ áp dụng cho tới khi hết số lượng hàng tồn kho.",
+      "label": 0,
+      "case_type": "hard_neg_vague_time",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 75.72,
+      "llm_ms": 0.0,
+      "total_ms": 75.72
+    },
+    {
+      "sample_id": "REAL_184",
+      "text": "Báo cáo tổng kết hoạt động kinh doanh năm 2025 đã được lưu trữ trong kho dữ liệu.",
+      "label": 0,
+      "case_type": "hard_neg_past_year",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 74.49,
+      "llm_ms": 0.0,
+      "total_ms": 74.49
+    },
+    {
+      "sample_id": "REAL_188",
+      "text": "Thời lượng trung bình của mỗi video bài giảng là khoảng 20 phút.",
+      "label": 0,
+      "case_type": "hard_neg_duration",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 62.5,
+      "llm_ms": 0.0,
+      "total_ms": 62.5
+    },
+    {
+      "sample_id": "REAL_390",
+      "text": "Buổi lễ khai giảng năm học mới đã diễn ra trang trọng hồi tháng 9 với sự tham dự của đông đảo tân sinh viên.",
+      "label": 0,
+      "case_type": "hard_neg_past_event",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 61.1,
+      "llm_ms": 0.0,
+      "total_ms": 61.1
+    },
+    {
+      "sample_id": "REAL_183",
+      "text": "Siêu thị mở cửa từ 07h30 sáng đến 22h00 tối tất cả các ngày trong tuần kể cả ngày lễ.",
+      "label": 0,
+      "case_type": "hard_neg_business_hours",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 53.82,
+      "llm_ms": 1547.18,
+      "total_ms": 1601.0
+    },
+    {
+      "sample_id": "REAL_186",
+      "text": "Chương trình khuyến mãi áp dụng cho khách hàng có ngày sinh nhật trong tháng 12.",
+      "label": 0,
+      "case_type": "hard_neg_month_only",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 82.58,
+      "llm_ms": 0.0,
+      "total_ms": 82.58
+    },
+    {
+      "sample_id": "REAL_389",
+      "text": "Nhà hàng sẽ mở thêm chi nhánh tại quận Cầu Giấy vào dịp đầu năm mới với nhiều ưu đãi hấp dẫn.",
+      "label": 0,
+      "case_type": "hard_neg_vague_time",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 73.97,
+      "llm_ms": 0.0,
+      "total_ms": 73.97
+    },
+    {
+      "sample_id": "REAL_191",
+      "text": "Lúc 10h sáng hôm qua bên ngân hàng đã gọi điện xác nhận mở thẻ thành công cho mình rồi.",
+      "label": 0,
+      "case_type": "hard_neg_past_event",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 122.28,
+      "llm_ms": 0.0,
+      "total_ms": 122.28
+    },
+    {
+      "sample_id": "REAL_182",
+      "text": "Bạn đợi hệ thống đồng bộ dữ liệu trong khoảng 5 phút rồi tải lại trang nhé.",
+      "label": 0,
+      "case_type": "hard_neg_countdown",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 58.77,
+      "llm_ms": 0.0,
+      "total_ms": 58.77
+    },
+    {
+      "sample_id": "REAL_397",
+      "text": "Điểm chuẩn trúng tuyển ngành Khoa học máy tính năm ngoái là 27,5 điểm theo tổ hợp A00.",
+      "label": 0,
+      "case_type": "hard_neg_number_noise",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 55.82,
+      "llm_ms": 0.0,
+      "total_ms": 55.82
+    },
+    {
+      "sample_id": "REAL_194",
+      "text": "Số hợp đồng 15/12-HĐKT đã được hai bên ký kết và lưu giữ mỗi bên một bản.",
+      "label": 0,
+      "case_type": "hard_neg_date_as_code",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 56.15,
+      "llm_ms": 0.0,
+      "total_ms": 56.15
+    },
+    {
+      "sample_id": "REAL_398",
+      "text": "Lớp học bơi cơ bản khóa tháng 11 đã tổng kết và cấp chứng chỉ hoàn thành cho 30 học viên.",
+      "label": 0,
+      "case_type": "hard_neg_past_event",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 58.43,
+      "llm_ms": 0.0,
+      "total_ms": 58.43
+    },
+    {
+      "sample_id": "REAL_181",
+      "text": "Tối qua lúc 20h00 đội tuyển Việt Nam đã giành chiến thắng thuyết phục trong trận giao hữu.",
+      "label": 0,
+      "case_type": "hard_neg_past_event",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 54.21,
+      "llm_ms": 0.0,
+      "total_ms": 54.21
+    },
+    {
+      "sample_id": "REAL_393",
+      "text": "Đoàn kiểm tra liên ngành đã hoàn thành công tác thanh tra an toàn thực phẩm tại các bếp ăn tập thể tuần qua.",
+      "label": 0,
+      "case_type": "hard_neg_past_event",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 64.68,
+      "llm_ms": 0.0,
+      "total_ms": 64.68
+    },
+    {
+      "sample_id": "REAL_197",
+      "text": "Sự cố mất điện sáng nay đã được khắc phục hoàn toàn sau 40 phút xử lý.",
+      "label": 0,
+      "case_type": "hard_neg_past_duration",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 55.0,
+      "llm_ms": 0.0,
+      "total_ms": 55.0
+    },
+    {
+      "sample_id": "REAL_400",
+      "text": "Bác tài xế đang đứng chờ ở cổng sau, sẽ tới đón bạn trong vòng 3 phút nữa.",
+      "label": 0,
+      "case_type": "hard_neg_countdown",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 56.87,
+      "llm_ms": 0.0,
+      "total_ms": 56.87
+    },
+    {
+      "sample_id": "REAL_392",
+      "text": "Chính sách đổi trả miễn phí áp dụng trong vòng 7 ngày đầu nếu phát hiện lỗi kỹ thuật từ nhà sản xuất.",
+      "label": 0,
+      "case_type": "hard_neg_number_noise",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 65.59,
+      "llm_ms": 0.0,
+      "total_ms": 65.59
+    },
+    {
+      "sample_id": "REAL_195",
+      "text": "Đừng quên kiểm tra lại kết nối mạng và micro trước khi tham gia cuộc họp trực tuyến.",
+      "label": 0,
+      "case_type": "generic_task_no_time",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 67.81,
+      "llm_ms": 0.0,
+      "total_ms": 67.81
+    },
+    {
+      "sample_id": "REAL_196",
+      "text": "Khu vực đỗ xe máy của nhân viên nằm ở tầng hầm B1 và B2 của tòa nhà.",
+      "label": 0,
+      "case_type": "facility_info",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 70.5,
+      "llm_ms": 0.0,
+      "total_ms": 70.5
+    }
+  ],
+  "s3": [
+    {
+      "sample_id": "REAL_082",
+      "text": "Lịch bảo vệ đề cương nghiên cứu khoa học cấp khoa diễn ra vào 08h00 sáng thứ Bảy ngày 12/12/2026.",
+      "label": 1,
+      "case_type": "academic_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Lịch bảo vệ đề cương nghiên cứu khoa học cấp khoa",
+          "start": "2026-12-12T08:00:00",
+          "startRaw": "08h00 sáng thứ Bảy ngày 12/12/2026"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 251.65,
+      "llm_ms": 6677.87,
+      "total_ms": 6929.51
+    },
+    {
+      "sample_id": "POS_18_06",
+      "text": "Mốc chốt danh sách khách mời là 15:30 ngày 18/12.",
+      "label": 1,
+      "case_type": "deadline",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Mốc chốt danh sách khách mời",
+          "start": "2026-12-18T15:30:00",
+          "startRaw": "15:30 ngày 18/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 15.0,
+      "llm_ms": 5342.67,
+      "total_ms": 5357.67
+    },
+    {
+      "sample_id": "REAL_083",
+      "text": "Thông báo đổi lịch: Buổi họp phụ huynh cuối kỳ 1 dời từ sáng thứ Bảy sang 14h00 chiều Chủ Nhật ngày 20/12.",
+      "label": 1,
+      "case_type": "rescheduled_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Buổi họp phụ huynh cuối kỳ 1",
+          "start": "2026-12-20T14:00:00+07:00",
+          "startRaw": "14h00 chiều Chủ Nhật ngày 20/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 22.76,
+      "llm_ms": 6446.92,
+      "total_ms": 6469.68
+    },
+    {
+      "sample_id": "REAL_297",
+      "text": "Xe buýt tuyến 08B tăng cường tần suất chạy mỗi 10 phút một chuyến vào khung giờ cao điểm 06:30 - 08:30 các ngày thứ Hai đến thứ Sáu.",
+      "label": 1,
+      "case_type": "recurring_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 14.63,
+      "llm_ms": 1783.56,
+      "total_ms": 1798.19
+    },
+    {
+      "sample_id": "REAL_098",
+      "text": "Nhờ bạn gửi lại bản slide thuyết trình đã chỉnh sửa trước 08h30 sáng mai để mình in tài liệu phát cho hội đồng.",
+      "label": 1,
+      "case_type": "deadline",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 17.86,
+      "llm_ms": 1548.58,
+      "total_ms": 1566.44
+    },
+    {
+      "sample_id": "REAL_097",
+      "text": "Chủ Nhật tuần này lúc 07h30 sáng câu lạc bộ chạy bộ sẽ tập trung tại cổng công viên Thống Nhất.",
+      "label": 1,
+      "case_type": "social_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Tập luyện câu lạc bộ chạy bộ",
+          "start": "2026-12-06T07:30:00+07:00",
+          "startRaw": "Chủ Nhật tuần này lúc 07h30 sáng"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 10.62,
+      "llm_ms": 5850.58,
+      "total_ms": 5861.2
+    },
+    {
+      "sample_id": "REAL_291",
+      "text": "Người nộp thuế lưu ý thời hạn nộp tờ khai thuế thu nhập cá nhân quý 4 là chậm nhất ngày 31/12.",
+      "label": 1,
+      "case_type": "deadline",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Hạn chót nộp tờ khai thuế thu nhập cá nhân quý 4",
+          "start": "2026-12-31",
+          "startRaw": "31/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 12.41,
+      "llm_ms": 4930.34,
+      "total_ms": 4942.75
+    },
+    {
+      "sample_id": "REAL_084",
+      "text": "Mỗi tối thứ Ba và thứ Năm lúc 20:30 mình có lịch dạy kèm online cho nhóm học sinh lớp 12.",
+      "label": 1,
+      "case_type": "recurring_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Lịch dạy kèm online cho nhóm học sinh lớp 12",
+          "start": "2026-12-09TH20:30",
+          "startRaw": "Thứ Ba lúc 20:30"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 9.03,
+      "llm_ms": 5427.84,
+      "total_ms": 5436.87
+    },
+    {
+      "sample_id": "POS_19_07",
+      "text": "Buổi demo sản phẩm dự kiến diễn ra thứ Sáu tuần này, lúc 16:00, tại phòng họp số 2.",
+      "label": 1,
+      "case_type": "scheduled_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Buổi demo sản phẩm",
+          "start": "2026-12-05T16:00:00",
+          "startRaw": "thứ Sáu tuần này, lúc 16:00"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 12.77,
+      "llm_ms": 5479.0,
+      "total_ms": 5491.77
+    },
+    {
+      "sample_id": "REAL_293",
+      "text": "Lịch thi thực hành môn Mạng máy tính ca 2 được dời từ phòng Lab 201 sang phòng Lab 405 vào lúc 15:30 ngày 14/12.",
+      "label": 1,
+      "case_type": "rescheduled_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Lịch thi thực hành môn Mạng máy tính ca 2",
+          "start": "2026-12-14T15:30",
+          "startRaw": "15:30 ngày 14/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 7.16,
+      "llm_ms": 5807.62,
+      "total_ms": 5814.77
+    },
+    {
+      "sample_id": "REAL_094",
+      "text": "Sinh viên đăng ký dự thi cải thiện điểm học phần hạn chót đến 16h30 ngày 18/12/2026 tại phòng Đào tạo.",
+      "label": 1,
+      "case_type": "deadline",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Đăng ký dự thi cải thiện điểm học",
+          "start": "2026-12-18T16:30:00",
+          "startRaw": "16h30 ngày 18/12/2026"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 6.76,
+      "llm_ms": 6095.09,
+      "total_ms": 6101.84
+    },
+    {
+      "sample_id": "REAL_289",
+      "text": "Hội đồng xét duyệt đề tài nghiên cứu khoa học sinh viên sẽ họp đánh giá vào 08:30 sáng ngày 16/12 tại phòng hội thảo Tạ Quang Bửu.",
+      "label": 1,
+      "case_type": "scheduled_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Hội đồng xét duyệt đề tài nghiên cứu khoa học sinh viên họp đánh giá",
+          "start": "2026-12-16T08:30:00",
+          "startRaw": "08:30 sáng ngày 16/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 7.55,
+      "llm_ms": 6416.68,
+      "total_ms": 6424.23
+    },
+    {
+      "sample_id": "REAL_096",
+      "text": "Hủy cuộc họp định kỳ lúc 14h00 chiều nay do toàn bộ team tập trung xử lý sự cố server.",
+      "label": 1,
+      "case_type": "cancelled_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Hủy cuộc họp định kỳ",
+          "start": "2026-12-03T14:00:00+07:00",
+          "startRaw": "14h00 chiều nay"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 6.96,
+      "llm_ms": 5383.18,
+      "total_ms": 5390.14
+    },
+    {
+      "sample_id": "REAL_091",
+      "text": "Tối nay 20h00 team mình họp chốt kịch bản quay video TikTok cho chiến dịch Giáng sinh nha.",
+      "label": 1,
+      "case_type": "chat_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Họp chốt kịch bản quay video TikTok cho chiến dịch Giáng sinh",
+          "start": "2026-12-03T20:00:00+07:00",
+          "startRaw": "Tối nay 20h00"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 5.79,
+      "llm_ms": 6115.92,
+      "total_ms": 6121.72
+    },
+    {
+      "sample_id": "REAL_085",
+      "text": "Hạn cuối thanh toán hóa đơn tiền điện tháng này là 23h59 ngày 15/12 để tránh bị ngắt điện tự động.",
+      "label": 1,
+      "case_type": "deadline",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Hạn cuối thanh toán hóa đơn tiền điện tháng này",
+          "start": "2026-12-15T23:59",
+          "startRaw": "23h59 ngày 15/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 7.58,
+      "llm_ms": 5621.59,
+      "total_ms": 5629.16
+    },
+    {
+      "sample_id": "REAL_295",
+      "text": "Các nhóm tham dự cuộc thi Sáng tạo trẻ cần hoàn thiện sản phẩm mẫu và nộp video giới thiệu trước 22:00 ngày 18/12.",
+      "label": 1,
+      "case_type": "deadline",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Hạn chót nộp sản phẩm mẫu và video giới thiệu cuộc thi Sáng tạo trẻ",
+          "start": "2026-12-18T22:00:00",
+          "startRaw": "22:00 ngày 18/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 8.57,
+      "llm_ms": 6559.09,
+      "total_ms": 6567.67
+    },
+    {
+      "sample_id": "REAL_296",
+      "text": "Phòng khám nha khoa nhắc anh Minh có lịch hẹn lấy cao răng định kỳ vào 17:30 chiều thứ Năm ngày 11/12.",
+      "label": 1,
+      "case_type": "scheduled_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Lấy cao răng định kỳ",
+          "start": "2026-12-17T17:30:00",
+          "startRaw": "17:30 chiều thứ Năm ngày 11/12"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 7.16,
+      "llm_ms": 5878.11,
+      "total_ms": 5885.27
+    },
+    {
+      "sample_id": "REAL_099",
+      "text": "Hàng tuần vào lúc 10:00 sáng thứ Bảy bộ phận kho tiến hành kiểm kê hàng hóa định kỳ.",
+      "label": 1,
+      "case_type": "recurring_task",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Kiểm kê hàng hóa định kỳ",
+          "start": "2026-12-05T10:00:00",
+          "startRaw": "10:00 sáng thứ Bảy"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 142.71,
+      "llm_ms": 5280.93,
+      "total_ms": 5423.64
+    },
+    {
+      "sample_id": "REAL_086",
+      "text": "Sáng mai 9h15 có cuộc gọi phỏng vấn nhanh 20 phút với bạn HR bên công ty ABC qua điện thoại.",
+      "label": 1,
+      "case_type": "interview_invite",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 1,
+      "events": [
+        {
+          "title": "Cuộc gọi phỏng vấn nhanh với HR công ty ABC",
+          "start": "2026-12-04T09:15:00",
+          "startRaw": "Sáng mai 9h15"
+        }
+      ],
+      "pred": 1,
+      "gate_ms": 11.52,
+      "llm_ms": 5480.36,
+      "total_ms": 5491.88
+    },
+    {
+      "sample_id": "POS_HANDOVER_REAL",
+      "text": "Hôm nay t đau lưng quá nên xin về sớm tầm 4h hơn nha. M check giùm t cái mail đối tác, rep trước 5h30 nhé. À mai 9r họp với sếp Cường ở phòng kính, còn đơn shipper để t nhận hộ.",
+      "label": 1,
+      "case_type": "handover_chat",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 16.12,
+      "llm_ms": 1988.07,
+      "total_ms": 2004.19
+    },
+    {
+      "sample_id": "REAL_396",
+      "text": "Khách hàng vui lòng giữ lại hóa đơn mua hàng bản giấy để thuận tiện cho việc đổi trả nếu sản phẩm lỗi.",
+      "label": 0,
+      "case_type": "hard_neg_task_no_deadline",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 8.79,
+      "llm_ms": 0.0,
+      "total_ms": 8.79
+    },
+    {
+      "sample_id": "REAL_395",
+      "text": "Chương trình khuyến mãi giảm giá cuối mùa sẽ áp dụng cho tới khi hết số lượng hàng tồn kho.",
+      "label": 0,
+      "case_type": "hard_neg_vague_time",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 8.57,
+      "llm_ms": 1415.67,
+      "total_ms": 1424.25
+    },
+    {
+      "sample_id": "REAL_184",
+      "text": "Báo cáo tổng kết hoạt động kinh doanh năm 2025 đã được lưu trữ trong kho dữ liệu.",
+      "label": 0,
+      "case_type": "hard_neg_past_year",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 6.84,
+      "llm_ms": 0.0,
+      "total_ms": 6.84
+    },
+    {
+      "sample_id": "REAL_188",
+      "text": "Thời lượng trung bình của mỗi video bài giảng là khoảng 20 phút.",
+      "label": 0,
+      "case_type": "hard_neg_duration",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 4.85,
+      "llm_ms": 1365.94,
+      "total_ms": 1370.78
+    },
+    {
+      "sample_id": "REAL_390",
+      "text": "Buổi lễ khai giảng năm học mới đã diễn ra trang trọng hồi tháng 9 với sự tham dự của đông đảo tân sinh viên.",
+      "label": 0,
+      "case_type": "hard_neg_past_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 5.4,
+      "llm_ms": 1525.39,
+      "total_ms": 1530.79
+    },
+    {
+      "sample_id": "REAL_183",
+      "text": "Siêu thị mở cửa từ 07h30 sáng đến 22h00 tối tất cả các ngày trong tuần kể cả ngày lễ.",
+      "label": 0,
+      "case_type": "hard_neg_business_hours",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 6.04,
+      "llm_ms": 1602.06,
+      "total_ms": 1608.1
+    },
+    {
+      "sample_id": "REAL_186",
+      "text": "Chương trình khuyến mãi áp dụng cho khách hàng có ngày sinh nhật trong tháng 12.",
+      "label": 0,
+      "case_type": "hard_neg_month_only",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 5.78,
+      "llm_ms": 1432.55,
+      "total_ms": 1438.33
+    },
+    {
+      "sample_id": "REAL_389",
+      "text": "Nhà hàng sẽ mở thêm chi nhánh tại quận Cầu Giấy vào dịp đầu năm mới với nhiều ưu đãi hấp dẫn.",
+      "label": 0,
+      "case_type": "hard_neg_vague_time",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 8.53,
+      "llm_ms": 1444.75,
+      "total_ms": 1453.28
+    },
+    {
+      "sample_id": "REAL_191",
+      "text": "Lúc 10h sáng hôm qua bên ngân hàng đã gọi điện xác nhận mở thẻ thành công cho mình rồi.",
+      "label": 0,
+      "case_type": "hard_neg_past_event",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 4.51,
+      "llm_ms": 0.0,
+      "total_ms": 4.51
+    },
+    {
+      "sample_id": "REAL_182",
+      "text": "Bạn đợi hệ thống đồng bộ dữ liệu trong khoảng 5 phút rồi tải lại trang nhé.",
+      "label": 0,
+      "case_type": "hard_neg_countdown",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 4.54,
+      "llm_ms": 0.0,
+      "total_ms": 4.54
+    },
+    {
+      "sample_id": "REAL_397",
+      "text": "Điểm chuẩn trúng tuyển ngành Khoa học máy tính năm ngoái là 27,5 điểm theo tổ hợp A00.",
+      "label": 0,
+      "case_type": "hard_neg_number_noise",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 5.95,
+      "llm_ms": 1509.68,
+      "total_ms": 1515.63
+    },
+    {
+      "sample_id": "REAL_194",
+      "text": "Số hợp đồng 15/12-HĐKT đã được hai bên ký kết và lưu giữ mỗi bên một bản.",
+      "label": 0,
+      "case_type": "hard_neg_date_as_code",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 8.51,
+      "llm_ms": 1509.36,
+      "total_ms": 1517.87
+    },
+    {
+      "sample_id": "REAL_398",
+      "text": "Lớp học bơi cơ bản khóa tháng 11 đã tổng kết và cấp chứng chỉ hoàn thành cho 30 học viên.",
+      "label": 0,
+      "case_type": "hard_neg_past_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 6.72,
+      "llm_ms": 1553.88,
+      "total_ms": 1560.6
+    },
+    {
+      "sample_id": "REAL_181",
+      "text": "Tối qua lúc 20h00 đội tuyển Việt Nam đã giành chiến thắng thuyết phục trong trận giao hữu.",
+      "label": 0,
+      "case_type": "hard_neg_past_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 6.22,
+      "llm_ms": 1623.79,
+      "total_ms": 1630.01
+    },
+    {
+      "sample_id": "REAL_393",
+      "text": "Đoàn kiểm tra liên ngành đã hoàn thành công tác thanh tra an toàn thực phẩm tại các bếp ăn tập thể tuần qua.",
+      "label": 0,
+      "case_type": "hard_neg_past_event",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 6.79,
+      "llm_ms": 1494.23,
+      "total_ms": 1501.02
+    },
+    {
+      "sample_id": "REAL_197",
+      "text": "Sự cố mất điện sáng nay đã được khắc phục hoàn toàn sau 40 phút xử lý.",
+      "label": 0,
+      "case_type": "hard_neg_past_duration",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 6.38,
+      "llm_ms": 0.0,
+      "total_ms": 6.38
+    },
+    {
+      "sample_id": "REAL_400",
+      "text": "Bác tài xế đang đứng chờ ở cổng sau, sẽ tới đón bạn trong vòng 3 phút nữa.",
+      "label": 0,
+      "case_type": "hard_neg_countdown",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 5.82,
+      "llm_ms": 0.0,
+      "total_ms": 5.82
+    },
+    {
+      "sample_id": "REAL_392",
+      "text": "Chính sách đổi trả miễn phí áp dụng trong vòng 7 ngày đầu nếu phát hiện lỗi kỹ thuật từ nhà sản xuất.",
+      "label": 0,
+      "case_type": "hard_neg_number_noise",
+      "gate_pass": false,
+      "llm_called": false,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 6.25,
+      "llm_ms": 0.0,
+      "total_ms": 6.25
+    },
+    {
+      "sample_id": "REAL_195",
+      "text": "Đừng quên kiểm tra lại kết nối mạng và micro trước khi tham gia cuộc họp trực tuyến.",
+      "label": 0,
+      "case_type": "generic_task_no_time",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 4.86,
+      "llm_ms": 1466.39,
+      "total_ms": 1471.25
+    },
+    {
+      "sample_id": "REAL_196",
+      "text": "Khu vực đỗ xe máy của nhân viên nằm ở tầng hầm B1 và B2 của tòa nhà.",
+      "label": 0,
+      "case_type": "facility_info",
+      "gate_pass": true,
+      "llm_called": true,
+      "event_count": 0,
+      "events": [],
+      "pred": 0,
+      "gate_ms": 11.25,
+      "llm_ms": 1466.01,
+      "total_ms": 1477.26
+    }
+  ],
+  "metrics": {
+    "s1": {
+      "tp": 18,
+      "fn": 2,
+      "fp": 0,
+      "tn": 20,
+      "recall": 0.9,
+      "hallucination": 0.0,
+      "precision": 1.0,
+      "accuracy": 0.95,
+      "f1": 0.9473684210526316,
+      "llm_calls": 40,
+      "savings_pct": 0.0,
+      "mean_ms": 3741.03325,
+      "total_s": 149.64132999999998
+    },
+    "s2": {
+      "tp": 18,
+      "fn": 2,
+      "fp": 0,
+      "tn": 20,
+      "recall": 0.9,
+      "hallucination": 0.0,
+      "precision": 1.0,
+      "accuracy": 0.95,
+      "f1": 0.9473684210526316,
+      "llm_calls": 21,
+      "savings_pct": 47.5,
+      "mean_ms": 2971.93925,
+      "total_s": 118.87757
+    },
+    "s3": {
+      "tp": 17,
+      "fn": 3,
+      "fp": 0,
+      "tn": 20,
+      "recall": 0.85,
+      "hallucination": 0.0,
+      "precision": 1.0,
+      "accuracy": 0.925,
+      "f1": 0.9189189189189189,
+      "llm_calls": 33,
+      "savings_pct": 17.5,
+      "mean_ms": 3106.27225,
+      "total_s": 124.25089
+    }
+  }
+}

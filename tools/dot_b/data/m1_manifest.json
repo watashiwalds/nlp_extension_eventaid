@@ -1,0 +1,67 @@
+{
+  "milestone": "M1",
+  "generated_at": "2026-11-29T23:14:32.156278+07:00",
+  "guideline_version": "v1.1",
+  "review_verification_status": {
+    "method": "Gemini hỗ trợ gán nhãn, GPT phản biện, PO quyết định nhãn cuối. Chưa sử dụng dự đoán PhoBERT để chọn nhãn.",
+    "ai_agreement_rate": 0.9,
+    "ai_agreement_count": "9/10",
+    "adjudicated_count": 1,
+    "open_disagreements": 0,
+    "final_label_distribution_10_inputs": {
+      "HAS_SCHEDULE_CONTENT": 7,
+      "NO_SCHEDULE_CONTENT": 1,
+      "NEEDS_CONTEXT": 2
+    },
+    "human_blind_review_columns": "Kept blank where corresponding independent human review sheets were not submitted.",
+    "transcript_evidence_note": "Biên bản tổng hợp kết quả 10 đầu vào (Gemini, GPT, PO_FINAL và căn cứ phân xử BLIND-DOC-01) đã được QA nghiệm thu và lưu đầy đủ; bản xuất log hội thoại nguyên văn riêng lẻ của từng phiên AI không lưu thành tệp rời."
+  },
+  "counts": {
+    "original_pilot_fragments": 8,
+    "original_pilot_documents": 7,
+    "supplementary_dev_fragments": 6,
+    "supplementary_dev_documents": 2,
+    "supplementary_blind_doc_inputs": 4,
+    "runs_rows_at_m1": 0,
+    "runs_status": "NOT_RUN (cấm chạy PhoBERT ở M1 trước khi rà độc lập xong)"
+  },
+  "dot_a_baseline_reference": {
+    "git_head": "8674e52370b792a017b6bb681a66db828a3e6cd4",
+    "serving_checkpoint_dir": "ml_hasevent_filter/handover_api_code/models/phobert_schedule_classifier_final",
+    "serving_weights_sha256": "b3956c04e56b642416e92580099a09e22b864da81b7929fc3274f6d4bdf7d0c1",
+    "checkpoint_30_status": "UNVERIFIED (directory empty on disk)",
+    "api_threshold": 0.2,
+    "extension_default_mode": "report",
+    "extension_skip_confidence": 0.85,
+    "extension_min_scored_sentences": 3
+  },
+  "dedup_summary": {
+    "total_checked": 23,
+    "exact_duplicates": 0,
+    "near_duplicates_ge_080": 0,
+    "max_external_similarity": 0.5818
+  },
+  "checksums": {
+    "tools/dot_b/LABELING_GUIDELINE_v1.md": "5f6d0682458a485ca000dcd3437acc4b8b09fa88e8cca08075f03dcac5397949",
+    "tools/dot_b/ISSUE_TRACKER.md": "7d050aa5c2595223e9c2295103da7d80cea50dfa82a95248dcafdb05da4249a2",
+    "tools/dot_b/data/issue_tracker.json": "1860b223a9d308329e6a8eb83ed46ea40ad8d57d4a0ee7122562225a652cf87e",
+    "tools/dot_b/data/m1_html_captures.json": "890cfc960a76bb7ffd2f4cc5a999f8d8a2e658c718ba84a6fce50f8d7677c014",
+    "tools/dot_b/data/m1_dedup_report.json": "155c92989faebdfb9e706674289829d32893c1f62db4bbacd3593b7d6f28a3c5",
+    "tools/dot_b/data/m1_pilot_fragments.csv": "645f990bad50fb12aaf55c4f9376ab8c5d74d5d6347328adc4ab4fe214957706",
+    "tools/dot_b/data/m1_pilot_documents.csv": "fa02342b3c0389755420fc371d5fbe705033ce4d5954f6b2f077ce971407e17e",
+    "tools/dot_b/data/m1_pilot_runs.csv": "60a3ca97601534d21c9855a767a603e890babe6bf4c90c896a9a2701cee21132",
+    "tools/dot_b/data/m1_supplementary_fragments.csv": "aa5d872ccb6ec2b811dc2c8571285f39c4fe01395f4d0524f25f8ae0b6ba7754",
+    "tools/dot_b/data/m1_supplementary_documents.csv": "ee038676653e93f912735fbfe03b2d7361b6a7aa0aaff109067a5ca272a35a04",
+    "tools/dot_b/data/m1_supplementary_proposals_INTERNAL_ONLY.csv": "489bdfbe0aec7505c1eec32262ff837110704da463a18249ec09afc0ee6ad4e4",
+    "tools/dot_b/data/m1_blind_doc_key_INTERNAL_ONLY.csv": "67e9a7d13d9662e02fbdd12dd9a09ac7a11f2bc578b808e6ff4da865b6353e95",
+    "tools/dot_b/review/m1_blind_supplementary_fragments.csv": "b629a4dbd9b698376026bf1dc21605ef408c522872048c928c2fa60068d84ae5",
+    "tools/dot_b/review/m1_blind_supplementary_inputs_docs.csv": "d7ef2cc849036188ce712ea5e17286558e933ea820b772ca9ce9a687d6ba99f4",
+    "tools/dot_b/review/TRACUU_VA_PHAN_XU_15_MAU_GOC.csv": "e2e78aab4c9b3c2664441b7b78895851d1709791b1402fff21b93d6790018a92",
+    "tools/dot_b/fixtures/m1_d03_exam_table.html": "bef72c66ae911a654e79f6eeea80992c36bb74cd7bee3ae1914d05f4cd27e556",
+    "tools/dot_b/fixtures/m1_d04_header_list.html": "5b9bc3b9199e4079ec4eb7048670fa83072f104c8c69c27a2eb785e6eae3725b",
+    "tools/dot_b/fixtures/m1s_d01_seminar_table.html": "db232888835d1b39dcf1e28c44d918b542dd0e28a2cddfc3c211a7d2a7ae2300",
+    "tools/dot_b/fixtures/m1s_d02_lost_credit_header.html": "47684bd1e30f2dbac2c883bc27f3976045ce039b9998bfddffbc6176fc33bea9",
+    "tools/dot_b/data/m1_po_adjudication_record.csv": "222232937779378d70c645f59cb6e69fe8fe3c582f61d040709acc0ab252db21"
+  },
+  "milestone_status": "ACCEPTED_BY_QA (AI-assisted pilot + PO adjudication)"
+}

@@ -1,0 +1,21 @@
+﻿doc_id,group_id,split,pair_id,source_collected_date,modification_level,modification_note,raw_text,extension_text,lost_structure_or_truncation,reference_date,scenario_tags,raw_gemini_label,raw_gpt_label,raw_po_final_label,raw_po_adjudication_note,ext_gemini_label,ext_gpt_label,ext_po_final_label,ext_po_adjudication_note,human_reviewer1_raw_label,human_reviewer1_ext_label,human_reviewer2_raw_label,human_reviewer2_ext_label,review_method
+M1S-D01,G-M1S-07,dev,PAIR-4-HTML-PRESERVED-VS-LOST,tự dựng HTML fixture (m1s_d01_seminar_table.html) | 2026-11-29,tu_dung,"HTML bảng lịch seminar tự dựng; extension_text thu trực tiếp qua snapshotPage + Readability (dính chữ các ô bảng nhưng giữ nguyên nội dung hoạt động, ngày và khung giờ).","Lịch báo cáo chuyên đề Nghiên cứu khoa học sinh viên
+Các nhóm tham dự đầy đủ đúng giờ tại giảng đường Tạ Quang Bửu và gửi slide cho ban thư ký trước buổi báo cáo.
+Chuyên đề | Ngày báo cáo | Khung giờ | Địa điểm
+Phân tích cảm xúc bình luận tiếng Việt | 12/12/2026 | 09:00 - 10:30 | B1-402
+Tóm tắt văn bản đa nguồn | 14/12/2026 | 14:00 - 15:30 | B1-402","Lịch báo cáo chuyên đề Nghiên cứu khoa học sinh viên
+ Các nhóm tham dự đầy đủ đúng giờ tại giảng đường Tạ Quang Bửu và gửi slide cho ban thư ký trước buổi báo cáo.
+ 
+ Chuyên đềNgày báo cáoKhung giờĐịa điểm
+ Phân tích cảm xúc bình luận tiếng Việt12/12/202609:00 - 10:30B1-402
+ Tóm tắt văn bản đa nguồn14/12/202614:00 - 15:30B1-402","Dính chữ ranh giới các ô <th>/<td> nhưng vẫn bảo toàn đủ tên chuyên đề, ngày báo cáo và khung giờ.",2026-11-29,pair4;html_capture_sufficient,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,không phát sinh phân xử,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,không phát sinh phân xử,,,,,"Gemini hỗ trợ gán nhãn, GPT phản biện, PO quyết định nhãn cuối. Chưa sử dụng dự đoán PhoBERT để chọn nhãn."
+M1S-D02,G-M1S-08,dev,PAIR-4-HTML-PRESERVED-VS-LOST,tự dựng HTML fixture (m1s_d02_lost_credit_header.html) | 2026-11-29,tu_dung,"HTML tự dựng đặt tiêu đề mở cổng đăng ký tín chỉ ngày 15/01/2027 trong <header>; extension_text mất hoàn toàn <header> do NOISE_SELECTOR, chỉ còn khung giờ truy cập Nhóm A/B không rõ hoạt động và ngày.","THÔNG BÁO MỞ CỔNG ĐĂNG KÝ TÍN CHỈ HỌC KỲ II NGÀY 15/01/2027
+Phân luồng khung giờ truy cập cổng hệ thống theo nhóm tài khoản sinh viên nhằm tránh nghẽn mạng:
+- Nhóm A: 08:00 – 10:00
+- Nhóm B: 14:00 – 16:00
+Mọi người chủ động kiểm tra kết nối mạng ổn định trước khi đăng nhập thao tác trên cổng.","Phân luồng khung giờ truy cập cổng hệ thống theo nhóm tài khoản sinh viên nhằm tránh nghẽn mạng:
+
+Nhóm A: 08:00 – 10:00
+Nhóm B: 14:00 – 16:00
+
+Mọi người chủ động kiểm tra kết nối mạng ổn định trước khi đăng nhập thao tác trên cổng.","snapshotPage cắt bỏ <header> khiến extension_text mất hoàn toàn tên sự kiện ('MỞ CỔNG ĐĂNG KÝ TÍN CHỈ HỌC KỲ II') và ngày ('15/01/2027'), chỉ còn khung giờ truy cập Nhóm A/B.",2026-11-29,pair4;html_capture_lost_essential,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,không phát sinh phân xử,NEEDS_CONTEXT,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,"Gemini đề xuất NEEDS_CONTEXT vì thiếu ngày áp dụng và mục đích cụ thể của việc truy cập. GPT đề xuất HAS_SCHEDULE_CONTENT vì văn bản gắn hoạt động truy cập cổng hệ thống với hai nhóm tài khoản sinh viên và khung giờ riêng của từng nhóm. PO chốt HAS_SCHEDULE_CONTENT: hoạt động, đối tượng và quan hệ với khung giờ đã đủ rõ để gán nhãn nội dung lịch; ngày áp dụng còn thiếu là điểm cần ghi nhận ở bước trích xuất (chưa đủ dữ kiện để tự động tạo lịch).",,,,,"Gemini hỗ trợ gán nhãn, GPT phản biện, PO quyết định nhãn cuối. Chưa sử dụng dự đoán PhoBERT để chọn nhãn."

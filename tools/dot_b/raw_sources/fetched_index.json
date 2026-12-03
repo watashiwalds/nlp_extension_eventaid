@@ -1,0 +1,260 @@
+[
+  {
+    "idx": 1,
+    "url": "https://hcmut.edu.vn/bai-viet/gio-mo-cua",
+    "title": "ĐHBK HCM - Trường Đại học Bách khoa ĐHQG HCM",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_01.html"
+  },
+  {
+    "idx": 2,
+    "url": "https://www.vnulib.edu.vn/eng/index.php/general/37-vnuhcm-library-system/128-libraries-at-vnu-hcm-library-system",
+    "title": "Libraries at VNU-HCM Library System",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_02.html"
+  },
+  {
+    "idx": 3,
+    "url": "http://thuvien.vnkgu.edu.vn/News.aspx?=xiazai/f8bet%20%C4%91%C4%83ng%20nh%E1%BA%ADp.znb&contentid=48",
+    "title": "Trung tâm Học liệu - Thực hành | Trường Đại học Kiên Giang",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_03.html"
+  },
+  {
+    "idx": 4,
+    "url": "https://www.vnulib.edu.vn/index.php/general/9-tin-tuc-su-kien-thong-bao/461-tha-ng-ba-o-va-via-c-ia-u-cha-nh-tha-i-gian-ma-ca-a-pha-c-va-ta-i-th-via-n-trung-ta-m-a-tra-sa-cha-nh",
+    "title": "THÔNG BÁO: Về việc điều chỉnh thời gian mở cửa phục vụ tại Thư viện Trung tâm – Trụ sở chính",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_04.html"
+  },
+  {
+    "idx": 5,
+    "url": "https://education.vnu.edu.vn/tin-tuc/tin-tuc-dai-hoc-quoc-gia-ha-noi/chuong-trinh-hoi-thao-giao-duc-truc-tuyen-toan-cau-2026-gmc-2026-tai-dhqghn/",
+    "title": "Chương trình Hội thảo Giáo dục trực tuyến toàn cầu 2026 (GMC 2026) tại ĐHQGHN",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_05.html"
+  },
+  {
+    "idx": 7,
+    "url": "https://nc.uit.edu.vn/giao-vu/ke-hoach-to-chuc-bao-ve-khoa-luan-tot-nghiep-hk2-nam-hoc-2025-2026.html",
+    "title": "Kế hoạch tổ chức bảo vệ Khóa luận tốt nghiệp HK2 năm học 2025-2026 &ndash; UIT.NC",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_07.html"
+  },
+  {
+    "idx": 8,
+    "url": "https://fc.huit.edu.vn/thong-bao/ke-hoach-nop-bai-va-thoi-gian-bao-ve-khoa-luan-tot-nghiep-nganh-marketing-va-thuong-mai-dien-tu-nam-2026-2027",
+    "title": "K&#x1EBF; ho&#x1EA1;ch n&#x1ED9;p b&#xE0;i v&#xE0; th&#x1EDD;i gian b&#x1EA3;o v&#x1EC7; kh&#xF3;a lu&#x1EAD;n t&#x1ED1;t nghi&#x1EC7;p ng&#xE0;nh Marketing v&#xE0; Th&#x1B0;&#x1A1;ng m&#x1EA1;i &#x111;i&#x1EC7;n t&#x1EED; n&#x103;m 2026-2027",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_08.html"
+  },
+  {
+    "idx": 9,
+    "url": "https://hcmut.edu.vn/news/item/24497",
+    "title": "ĐHBK HCM - Trường Đại học Bách khoa ĐHQG HCM",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_09.html"
+  },
+  {
+    "idx": 10,
+    "url": "https://dtdb.ou.edu.vn/14808/thong-bao-ke-hoach-hoc-ky-1-nam-hoc-2026-2027/",
+    "title": "THÔNG BÁO KẾ HOẠCH HỌC KỲ 1 NĂM HỌC 2026-2027 - Khoa Đào Tạo Đặc Biệt - Đại Học Mở TPHCM",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_10.html"
+  },
+  {
+    "idx": 11,
+    "url": "https://phongtonghop.neu.edu.vn/vi/thu-tuc-hanh-chinh-nguoi-hoc/quy-trinh-xac-nhan-sinh-vien-1",
+    "title": "",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_11.html"
+  },
+  {
+    "idx": 12,
+    "url": "https://uet.vnu.edu.vn/mot-van-ban-mau-bieu/",
+    "title": "Các thủ tục hành chính và mẫu biểu dành cho sinh viên - Trường Đại học Công Nghệ - Đại học Quốc Gia Hà Nội",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_12.html"
+  },
+  {
+    "idx": 20,
+    "url": "https://uet.vnu.edu.vn/chuong-trinh-hoc-bong-img-nam-hoc-2026-2027/",
+    "title": "Chương trình học bổng IMG, năm học 2026-2027 - Trường Đại học Công Nghệ - Đại học Quốc Gia Hà Nội",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_20.html"
+  },
+  {
+    "idx": 21,
+    "url": "https://uet.vnu.edu.vn/chuong-trinh-trao-doi-mua-dong-future-tech-winter-school-2026-tai-dai-hoc-mtuci-lien-bang-nga/",
+    "title": "Chương trình trao đổi mùa Đông &quot;Future Tech Winter School - 2026&quot; tại Đại học MTUCI, Liên bang Nga - Trường Đại học Công Nghệ - Đại học Quốc Gia Hà Nội",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_21.html"
+  },
+  {
+    "idx": 22,
+    "url": "https://uet.vnu.edu.vn/mo-cong-dang-ky-ho-so-xet-tuyen-dai-hoc-chinh-quy-nam-2026/",
+    "title": "Mở cổng đăng ký hồ sơ xét tuyển đại học chính quy năm 2026 - Trường Đại học Công Nghệ - Đại học Quốc Gia Hà Nội",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_22.html"
+  },
+  {
+    "idx": 23,
+    "url": "https://ussh.vnu.edu.vn/vi/news/thong-bao/thong-bao-chuong-trinh-giao-luu-danh-cho-hs-sv-tai-truong-dai-hoc-su-pham-hoa-dong-trung-quoc-24610.html",
+    "title": "Thông báo chương trình giao lưu dành cho HS-SV tại Trường Đại học Sư phạm Hoa Đông, Trung Quốc",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_23.html"
+  },
+  {
+    "idx": 24,
+    "url": "https://sim.ussh.vnu.edu.vn/vi/news/dao-tao/truong-dai-hoc-khoa-hoc-xa-hoi-va-nhan-van-dai-hoc-quoc-gia-ha-noi-thong-bao-tuyen-sinh-thac-si-dot-2-nam-2026-718.html",
+    "title": "Trường Đại học Khoa học Xã hội và Nhân văn, Đại học Quốc gia Hà Nội thông báo tuyển sinh thạc sĩ đợt 2 năm 2026",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_24.html"
+  },
+  {
+    "idx": 25,
+    "url": "https://ussh.vnu.edu.vn/vi/nckh/tin-tuc-khoa-hoc/thong-bao-ke-hoach-tai-tro-nghien-cuu-co-ban-nam-2026-19592.html",
+    "title": "Thông báo kế hoạch tài trợ nghiên cứu cơ bản năm 2026",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_25.html"
+  },
+  {
+    "idx": 26,
+    "url": "https://eript.ptit.edu.vn/vien-kinh-te-buu-dien-tuyen-chon-sinh-vien-tham-gia-chuong-trinh-giao-luu-giao-duc-quoc-te-trai-nghiem-son-tay-tai-trung-quoc/",
+    "title": "Viện Kinh tế Bưu điện tuyển chọn sinh viên tham gia Chương trình giao lưu giáo dục quốc tế “Trải nghiệm Sơn Tây” tại Trung Quốc - VIỆN KINH TẾ BƯU ĐIỆN",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_26.html"
+  },
+  {
+    "idx": 27,
+    "url": "https://sdh.ptit.edu.vn/2026/08/21/thong-bao-tuyen-sinh-trinh-do-thac-si-dot-2-nam-2026/",
+    "title": "THÔNG BÁO TUYỂN SINH TRÌNH ĐỘ THẠC SĨ ĐỢT 2 NĂM 2026 &#8211; Khoa Đào tạo Sau đại học",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_27.html"
+  },
+  {
+    "idx": 28,
+    "url": "https://ai.ptit.edu.vn/phat-dong-tham-gia-chuong-trinh-sinh-vien-the-he-moi-2026/",
+    "title": "PHÁT ĐỘNG THAM GIA CHƯƠNG TRÌNH “SINH VIÊN THẾ HỆ MỚI 2026” &#8211; Khoa trí tuệ nhân tạo",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_28.html"
+  },
+  {
+    "idx": 29,
+    "url": "https://hcmus.edu.vn/noi-quy-lao-dong-truong-dh-khtn/",
+    "title": "Nội quy lao động Trường ĐH KHTN - Trường Đại học Khoa học tự nhiên, ĐHQG-HCM",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_29.html"
+  },
+  {
+    "idx": 30,
+    "url": "https://www.dthu.edu.vn/eView.aspx?idp=2377&idmn=0",
+    "title": "Lễ tổng kết Chương trình nâng cao năng lực ứng dụng trí tuệ nhân tạo (AI) cho người học dân tộc thiểu số",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_30.html"
+  },
+  {
+    "idx": 31,
+    "url": "https://uhd.edu.vn/khoa-toan-va-khoa-hoc-tu-nhien/tin-tuc/tong-ket-nam-hoc-2025---2026:-nhung-dau-an-noi-bat-cua-khoa-toan-&-khoa-hoc-tu-nhien-postJzQ4XLMvg0CVZm27aADg",
+    "title": "Tổng kết năm học 2025 - 2026: Những dấu ấn nổi bật của Khoa Toán &amp; Khoa học Tự nhiên",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_31.html"
+  },
+  {
+    "idx": 32,
+    "url": "https://ulis.vnu.edu.vn/ngay-hoi-ket-noi-va-tong-ket-chuong-trinh-dai-su-truyen-thong-nam-hoc-2025-2026/",
+    "title": "Ngày hội Kết nối và Tổng kết Chương trình Đại sứ Truyền thông năm học 2025-2026 - Trường Đại học Ngoại ngữ - Đại học Quốc gia Hà Nội",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_32.html"
+  },
+  {
+    "idx": 33,
+    "url": "https://iuyouth.edu.vn/doan-hoi-khoa-cong-nghe-thong-tin-tong-ket-chuong-trinh-hoi-thao-ai-agent-2o26/",
+    "title": "[ĐOÀN – HỘI KHOA CÔNG NGHỆ THÔNG TIN] TỔNG KẾT CHƯƠNG TRÌNH HỘI THẢO AI AGENT 2O26 &#8211; ĐOÀN TN &#8211; HỘI SV TRƯỜNG ĐẠI HỌC QUỐC TẾ",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_33.html"
+  },
+  {
+    "idx": 34,
+    "url": "https://httt.uit.edu.vn/khoa-he-thong-thong-tin-thong-bao-lich-le-tot-nghiep-va-trao-bang-dot-2-nam-2026/",
+    "title": "Khoa Hệ thống Thông tin thông báo lịch Lễ tốt nghiệp và Trao bằng đợt 2 năm 2026 | Khoa Hệ thống thông tin",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_34.html"
+  },
+  {
+    "idx": 35,
+    "url": "https://ts.huit.edu.vn/thong-bao/hoi-thao-mung-xuan-binh-ngo-huit-connection-2026",
+    "title": "H&#x1ED9;i thao m&#x1EEB;ng Xu&#xE2;n B&#xED;nh Ng&#x1ECD; - HUIT Connection 2026 - Tuy&#x1EC3;n Sinh HUIT",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_35.html"
+  },
+  {
+    "idx": 36,
+    "url": "https://huit.edu.vn/nguoi-hoc/huit-student-sports-festival-2025-2026-officially-concludes",
+    "title": "Chính thức khép lại Hội thao sinh viên HUIT năm học 2025 – 2026",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_36.html"
+  },
+  {
+    "idx": 37,
+    "url": "https://www.ctu.edu.vn/tin-tuc-su-kien/15-don-vi-tranh-tai-tai-hoi-thao-truyen-thong-dai-hoc-can-tho-lan-thu-45-nam-2026-lan-toa-tinh-than-doan-ket-nang-dong-va-khat-vong-tuoi-tre.html",
+    "title": "15 đơn vị tranh tài tại Hội thao Truyền thống Đại học Cần Thơ lần thứ 45 năm 2026: Lan tỏa tinh thần đoàn kết, năng động và khát vọng tuổi trẻ",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_37.html"
+  },
+  {
+    "idx": 41,
+    "url": "https://hpu.edu.vn/blogs/thong-bao-cua-nha-truong/thong-bao-hien-mau-tinh-nguyen-dot-1-nam-2026",
+    "title": "Thông báo hiến máu tình nguyện đợt 1 năm 2026 &ndash; Đại học Quản lý và Công nghệ Hải Phòng (Đại học HPU)",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_41.html"
+  },
+  {
+    "idx": 42,
+    "url": "https://www.uit.edu.vn/bai-viet/ngay-hoi-hien-mau-tinh-nguyen-2026",
+    "title": "Ngày hội Hiến máu Tình nguyện 2026",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_42.html"
+  },
+  {
+    "idx": 43,
+    "url": "https://uneti.edu.vn/ngay-hoi-hien-mau-giot-hong-uneti-2026-lan-2/",
+    "title": "NGÀY HỘI HIẾN MÁU “GIỌT HỒNG UNETI 2026 - LẦN 2” - TRƯỜNG ĐẠI HỌC KINH TẾ - KỸ THUẬT CÔNG NGHIỆP",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_43.html"
+  },
+  {
+    "idx": 44,
+    "url": "https://ndun.edu.vn/ngay-hoi-hien-mau-tinh-nguyen-nam-2026-tai-truong-dai-hoc-dieu-duong-nam-dinh.html",
+    "title": "Ng&#224;y hội Hiến m&#225;u t&#236;nh nguyện năm 2026 tại trường Đại học Điều dưỡng Nam Định",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_44.html"
+  },
+  {
+    "idx": 46,
+    "url": "https://vlute.edu.vn/ngay-hoi-hien-mau-tinh-nguyen-lan-thu-iv-nam-2026?language=vi",
+    "title": "Ngày hội hiến máu tình nguyện lần thứ IV, năm 2026 Trường Đại học Công nghệ Kỹ thuật Vĩnh Long",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_46.html"
+  },
+  {
+    "idx": 47,
+    "url": "https://dntu.edu.vn/su-kien-sap-dien-ra/ngay-hoi-hien-mau-tinh-nguyen-2026",
+    "title": "Ngày Hội hiên máu tình nguyện 2026",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_47.html"
+  },
+  {
+    "idx": 48,
+    "url": "https://yd.vhu.edu.vn/vi/tin-moi-1614/dang-ky-tham-gia-chuong-trinh-chu-nhat-do-2026-hien-mau-cuu-nguoi-sinh-menh-cua-ban-va-toi",
+    "title": "Đăng ký tham gia chương trình \"Chủ nhật Đỏ 2026“ Hiến máu cứu người - Sinh mệnh của bạn và tôi",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_48.html"
+  },
+  {
+    "idx": 49,
+    "url": "https://caodangquoctesaigon.vn/giai-dap-cac-van-de-sinh-vien-dac-biet-quan-tam-khi-dang-ky-xet-tuyen-tai-sic.htm",
+    "title": "Giải Đáp Các Vấn Đề Thí Sinh Đặc Biệt Quan Tâm Trong Đợt Tuyển Sinh Tại SIC",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_49.html"
+  },
+  {
+    "idx": 56,
+    "url": "https://oep.uit.edu.vn/vi/tbke-hoach-dang-ky-hoc-phan-hoc-ky-1-nam-hoc-2026-2027",
+    "title": "[TB]_Kế hoạch đăng ký học phần học kỳ 1 năm học 2026-2027 | Văn phòng Các chương trình đặc biệt",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_56.html"
+  },
+  {
+    "idx": 57,
+    "url": "https://uet.vnu.edu.vn/quy-che-dao-tao-dai-hoc-cua-dai-hoc-quoc-gia-ha-noi-theo-quyet-dinh-5115qd-dhqghn/",
+    "title": "Quy chế đào tạo đại học của Đại học Quốc gia Hà Nội theo Quyết định số 5115/QĐ-ĐHQGHN - Trường Đại học Công Nghệ - Đại học Quốc Gia Hà Nội",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_57.html"
+  },
+  {
+    "idx": 59,
+    "url": "http://v1.ou.edu.vn/qldt/Pages/Quy-che-hoc-vu-theo-hoc-che-tin-chi.aspx",
+    "title": "Quy chế học vụ theo học chế tín chỉ",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_59.html"
+  },
+  {
+    "idx": 61,
+    "url": "https://thuvien.huit.edu.vn/Page/tong-quan",
+    "title": "TỔNG QUAN",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_61.html"
+  },
+  {
+    "idx": 62,
+    "url": "https://lic.huc.edu.vn/gioi-thieu-thu-vien/",
+    "title": "Giới thiệu Thư viện - Thư viện Trường Đại học Văn hóa Hà Nội - HUC Library",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_62.html"
+  },
+  {
+    "idx": 63,
+    "url": "https://www.vnulib.edu.vn/index.php/gioi-thieu-chung-tvtt/phong-chuc-nang-chuyen-mon",
+    "title": "Các phòng chức năng",
+    "html_file": "tools\\dot_b\\raw_sources\\pub_63.html"
+  }
+]

@@ -55,6 +55,48 @@ phải quyết định lại trong lúc code.
 | Q14 | Sau khi bị bỏ qua, panel có nhảy sang tab Sự kiện như mọi lần xong không? | **Không.** Giữ tab Quét nội dung để thấy dòng kết luận + nút "Trích xuất toàn bộ". `lastExtraction` được lưu **cả khi** không bật toast, nên đóng/mở lại panel vẫn thấy kết luận của lần trích gần nhất cho đúng tài liệu. |
 | Q15 | `donePatch` và ghi chú trạng thái cần chỗ dùng chung | Thêm `donePatch(message)` vào `platform/background/jobs.ts` và `FILTER_SKIPPED_STAGE` vào `shared/constants.ts` để `background/index.ts` và `sidepanel.ts` không vượt `max-lines`; chuỗi trạng thái "bỏ qua" chỉ định nghĩa một nơi. |
 
+### 0.4. Bổ sung khi nghiệm thu Đợt A (2026-11-29)
+
+Đợt A khắc phục các lỗi suy luận xác định từ audit độc lập (1B và 1C), khóa đúng bài toán Schedule Gate, bảo đảm tính tương thích ngược và nguyên tắc an toàn Fail-Open cho Extension:
+
+1. **Khóa đúng bài toán Schedule Gate và xác thực Checkpoint (A1):**
+   - Loại bỏ hoàn toàn đường fallback ngầm về `phobert_task_classifier_final`.
+   - Checkpoint phục vụ được phân giải chính thức: `phobert_schedule_classifier_final` (kiến trúc `vinai/phobert-base-v2`). Trọng số SHA-256 tính trực tiếp trên `model.safetensors` là `b3956c04e56b642416e92580099a09e22b864da81b7929fc3274f6d4bdf7d0c1`, khớp tuyệt đối 100% với `run_metadata.json` và `MODEL_MANIFEST.md`.
+   - **Tình trạng Checkpoint-30:** Thư mục `results_phobert/models/phobert_runs/checkpoint-30` tồn tại nhưng rỗng hoàn toàn trên đĩa (không có file trọng số hay file cấu hình). Do đó, trạng thái của `checkpoint-30` được kết luận chính thức là **CHƯA XÁC MINH (UNVERIFIED)**. Checkpoint thực sự được kiểm định và phục vụ duy nhất là `phobert_schedule_classifier_final`.
+   - Hai nhãn phân loại nhị phân được xác thực nghiêm ngặt khi nạp mô hình: `id2label` bắt buộc có đúng 2 lớp gồm `0 = NO_SCHEDULE_CONTENT` và `1 = HAS_SCHEDULE_CONTENT`. Nếu checkpoint thiếu, chỉ định sai đường dẫn, chứa nhãn cũ (TASK/NON_TASK) hoặc cấu hình có thêm lớp thứ 3 (`len(id2label) != 2`), hệ thống lập tức từ chối sẵn sàng, `/health` và `/analyze` trả về HTTP 503, không gọi suy luận sai lệch.
+   - **Đối chiếu chéo nhãn dứt điểm (Crosstab):** Số liệu từ `results_phobert/exact_crosstab_task_vs_schedule.csv` cho thấy:
+     - Trong 200 câu mang nhãn `HAS_SCHEDULE_CONTENT (1)`: có tới **150 câu là `NON_TASK`** (chiếm 75%, ví dụ thông báo lịch thi, lịch nghỉ, thời gian hội thảo không giao việc cho ai) và chỉ 50 câu là `TASK`.
+     - Trong 200 câu mang nhãn `NO_SCHEDULE_CONTENT (0)`: có **90 câu là `TASK`** (giao việc không có mốc thời gian, ví dụ "Anh hãy gửi báo cáo nhé") và 110 câu là `NON_TASK`.
+     - *Kết luận học thuật:* Bộ phân loại giao việc (TASK) ban đầu hoàn toàn lệch pha với mục tiêu trích xuất lịch trình cá nhân. Việc chuyển sang bài toán **Schedule Gate (lọc câu chứa lịch trình)** là yêu cầu bắt buộc và có cơ sở dữ liệu rõ ràng.
+
+2. **Phạm vi và giới hạn của bộ dữ liệu thực nghiệm:**
+   - **Bộ dữ liệu seed:** Tổng cộng 400 câu (200 câu có lịch, 200 câu không có lịch). 100% câu dương đều tuân theo mẫu giờ nghiêm ngặt `HH:MM` và các cụm từ cố định. Tập này phù hợp để kiểm chứng khả năng ghi nhớ mẫu (pattern memorization) và phân loại thô, nhưng chưa đủ đại diện cho ngôn ngữ tự nhiên đa dạng (thiếu các dạng thời gian tương đối phức tạp, văn phong khẩu ngữ tự do).
+   - **Tập web_eval:** Gồm 60 đoạn văn bản trích xuất từ 44 URL thực tế (29 đoạn có lịch, 31 đoạn không có lịch). Quan sát thấy tỷ lệ recall đạt 29/29 (100%) tại ngưỡng 0.20. Tuy nhiên, đây là kết quả khảo sát trên tập mẫu có hạn; không đại diện cho bảo đảm 100% trên toàn bộ các trang web bất kỳ ngoài môi trường mở.
+
+3. **Ngưỡng quyết định vận hành:**
+   - Ngưỡng kích hoạt câu lịch trình vận hành đã chốt là **`0.20`** (bảo thủ tối đa cho recall lịch trình, chấp nhận một lượng dương tính giả để LLM xử lý tiếp).
+   - Mốc `0.50` chỉ là ngưỡng đối chứng thống kê hồi cứu theo chuẩn nhị phân mặc định, không phải ngưỡng vận hành tối ưu của PhoBERT Schedule Gate.
+
+4. **Sửa luật xã giao (A2):**
+   - Loại bỏ hoàn toàn `.startswith()` trên câu. Chỉ áp dụng luật bỏ qua đối với các cụm xã giao độc lập, khớp toàn câu (`cau_chuan in cac_cum_xa_giao_thuan_tuy`).
+   - Câu hỗn hợp chứa lịch trình có tiền tố xã giao (như *"Cảm ơn mọi người, cuộc họp chuyển sang 14:00 thứ Sáu."*) được giữ nguyên để PhoBERT chấm điểm bình thường và đưa vào `evidence`.
+   - Câu xã giao không tạo điểm âm giả 1.0 và không làm tăng số câu được chấm điểm.
+
+5. **Sửa công thức gộp điểm âm (A3):**
+   - Sửa công thức gộp điểm âm cửa sổ thành `min(1 - p_schedule)` trên các câu thực tế được mô hình chấm điểm (thay cho `max(1 - p_schedule)` vốn dễ bị một câu phi lịch trình lấn át các câu nghi vấn).
+   - Nếu cửa sổ không có câu nào được chấm điểm (toàn câu xã giao hoặc rỗng): `confidence = 0.0`.
+   - Bổ sung trường tùy chọn `scored_sentences` vào API `/analyze` và client Extension để kiểm soát chính xác số câu được chấm điểm.
+
+6. **Tương thích API cũ & Đường chạy an toàn Fail-Open (A4):**
+   - **Tương thích API cũ:** Giữ trường `scored_sentences` là tùy chọn khi đọc schema (`AnalyzeResponseSchema`). Client Extension tiếp nhận đầy đủ phản hồi từ API đời cũ mà không bị lỗi JSON schema.
+   - **Không giả định thay thế:** Tuyệt đối không tự động điền `total_sentences` thay cho `scored_sentences` khi phản hồi âm thiếu trường này. Đối với phản hồi âm thiếu số câu thực sự được chấm điểm, hàm gộp `aggregateDecision` lập tức trả về `'uncertain'`, buộc luồng `screen` chuyển tiếp toàn văn sang LLM để bảo toàn recall.
+   - **Kiểm tra ràng buộc quan hệ số học:** Khi trường `scored_sentences` có mặt, bắt buộc thỏa mãn `0 <= scored_sentences <= total_sentences`. Bất kỳ vi phạm nào (như `scored_sentences > total_sentences` hoặc số âm) đều bị Zod schema từ chối hoặc logic gộp chuyển về `'uncertain'`, không bao giờ dẫn đến việc bỏ qua tài liệu sai lệch.
+   - **Bảo toàn hợp đồng API:** Duy trì đầy đủ hợp đồng các trường chuẩn của API gồm `has_task` (boolean), `task_confidence` (float), `evidence` (list), `confidence` (float), `needs_review` (boolean), `total_sentences` (int), và trường bổ sung `scored_sentences` (int, tùy chọn).
+   - **Fail-Open khi có sự cố:** Khi số câu thực sự được chấm điểm `< minSentencesToSkip` (mặc định 3 câu) hoặc `confidence < skipConfidence` (mặc định 0.85), hoặc khi dịch vụ gặp lỗi mạng/timeout/HTTP 500/503/lỗi một cửa sổ: Extension trả về trạng thái `uncertain`, tự động fail-open chuyển toàn văn sang LLM, không bao giờ chặn người dùng.
+
+7. **Ghi chú về hiệu năng phần cứng:**
+   - Con số LLM chạy 7.5 giây mỗi cửa sổ là ước tính theo cấu hình mô phỏng / phần cứng tham chiếu, không phải hằng số tuyệt đối cho mọi máy.
+
 ---
 
 ## 1. Mục tiêu

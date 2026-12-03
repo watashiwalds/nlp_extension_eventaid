@@ -1,0 +1,59 @@
+﻿doc_id,group_id,split,source_collected_date,reference_date,raw_text,extension_text,lost_structure_or_truncation,reviewer1_raw_label,reviewer1_ext_label,reviewer1_evidence,reviewer1_note,reviewer2_raw_label,reviewer2_ext_label,reviewer2_evidence,reviewer2_note,agreement,final_raw_label,final_ext_label,adjudication_reason
+M1-D01,G-M1-02,dev,constructed_anonymized_chat | 2026-11-29,2026-11-29,"Chào cả nhóm,
+Nhớ rà soát lại phần phụ lục số liệu trước khi gửi bản cuối nhé.
+Hạn cuối vào chiều mai.
+Nộp qua cổng nộp bài trước 17:00.","Chào cả nhóm,
+Nhớ rà soát lại phần phụ lục số liệu trước khi gửi bản cuối nhé.
+Hạn cuối vào chiều mai.
+Nộp qua cổng nộp bài trước 17:00.",Không mất cấu trúc (văn bản giữ nguyên ranh giới dòng).,,,,,,,,,,,,
+M1-D02,G-M1-06,dev,constructed_anonymized_email | 2026-11-29,2026-11-29,"Thân gửi các bạn thành viên,
+Cảm ơn mọi người đã hoàn thành bản nháp đúng tiến độ. Hy vọng tuần này cả đội giữ vững phong độ nhé.
+Lịch bảo vệ thử nhóm NLP lúc 14:00 thứ Tư 02/12/2026 được chuyển sang 09:00 sáng hôm sau tại phòng 302.
+Mọi thắc mắc vui lòng phản hồi lại email này.
+Trân trọng.","Thân gửi các bạn thành viên,
+Cảm ơn mọi người đã hoàn thành bản nháp đúng tiến độ. Hy vọng tuần này cả đội giữ vững phong độ nhé.
+Lịch bảo vệ thử nhóm NLP lúc 14:00 thứ Tư 02/12/2026 được chuyển sang 09:00 sáng hôm sau tại phòng 302.
+Mọi thắc mắc vui lòng phản hồi lại email này.
+Trân trọng.",Không mất cấu trúc.,,,,,,,,,,,,
+M1-D03,G-M1-07,dev,constructed_html_table | 2026-11-29,2026-11-29,"Lịch thi kết thúc học phần Kỳ 2026.1
+Sinh viên có mặt trước giờ thi 15 phút và mang theo thẻ sinh viên.
+Học phần | Ngày thi | Giờ thi | Phòng
+Xử lý ngôn ngữ tự nhiên | 18/12/2026 | 07:30 | D3-201
+Học máy nâng cao | 21/12/2026 | 13:30 | C1-305","Lịch thi kết thúc học phần Kỳ 2026.1
+ Sinh viên có mặt trước giờ thi 15 phút và mang theo thẻ sinh viên.
+ 
+ Học phầnNgày thiGiờ thiPhòng
+ Xử lý ngôn ngữ tự nhiên18/12/202607:30D3-201
+ Học máy nâng cao21/12/202613:30C1-305","Readability + textContent làm mất dấu ngăn cách cột bảng HTML, dính chuỗi ('Xử lý ngôn ngữ tự nhiên18/12/202607:30D3-201').",,,,,,,,,,,,
+M1-D04,G-M1-08,dev,constructed_html_header_list | 2026-11-29,2026-11-29,"LỊCH BẢO VỆ ĐỒ ÁN TỐT NGHIỆP NGÀY 10/12/2026
+Các nhóm sinh viên có mặt đúng khung giờ phân công tại phòng B1-204 để hội đồng kiểm tra máy và chạy thử demo trước khi trình bày:
+- 08:00 – Nhóm 01: Hệ thống gợi ý học tập
+- 09:30 – Nhóm 02: Trợ lý tóm tắt văn bản hành chính","Các nhóm sinh viên có mặt đúng khung giờ phân công tại phòng B1-204 để hội đồng kiểm tra máy và chạy thử demo trước khi trình bày:
+
+08:00 – Nhóm 01: Hệ thống gợi ý học tập
+09:30 – Nhóm 02: Trợ lý tóm tắt văn bản hành chính","Bước snapshotPage lọc bỏ thẻ <header> (NOISE_SELECTOR) nên extension_text mất hoàn toàn ngày 10/12/2026 và tiêu đề 'LỊCH BẢO VỆ ĐỒ ÁN', đồng thời dính các thẻ <li>.",,,,,,,,,,,,
+M1-D05,G-M1-09,dev,adapted_public_web: vnulib.edu.vn + vnkgu.edu.vn | 2026-11-29,2026-11-29,"THÔNG TIN GIỜ PHỤC VỤ VÀ QUY TRÌNH ĐĂNG KÝ THẺ THƯ VIỆN
+1. Giờ phục vụ:
+- Trụ sở chính: Thứ Hai đến Thứ Bảy từ 08:00 đến 18:00 (Chủ nhật và ngày lễ nghỉ).
+- Chi nhánh Ký túc xá: Thứ Hai đến Thứ Sáu từ 14:00 đến 21:00; cuối tuần từ 08:00 đến 16:00.
+2. Trình tự thực hiện:
+Bước 1: Sinh viên điền thông tin trực tuyến trên cổng dịch vụ.
+Bước 2: Mang thẻ sinh viên đến quầy tiếp nhận để đối chiếu và kích hoạt quyền mượn sách.","THÔNG TIN GIỜ PHỤC VỤ VÀ QUY TRÌNH ĐĂNG KÝ THẺ THƯ VIỆN
+1. Giờ phục vụ:
+- Trụ sở chính: Thứ Hai đến Thứ Bảy từ 08:00 đến 18:00 (Chủ nhật và ngày lễ nghỉ).
+- Chi nhánh Ký túc xá: Thứ Hai đến Thứ Sáu từ 14:00 đến 21:00; cuối tuần từ 08:00 đến 16:00.
+2. Trình tự thực hiện:
+Bước 1: Sinh viên điền thông tin trực tuyến trên cổng dịch vụ.
+Bước 2: Mang thẻ sinh viên đến quầy tiếp nhận để đối chiếu và kích hoạt quyền mượn sách.",Không mất cấu trúc.,,,,,,,,,,,,
+M1-D06,G-M1-10,dev,adapted_public_web: vnu.edu.vn (SIC 2026 bài tổng kết) | 2026-11-29,2026-11-29,"TỔNG KẾT HỘI THẢO QUỐC TẾ SIC 2026
+Ngày 06/11/2026, từ 08:30 đến 17:00, Trường Đại học Kinh tế – ĐHQGHN đã tổ chức thành công Hội thảo Quốc tế SIC 2026 với chủ đề Kinh doanh số trong kỷ nguyên AI tại phòng 801 nhà E4.
+Chương trình được duy trì thường niên từ năm 2019 và thu hút hơn 200 lượt tham dự trực tiếp lẫn trực tuyến.
+Toàn văn kỷ yếu và hình ảnh sự kiện đã được đăng tải trên cổng thông tin khoa để bạn đọc tham khảo.","TỔNG KẾT HỘI THẢO QUỐC TẾ SIC 2026
+Ngày 06/11/2026, từ 08:30 đến 17:00, Trường Đại học Kinh tế – ĐHQGHN đã tổ chức thành công Hội thảo Quốc tế SIC 2026 với chủ đề Kinh doanh số trong kỷ nguyên AI tại phòng 801 nhà E4.
+Chương trình được duy trì thường niên từ năm 2019 và thu hút hơn 200 lượt tham dự trực tiếp lẫn trực tuyến.
+Toàn văn kỷ yếu và hình ảnh sự kiện đã được đăng tải trên cổng thông tin khoa để bạn đọc tham khảo.",Không mất cấu trúc.,,,,,,,,,,,,
+M1-D07,G-M1-11,dev,constructed_anonymized_chat | 2026-11-29,,"Thông báo gửi thành viên ban tổ chức:
+Buổi tổng duyệt chương trình xin phép dời sang thứ Sáu nhé.
+Địa điểm phòng đa năng vẫn giữ nguyên, giờ bắt đầu cụ thể và ngày chính thức trưởng ban sẽ chốt lại sau.","Thông báo gửi thành viên ban tổ chức:
+Buổi tổng duyệt chương trình xin phép dời sang thứ Sáu nhé.
+Địa điểm phòng đa năng vẫn giữ nguyên, giờ bắt đầu cụ thể và ngày chính thức trưởng ban sẽ chốt lại sau.",Không mất cấu trúc.,,,,,,,,,,,,

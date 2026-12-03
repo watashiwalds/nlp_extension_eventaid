@@ -1,0 +1,18 @@
+﻿item_id,level,v1_0_proposed,v1_1_proposed,changed,note
+M1-F01,fragment,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,False,Không đổi giữa v1.0 và v1.1.
+M1-F02,fragment,NO_SCHEDULE_CONTENT,NO_SCHEDULE_CONTENT,False,Không đổi giữa v1.0 và v1.1.
+M1-F03,fragment,NEEDS_CONTEXT,NEEDS_CONTEXT,False,Không đổi giữa v1.0 và v1.1.
+M1-F04,fragment,NEEDS_CONTEXT,HAS_SCHEDULE_CONTENT,True,"Đổi theo Q1 v1.1 (Dương duyệt): gắn hành động nộp bài với hạn 17:00 là HAS_SCHEDULE_CONTENT ở cấp mẩu, ghi thiếu ngày ở thuộc tính deadline."
+M1-F05,fragment,NO_SCHEDULE_CONTENT,NO_SCHEDULE_CONTENT,False,Không đổi; khớp Q4 v1.1 (giờ phục vụ định kỳ là âm).
+M1-F06,fragment,NO_SCHEDULE_CONTENT,NO_SCHEDULE_CONTENT,False,Không đổi giữa v1.0 và v1.1.
+M1-F07,fragment,NEEDS_CONTEXT,HAS_SCHEDULE_CONTENT,True,Đổi theo quy tắc Đổi lịch v1.1 (Dương duyệt): Không yêu cầu thời điểm cũ; 'dời lịch họp [của Ban tổ chức] sang sáng thứ Sáu' xác định được lịch đang đổi và là thông báo cập nhật -> dương.
+M1-F08,fragment,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,False,Không đổi giữa v1.0 và v1.1.
+M1-D01 (RAW),document_raw,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,False,Không đổi ở cấp tài liệu (ghép toàn văn xác định hạn 17:00 ngày 30/11/2026).
+M1-D02 (RAW),document_raw,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,False,Không đổi giữa v1.0 và v1.1.
+M1-D03 (RAW),document_raw,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,False,"Khớp Q2 v1.1: dính chữ ô bảng nhưng vẫn rõ hoạt động thi & mốc ngày/giờ -> giữ HAS_SCHEDULE_CONTENT, ghi ISSUE-CAP-01."
+M1-D03 (EXT),document_ext,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,False,"Khớp Q2 v1.1: dính chữ ô bảng nhưng vẫn rõ hoạt động thi & mốc ngày/giờ -> giữ HAS_SCHEDULE_CONTENT, ghi ISSUE-CAP-01."
+M1-D04 (RAW),document_raw,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,False,"Đổi extension_label theo Q1+Q3 v1.1 (Dương duyệt): mất ngày/header không tự động đổi nhãn; bản ext vẫn rõ hoạt động kiểm tra máy/demo tại B1-204 lúc 08:00, 09:30 -> giữ HAS_SCHEDULE_CONTENT, ghi ISSUE-CAP-02."
+M1-D04 (EXT),document_ext,NEEDS_CONTEXT,HAS_SCHEDULE_CONTENT,True,"Đổi extension_label theo Q1+Q3 v1.1 (Dương duyệt): mất ngày/header không tự động đổi nhãn; bản ext vẫn rõ hoạt động kiểm tra máy/demo tại B1-204 lúc 08:00, 09:30 -> giữ HAS_SCHEDULE_CONTENT, ghi ISSUE-CAP-02."
+M1-D05 (RAW),document_raw,NO_SCHEDULE_CONTENT,NO_SCHEDULE_CONTENT,False,Không đổi; khớp Q4 v1.1.
+M1-D06 (RAW),document_raw,NO_SCHEDULE_CONTENT,NO_SCHEDULE_CONTENT,False,Không đổi giữa v1.0 và v1.1.
+M1-D07 (RAW),document_raw,NEEDS_CONTEXT,HAS_SCHEDULE_CONTENT,True,Cần lưu ý theo quy tắc Đổi lịch v1.1: có sự kiện ('Buổi tổng duyệt chương trình') và thông báo cập nhật ('dời sang thứ Sáu') dù giờ/ngày cụ thể chốt lại sau -> theo v1.1 có thể thiên về HAS_SCHEDULE_CONTENT (hoặc tranh luận biên với cụm 'chốt lại sau' -> giữ ghi chú truy vết để so sánh).

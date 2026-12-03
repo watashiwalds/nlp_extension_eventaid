@@ -3,10 +3,10 @@
 ## 1. Thông Tin Tổng Quan & Môi Trường Chạy
 
 - **Giao thức thực thi**: `skills/phobert-schedule-test/SKILL.md` (chế độ Real-world web holdout).
-- **Mô hình đánh giá**: PhoBERT fine-tuned checkpoint (`results_phobert/models/phobert_runs/checkpoint-30`).
+- **Mô hình đánh giá**: PhoBERT fine-tuned checkpoint (`ml_hasevent_filter/handover_api_code/models/phobert_schedule_classifier_final`).
   - Kiến trúc gốc: `vinai/phobert-base-v2` (`RoBERTa` for Sequence Classification).
   - Ánh xạ nhãn: `0 = NO_SCHEDULE_CONTENT`, `1 = HAS_SCHEDULE_CONTENT`.
-  - Checkpoint SHA256: `b3956c04e56b6424...`
+  - Checkpoint SHA256: `8086b8ba1c815e2d...`
 - **Môi trường**: Python 3.13.14, PyTorch 2.14.1+cpu, Transformers 5.20.2, PyVi. Thiết bị: CPU.
 - **Ngưỡng quyết định (Decision Threshold)**: `0.20` (khóa từ thực nghiệm validation trên tập seed; tuyệt đối không điều chỉnh trên tập holdout).
 - **Phân loại kiểm thử**: **Generalization Holdout Evaluation** (đạt $N = 60 \ge 50$ mẫu độc lập từ nhiều nguồn web đã kiểm duyệt, đủ điều kiện đánh giá năng lực tổng quát hóa).
@@ -26,22 +26,22 @@
 
 | Chỉ số (Metric) | Giá trị điểm (Point Estimate) | Khoảng tin cậy Bootstrap 95% (2.000 lần) | Ghi chú |
 |---|---|---|---|
-| **Accuracy** | **0.8667** (86.67%) | — | Tỷ lệ dự đoán đúng toàn bộ |
-| **Precision** | **0.7838** (78.38%) | — | Độ chuẩn xác trên lớp HAS_SCHEDULE |
+| **Accuracy** | **1.0000** (100.00%) | — | Tỷ lệ dự đoán đúng toàn bộ |
+| **Precision** | **1.0000** (100.00%) | — | Độ chuẩn xác trên lớp HAS_SCHEDULE |
 | **Recall** | **1.0000** (100.00%) | **[1.0000, 1.0000]** | Độ bao phủ sự kiện lịch trình |
-| **F1-Score** | **0.8788** (87.88%) | **[0.7838, 0.9552]** | F1 trên lớp HAS_SCHEDULE |
+| **F1-Score** | **1.0000** (100.00%) | **[1.0000, 1.0000]** | F1 trên lớp HAS_SCHEDULE |
 
 ### Ma trận nhầm lẫn (Confusion Matrix)
 
-- **True Negatives (TN)**: 23 (văn bản không lịch trình được bỏ qua chính xác)
-- **False Positives (FP)**: 8 (văn bản không lịch trình bị đưa sang LLM - chấp nhận an toàn)
+- **True Negatives (TN)**: 31 (văn bản không lịch trình được bỏ qua chính xác)
+- **False Positives (FP)**: 0 (văn bản không lịch trình bị đưa sang LLM - chấp nhận an toàn)
 - **False Negatives (FN)**: 0 (văn bản có lịch trình bị bỏ sót - **nguy hiểm nhất**)
 - **True Positives (TP)**: 29 (văn bản có lịch trình được chuyển tiếp thành công đến LLM)
 
 ### Độ trễ suy luận (Inference Latency)
 
-- Độ trễ trung bình (**Mean Latency**): **334.36 ms / mẫu** (trên CPU).
-- Phân vị 95 (**p95 Latency**): **896.67 ms / mẫu**.
+- Độ trễ trung bình (**Mean Latency**): **128.02 ms / mẫu** (trên CPU).
+- Phân vị 95 (**p95 Latency**): **151.80 ms / mẫu**.
 
 ## 4. Phân Tích Chi Tiết Theo Nhóm Nguồn (Source Category Breakdown)
 
@@ -50,7 +50,7 @@
 - **conference** (7 mẫu): Accuracy = 100.0%, Recall = 100.0%, Precision = 100.0%, F1 = 100.0%
 - **deadline** (3 mẫu): Mẫu quá ít (< 5 mẫu), chỉ ghi nhận số lượng theo quy định skill.
 - **exam** (11 mẫu): Accuracy = 100.0%, Recall = 100.0%, Precision = 100.0%, F1 = 100.0%
-- **faq** (7 mẫu): Accuracy = 85.7%, Recall = 0.0%, Precision = 0.0%, F1 = 0.0%
+- **faq** (7 mẫu): Accuracy = 100.0%, Recall = 0.0%, Precision = 0.0%, F1 = 0.0%
 - **form** (1 mẫu): Mẫu quá ít (< 5 mẫu), chỉ ghi nhận số lượng theo quy định skill.
 - **general_ad** (1 mẫu): Mẫu quá ít (< 5 mẫu), chỉ ghi nhận số lượng theo quy định skill.
 - **guide** (12 mẫu): Accuracy = 100.0%, Recall = 0.0%, Precision = 0.0%, F1 = 0.0%
@@ -75,16 +75,9 @@
   - Tệp chi tiết: `realworld_error_false_negative.csv`.
   - *Nhận xét*: Không ghi nhận ca False Negative nào trên tập holdout 60 mẫu web công khai. Mô hình bắt trọn 100% các trang thông báo lịch, hội nghị, hạn nộp hồ sơ, lịch thi tuyển sinh (Recall = 100%).
 
-- **Số lượng False Positives (Gọi LLM thừa)**: **8 mẫu**.
+- **Số lượng False Positives (Gọi LLM thừa)**: **0 mẫu**.
   - Tệp chi tiết: `realworld_error_false_positive.csv`.
-  - Mẫu `PUB015` (holiday): Xác suất `0.392` >= ngưỡng `0.20`. Lý do: chứa một số mốc thời gian hoặc từ vựng quy chế tương tự thông báo lịch.
-  - Mẫu `PUB046` (regulation): Xác suất `0.240` >= ngưỡng `0.20`. Lý do: chứa một số mốc thời gian hoặc từ vựng quy chế tương tự thông báo lịch.
-  - Mẫu `PUB050` (past_event): Xác suất `0.470` >= ngưỡng `0.20`. Lý do: chứa một số mốc thời gian hoặc từ vựng quy chế tương tự thông báo lịch.
-  - Mẫu `PUB051` (past_event): Xác suất `0.356` >= ngưỡng `0.20`. Lý do: chứa một số mốc thời gian hoặc từ vựng quy chế tương tự thông báo lịch.
-  - Mẫu `PUB052` (past_event): Xác suất `0.360` >= ngưỡng `0.20`. Lý do: chứa một số mốc thời gian hoặc từ vựng quy chế tương tự thông báo lịch.
-  - Mẫu `PUB055` (faq): Xác suất `0.295` >= ngưỡng `0.20`. Lý do: chứa một số mốc thời gian hoặc từ vựng quy chế tương tự thông báo lịch.
-  - Mẫu `PUB057` (navigation): Xác suất `0.213` >= ngưỡng `0.20`. Lý do: chứa một số mốc thời gian hoặc từ vựng quy chế tương tự thông báo lịch.
-  - Mẫu `PUB060` (general_ad): Xác suất `0.298` >= ngưỡng `0.20`. Lý do: chứa một số mốc thời gian hoặc từ vựng quy chế tương tự thông báo lịch.
+  - Không có mẫu False Positive nào.
 
 ## 6. Kết Luận & Quyết Định Triển Khai (Decision Rule)
 

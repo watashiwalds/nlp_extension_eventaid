@@ -1,0 +1,23 @@
+﻿blind_input_id,split,reference_date,input_text,reviewer1_label,reviewer1_evidence_or_missing,reviewer1_note,reviewer2_label,reviewer2_evidence_or_missing,reviewer2_note,agreement,final_label,adjudication_reason
+BLIND-DOC-01,dev,2026-11-29,"Phân luồng khung giờ truy cập cổng hệ thống theo nhóm tài khoản sinh viên nhằm tránh nghẽn mạng:
+
+Nhóm A: 08:00 – 10:00
+Nhóm B: 14:00 – 16:00
+
+Mọi người chủ động kiểm tra kết nối mạng ổn định trước khi đăng nhập thao tác trên cổng.",,,,,,,,,
+BLIND-DOC-02,dev,2026-11-29,"Lịch báo cáo chuyên đề Nghiên cứu khoa học sinh viên
+Các nhóm tham dự đầy đủ đúng giờ tại giảng đường Tạ Quang Bửu và gửi slide cho ban thư ký trước buổi báo cáo.
+Chuyên đề | Ngày báo cáo | Khung giờ | Địa điểm
+Phân tích cảm xúc bình luận tiếng Việt | 12/12/2026 | 09:00 - 10:30 | B1-402
+Tóm tắt văn bản đa nguồn | 14/12/2026 | 14:00 - 15:30 | B1-402",,,,,,,,,
+BLIND-DOC-03,dev,2026-11-29,"Lịch báo cáo chuyên đề Nghiên cứu khoa học sinh viên
+ Các nhóm tham dự đầy đủ đúng giờ tại giảng đường Tạ Quang Bửu và gửi slide cho ban thư ký trước buổi báo cáo.
+ 
+ Chuyên đềNgày báo cáoKhung giờĐịa điểm
+ Phân tích cảm xúc bình luận tiếng Việt12/12/202609:00 - 10:30B1-402
+ Tóm tắt văn bản đa nguồn14/12/202614:00 - 15:30B1-402",,,,,,,,,
+BLIND-DOC-04,dev,2026-11-29,"THÔNG BÁO MỞ CỔNG ĐĂNG KÝ TÍN CHỈ HỌC KỲ II NGÀY 15/01/2027
+Phân luồng khung giờ truy cập cổng hệ thống theo nhóm tài khoản sinh viên nhằm tránh nghẽn mạng:
+- Nhóm A: 08:00 – 10:00
+- Nhóm B: 14:00 – 16:00
+Mọi người chủ động kiểm tra kết nối mạng ổn định trước khi đăng nhập thao tác trên cổng.",,,,,,,,,

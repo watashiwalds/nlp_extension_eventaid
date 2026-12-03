@@ -37,7 +37,10 @@ print("=" * 80)
 print("1. STEP 1: VERIFY CHECKPOINT & TOKENIZER")
 print("=" * 80)
 
-CHECKPOINT_DIR = r"results_phobert/models/phobert_runs/checkpoint-30"
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ml_hasevent_filter", "handover_api_code"))
+from text_normalize import chuan_hoa_thoi_gian_viet_nam  # noqa: E402
+
+CHECKPOINT_DIR = r"ml_hasevent_filter/handover_api_code/models/phobert_schedule_classifier_final"
 assert os.path.exists(CHECKPOINT_DIR), f"Checkpoint not found at {CHECKPOINT_DIR}"
 
 # Check config id2label
@@ -124,10 +127,15 @@ print("=" * 80)
 def lam_sach_van_ban(cau):
     cau = str(cau).strip()
     cau = re.sub(r"\s+", " ", cau)
-    return re.sub(r"\s+([,.!?;:])", r"\1", cau)
+    cau = re.sub(r"\s+([,.!?;:])", r"\1", cau)
+    return chuan_hoa_thoi_gian_viet_nam(cau)
 
+_cfg_api = r"ml_hasevent_filter/handover_api_code/model_config.json"
 FROZEN_THRESHOLD = 0.20
-print(f"Frozen Decision Threshold: {FROZEN_THRESHOLD:.2f} (from seed experiment validation F1 search)")
+if os.path.exists(_cfg_api):
+    with open(_cfg_api, "r", encoding="utf-8") as _f:
+        FROZEN_THRESHOLD = float(json.load(_f).get("task_threshold", FROZEN_THRESHOLD))
+print(f"Frozen Decision Threshold: {FROZEN_THRESHOLD:.2f} (from model_config.json)")
 
 predictions = []
 latencies_ms = []

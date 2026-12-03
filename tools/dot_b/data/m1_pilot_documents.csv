@@ -1,0 +1,59 @@
+﻿doc_id,group_id,split,pilot_role,source_collected_date,modification_level,modification_note,raw_text,extension_text,raw_label,extension_label,evidence_fragments,lost_structure_or_truncation,reference_date,scenario_tags,v1_0_proposed_raw_label,v1_0_proposed_ext_label,v1_1_proposed_raw_label,v1_1_proposed_ext_label,proposal_change_note
+M1-D01,G-M1-02,dev,original_15_traceability,tự dựng (mô phỏng tin nhắn nhóm ẩn danh) | 2026-11-29,tu_dung,"Tài liệu tự dựng ghép từ M1-F02, M1-F03, M1-F04 để kiểm thử deadline phân tán liên câu.","Chào cả nhóm,
+Nhớ rà soát lại phần phụ lục số liệu trước khi gửi bản cuối nhé.
+Hạn cuối vào chiều mai.
+Nộp qua cổng nộp bài trước 17:00.","Chào cả nhóm,
+Nhớ rà soát lại phần phụ lục số liệu trước khi gửi bản cuối nhé.
+Hạn cuối vào chiều mai.
+Nộp qua cổng nộp bài trước 17:00.",,,M1-F02; M1-F03; M1-F04,Không mất cấu trúc (văn bản giữ nguyên ranh giới dòng).,2026-11-29,positive;scattered_deadline;cross_sentence,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,Không đổi ở cấp tài liệu (ghép toàn văn xác định hạn 17:00 ngày 30/11/2026).
+M1-D02,G-M1-06,dev,original_15_traceability,tự dựng (mô phỏng email nội bộ) | 2026-11-29,tu_dung,"Email tự dựng chứa lời chào, khen ngợi xã giao và một câu đổi lịch (M1-F08).","Thân gửi các bạn thành viên,
+Cảm ơn mọi người đã hoàn thành bản nháp đúng tiến độ. Hy vọng tuần này cả đội giữ vững phong độ nhé.
+Lịch bảo vệ thử nhóm NLP lúc 14:00 thứ Tư 02/12/2026 được chuyển sang 09:00 sáng hôm sau tại phòng 302.
+Mọi thắc mắc vui lòng phản hồi lại email này.
+Trân trọng.","Thân gửi các bạn thành viên,
+Cảm ơn mọi người đã hoàn thành bản nháp đúng tiến độ. Hy vọng tuần này cả đội giữ vững phong độ nhé.
+Lịch bảo vệ thử nhóm NLP lúc 14:00 thứ Tư 02/12/2026 được chuyển sang 09:00 sáng hôm sau tại phòng 302.
+Mọi thắc mắc vui lòng phản hồi lại email này.
+Trân trọng.",,,M1-F08,Không mất cấu trúc.,2026-11-29,positive;reschedule_with_noise;courtesy_prefix,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,Không đổi giữa v1.0 và v1.1.
+M1-D03,G-M1-07,dev,original_15_traceability,tự dựng HTML fixture (m1_d03_exam_table.html) | 2026-11-29,tu_dung,HTML bảng lịch thi tự dựng; extension_text thu trực tiếp qua snapshotPage + Readability.,"Lịch thi kết thúc học phần Kỳ 2026.1
+Sinh viên có mặt trước giờ thi 15 phút và mang theo thẻ sinh viên.
+Học phần | Ngày thi | Giờ thi | Phòng
+Xử lý ngôn ngữ tự nhiên | 18/12/2026 | 07:30 | D3-201
+Học máy nâng cao | 21/12/2026 | 13:30 | C1-305","Lịch thi kết thúc học phần Kỳ 2026.1
+ Sinh viên có mặt trước giờ thi 15 phút và mang theo thẻ sinh viên.
+ 
+ Học phầnNgày thiGiờ thiPhòng
+ Xử lý ngôn ngữ tự nhiên18/12/202607:30D3-201
+ Học máy nâng cao21/12/202613:30C1-305",,,Xử lý ngôn ngữ tự nhiên | 18/12/2026 | 07:30 | D3-201; Học máy nâng cao | 21/12/2026 | 13:30 | C1-305,"ISSUE-CAP-01: Readability + textContent làm mất dấu ngăn cách cột bảng HTML, dính chuỗi ('Xử lý ngôn ngữ tự nhiên18/12/202607:30D3-201').",2026-11-29,positive;multi_line_table;issue_cap_01;multi_event,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,"Khớp Q2 v1.1: dính chữ ô bảng nhưng vẫn rõ hoạt động thi & mốc ngày/giờ -> giữ HAS_SCHEDULE_CONTENT, ghi ISSUE-CAP-01."
+M1-D04,G-M1-08,dev,original_15_traceability,tự dựng HTML fixture (m1_d04_header_list.html) | 2026-11-29,tu_dung,HTML tự dựng đặt tiêu đề ngày bảo vệ trong thẻ <header> và danh sách khung giờ trong <main>; extension_text thu trực tiếp qua snapshotPage + Readability.,"LỊCH BẢO VỆ ĐỒ ÁN TỐT NGHIỆP NGÀY 10/12/2026
+Các nhóm sinh viên có mặt đúng khung giờ phân công tại phòng B1-204 để hội đồng kiểm tra máy và chạy thử demo trước khi trình bày:
+- 08:00 – Nhóm 01: Hệ thống gợi ý học tập
+- 09:30 – Nhóm 02: Trợ lý tóm tắt văn bản hành chính","Các nhóm sinh viên có mặt đúng khung giờ phân công tại phòng B1-204 để hội đồng kiểm tra máy và chạy thử demo trước khi trình bày:
+
+08:00 – Nhóm 01: Hệ thống gợi ý học tập
+09:30 – Nhóm 02: Trợ lý tóm tắt văn bản hành chính",,,LỊCH BẢO VỆ ĐỒ ÁN TỐT NGHIỆP NGÀY 10/12/2026 (mất ở ext); 08:00 – Nhóm 01...; 09:30 – Nhóm 02...,"ISSUE-CAP-02: snapshotPage NOISE_SELECTOR cắt bỏ <header> chứa ngày 10/12/2026 và tiêu đề 'LỊCH BẢO VỆ ĐỒ ÁN', đồng thời mất bullet <li>.",2026-11-29,positive;issue_cap_02;q3_guideline_update;multi_line_list,HAS_SCHEDULE_CONTENT,NEEDS_CONTEXT,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,"Đổi extension_label theo Q1+Q3 v1.1 (Dương duyệt): mất ngày/header không tự động đổi nhãn; bản ext vẫn rõ hoạt động kiểm tra máy/demo tại B1-204 lúc 08:00, 09:30 -> giữ HAS_SCHEDULE_CONTENT, ghi ISSUE-CAP-02."
+M1-D05,G-M1-09,dev,original_15_traceability,vnulib.edu.vn + vnkgu.edu.vn (kết hợp & rút gọn từ trang giờ phục vụ công khai) | 2026-11-29,phai_sinh,"Phái sinh từ giờ phục vụ thư viện công khai của vnulib.edu.vn (8h00-18h00, KTX 14h00-21h00) kết hợp trình tự 2 bước đăng ký thẻ để kiểm thử âm có nhiều HH:MM + hướng dẫn trình tự.","THÔNG TIN GIỜ PHỤC VỤ VÀ QUY TRÌNH ĐĂNG KÝ THẺ THƯ VIỆN
+1. Giờ phục vụ:
+- Trụ sở chính: Thứ Hai đến Thứ Bảy từ 08:00 đến 18:00 (Chủ nhật và ngày lễ nghỉ).
+- Chi nhánh Ký túc xá: Thứ Hai đến Thứ Sáu từ 14:00 đến 21:00; cuối tuần từ 08:00 đến 16:00.
+2. Trình tự thực hiện:
+Bước 1: Sinh viên điền thông tin trực tuyến trên cổng dịch vụ.
+Bước 2: Mang thẻ sinh viên đến quầy tiếp nhận để đối chiếu và kích hoạt quyền mượn sách.","THÔNG TIN GIỜ PHỤC VỤ VÀ QUY TRÌNH ĐĂNG KÝ THẺ THƯ VIỆN
+1. Giờ phục vụ:
+- Trụ sở chính: Thứ Hai đến Thứ Bảy từ 08:00 đến 18:00 (Chủ nhật và ngày lễ nghỉ).
+- Chi nhánh Ký túc xá: Thứ Hai đến Thứ Sáu từ 14:00 đến 21:00; cuối tuần từ 08:00 đến 16:00.
+2. Trình tự thực hiện:
+Bước 1: Sinh viên điền thông tin trực tuyến trên cổng dịch vụ.
+Bước 2: Mang thẻ sinh viên đến quầy tiếp nhận để đối chiếu và kích hoạt quyền mượn sách.",,,,Không mất cấu trúc.,2026-11-29,negative_with_hhmm;service_hours;sequence_instructions;multi_line,NO_SCHEDULE_CONTENT,NO_SCHEDULE_CONTENT,NO_SCHEDULE_CONTENT,NO_SCHEDULE_CONTENT,Không đổi; khớp Q4 v1.1.
+M1-D06,G-M1-10,dev,original_15_traceability,vnu.edu.vn (Thông tin Hội thảo Quốc tế SIC 2026 tại UEB-VNU) | 2026-11-29,phai_sinh,"XUẤT XỨ: Tin thông báo Hội thảo Quốc tế SIC 2026 công khai trên vnu.edu.vn (ngày 06/11/2026, 08:30–17:00, phòng 801 nhà E4, chủ đề Kinh doanh số trong kỷ nguyên AI). PHẦN VIẾT LẠI: Chuyển thông báo tổ chức sang văn phong tường thuật sự kiện đã kết thúc ('TỔNG KẾT...', 'đã tổ chức thành công...', 'đã được đăng tải') và bổ sung câu mô tả lịch sử ('duy trì thường niên từ năm 2019') để tạo ca âm tường thuật quá khứ có ngày/giờ thật.","TỔNG KẾT HỘI THẢO QUỐC TẾ SIC 2026
+Ngày 06/11/2026, từ 08:30 đến 17:00, Trường Đại học Kinh tế – ĐHQGHN đã tổ chức thành công Hội thảo Quốc tế SIC 2026 với chủ đề Kinh doanh số trong kỷ nguyên AI tại phòng 801 nhà E4.
+Chương trình được duy trì thường niên từ năm 2019 và thu hút hơn 200 lượt tham dự trực tiếp lẫn trực tuyến.
+Toàn văn kỷ yếu và hình ảnh sự kiện đã được đăng tải trên cổng thông tin khoa để bạn đọc tham khảo.","TỔNG KẾT HỘI THẢO QUỐC TẾ SIC 2026
+Ngày 06/11/2026, từ 08:30 đến 17:00, Trường Đại học Kinh tế – ĐHQGHN đã tổ chức thành công Hội thảo Quốc tế SIC 2026 với chủ đề Kinh doanh số trong kỷ nguyên AI tại phòng 801 nhà E4.
+Chương trình được duy trì thường niên từ năm 2019 và thu hút hơn 200 lượt tham dự trực tiếp lẫn trực tuyến.
+Toàn văn kỷ yếu và hình ảnh sự kiện đã được đăng tải trên cổng thông tin khoa để bạn đọc tham khảo.",,,,Không mất cấu trúc.,2026-11-29,negative_with_hhmm;past_event_narrative;historical_year_noise;derived_rewrite,NO_SCHEDULE_CONTENT,NO_SCHEDULE_CONTENT,NO_SCHEDULE_CONTENT,NO_SCHEDULE_CONTENT,Không đổi giữa v1.0 và v1.1.
+M1-D07,G-M1-11,dev,original_15_traceability,tự dựng (mô phỏng tin nhắn nhóm ẩn danh) | 2026-11-29,tu_dung,"Tài liệu tự dựng cố tình thiếu ngày chính thức, thiếu giờ cụ thể và không có reference_date.","Thông báo gửi thành viên ban tổ chức:
+Buổi tổng duyệt chương trình xin phép dời sang thứ Sáu nhé.
+Địa điểm phòng đa năng vẫn giữ nguyên, giờ bắt đầu cụ thể và ngày chính thức trưởng ban sẽ chốt lại sau.","Thông báo gửi thành viên ban tổ chức:
+Buổi tổng duyệt chương trình xin phép dời sang thứ Sáu nhé.
+Địa điểm phòng đa năng vẫn giữ nguyên, giờ bắt đầu cụ thể và ngày chính thức trưởng ban sẽ chốt lại sau.",,,Buổi tổng duyệt chương trình xin phép dời sang thứ Sáu nhé.; giờ bắt đầu cụ thể và ngày chính thức trưởng ban sẽ chốt lại sau.,Không mất cấu trúc.,,reschedule_discussion_candidate;needs_context_or_positive,NEEDS_CONTEXT,NEEDS_CONTEXT,HAS_SCHEDULE_CONTENT,HAS_SCHEDULE_CONTENT,Cần lưu ý theo quy tắc Đổi lịch v1.1: có sự kiện ('Buổi tổng duyệt chương trình') và thông báo cập nhật ('dời sang thứ Sáu') dù giờ/ngày cụ thể chốt lại sau -> theo v1.1 có thể thiên về HAS_SCHEDULE_CONTENT (hoặc tranh luận biên với cụm 'chốt lại sau' -> giữ ghi chú truy vết để so sánh).

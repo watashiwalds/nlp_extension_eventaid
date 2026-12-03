@@ -1,0 +1,1209 @@
+
+<!DOCTYPE html ">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><meta charset="utf-8" /><meta http-equiv="X-UA-Compatible" content="IE=edge" /><meta name="viewport" content="width=device-width, initi al-scale=1" /><meta property="og:image" content="https://vhu.edu.vn/Temp/ArticleImage/vanhien2.jpg" />;
+	<meta property="og:image:secure_url" content="https://vhu.edu.vn/Temp/ArticleImage/vanhien2.jpg" />;
+	<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:type" content="image/jpg" /><title>
+	Đăng ký tham gia chương trình "Chủ nhật Đỏ 2026“ Hiến máu cứu người - Sinh mệnh của bạn và tôi
+</title><link href="/Components/bootstrap/css/bootstrap.min.css" rel="stylesheet" /><link href="/Components/AnimateCss/animate.css" rel="stylesheet" />
+
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js" type="text/javascript"></script>
+    <script src="https://code.jquery.com/jquery-migrate-3.4.1.min.js" type="text/javascript"></script>
+    <link rel="shortcut icon" type="image/png" href="/Resources/ImagesPortal/HomePage/imgs/logo-32x32.png" />
+    <script type="text/javascript" src="/Scripts/jquery.smoove.js"></script>
+    <script type="text/javascript" src="/Components/Waypoint/jquery.waypoints.min.js"></script>
+    <script type="text/javascript" src="/Components/bootstrap/Js/bootstrap.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/knockout/3.5.1/knockout-latest.js" type="text/javascript"></script>
+
+    <script src="/Scripts/Common.js" type="text/javascript"></script>
+
+    <script src="/Scripts/PagingContent.js" type="text/javascript"></script>
+    <script src="/Scripts/zebra_dialog.js" type="text/javascript"></script>
+    <link href="/CSS/zebra_dialog.css" rel="stylesheet" /><link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,300&amp;subset=latin,vietnamese,latin-ext" rel="stylesheet" /><link href="https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic&amp;subset=latin,vietnamese,latin-ext" rel="stylesheet" />
+
+    <script src="/Resources/ImagesPortal/HomePage/vendors/js/responsive-tabs.js"></script>
+
+
+    <script language="javascript" type="text/javascript">
+
+        var $ = jQuery.noConflict();
+
+        function SearchProcess(event, query) {
+            if (event.keyCode == 13) {
+                OnSearch(query);
+                return false;
+            }
+            return true;
+        }
+        function OnSearch(query) {
+            PSCPortal.Services.CMS.SearchAndPaging(query, currentPage, OnSearchSuccess, OnSearchFailed);
+        }
+
+        function OnSearchSuccess(results, context, methodName) {
+            //var position = results.indexOf('_');
+            //totalRecords = results.substring(0, position);
+            //results = results.substring(position + 1);
+            LoadContentAndPaging(results);
+        }
+        function OnSearchFailed(results, context, methodName) {
+        }
+
+        function retitleUrl(str) {
+            str = str.replace(/^\s+|\s+$/g, ''); // trim
+            str = str.toLowerCase();
+            // remove accents, swap ñ for n, etc
+            var from = "àáảãạăằắẳẵặâầấẩẫậđèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ·/_,:;";
+            var to = "aaaaaaaaaaaaaaaaadeeeeeeeeeeeiiiiiooooooooooooooooouuuuuuuuuuuyyyyy------";
+            for (var i = 0, l = from.length; i < l; i++) {
+                str = str.replace(new RegExp(from.charAt(i), 'g'), to.charAt(i));
+            }
+            str = str.replace(/[^a-z0-9 -]/g, '') // remove invalid chars
+                .replace(/\s+/g, '-') // collapse whitespace and replace by -
+                .replace(/-+/g, '-'); // collapse dashes
+            return str;
+        };
+
+        function popunder() {
+            $('a').not('[href^="http"],[href^="https"],[href^="mailto:"],[href^="#"]').each(function () {
+                $(this).prop('href', function (index, value) {
+                    if (value != undefined) {
+                        var index = value.indexOf("Default.aspx");
+                        if (index >= 0)
+                            return value = "/" + value.substring(index, value.length);
+
+                    }
+                });
+            });
+        }
+        //popup dialog
+        function showDialogInfomation(dialogId) {
+            PSCPortal.Services.CMS.GetArticleContent(dialogId, GetArticleContentCallback);
+        }
+        function GetArticleContentCallback(result) {    
+
+            $('#articleModal').find('.modal-body').html(result);
+            $('#articleModal').modal();
+
+            $('#articleModal').find('.modal-body').html(result);
+            $('#articleModal').modal();
+
+        }
+
+
+
+    </script>
+    <script type="text/javascript">
+        $(window).scroll(function () {
+            if ($(this).scrollTop() > 50) {
+                $('.backtotop').fadeIn();
+            } else {
+                $('.backtotop').fadeOut();
+            }
+        });
+
+        $('.backtotop').click(function () {
+            $('body,html').animate({
+                scrollTop: 0
+            }, 800);
+            return false;
+        });
+    </script>
+
+    <script type="text/html" id="search-binding-template">
+        <div class="s-tintuc">
+            <div class='result_lucene'>
+                Kết quả tìm thấy:<a data-bind="html: Count" href='#'></a>
+            </div>
+            
+            <div class='nd_news'>
+                <!-- ko foreach: Data -->
+                <div style="margin: 5px 0px 5px 0px; float: left; width: 100%;">
+                    <h4><a class="title_topicdisplay" data-bind="attr: { href: Link }, html: Title"></a></h4>
+                    <h3 class="h3_content" data-bind="html: Highligth + '...'"></h3>
+                </div>
+                <!-- /ko -->
+                <div align='center' id='pagingContentHolder' class='ct_topic_r1'></div>
+            </div>
+        </div>
+    </script>
+
+    <script type="text/javascript">
+        /* (function ($) {           
+             fakewaffle.responsiveTabs(['xs', 'sm']);
+         })(jQuery);*/
+
+
+        $(function () {
+
+            $('a[href="#toggle-search"], .bootsnipp-search .input-group-btn > .btn[type="reset"]').on('click', function (event) {
+                event.preventDefault();
+                $('.bootsnipp-search .input-group > input').val('');
+                $('.bootsnipp-search').toggleClass('open');
+                $('a[href="#toggle-search"]').closest('li').toggleClass('active');
+
+                if ($('.bootsnipp-search').hasClass('open')) {
+                    /* I think .focus dosen't like css animations, set timeout to make sure input gets focus */
+                    setTimeout(function () {
+                        $('.bootsnipp-search .form-control').focus();
+                    }, 100);
+                }
+            });
+
+            $(document).on('keyup', function (event) {
+                if (event.which == 27 && $('.bootsnipp-search').hasClass('open')) {
+                    $('a[href="#toggle-search"]').trigger('click');
+                }
+            });
+            //hover menu
+            $('ul.nav li[class^="dropdown"]').hover(function () {
+                $(this).find('.dropdown-menu').stop(true, true).delay(200).fadeIn(500);
+            }, function () {
+                $(this).find('.dropdown-menu').stop(true, true).delay(200).fadeOut(500);
+            });
+        });
+    </script>
+<link href="/WebResource.axd?d=DbArUwbuNNozICFBrQXTc0kIWGr312ZjCm2f-YNepqibPIV2QY4VvaZ3GBeqLnbUOPw_5hmmHnx0DeuwKWPYhFw68S69CWcuKbmk7bZXVOylzGM4_A1TPmCVwwKn4vsVyhcAFflPaeG82isSoK5UdA2&amp;t=638423577240000000" type="text/css" rel="stylesheet" class="Telerik_stylesheet" /><link href="/WebResource.axd?d=tK9f1QKzD6LYtxd7O8Aaufj-26K71etPTvy_S4ses5AEKwBVdGzthV5eTuxrHYMYvk8JG2EwP9EmzLe6Dmtb3hd16gMtwuytdJ1jKPG5Z9KzWIIKz74krnMsD2SNntLnxg7damGdCTbyV8L-lDybZ9ovA_xey0PPcdMcYmRhq3c1&amp;t=638423577240000000" type="text/css" rel="stylesheet" class="Telerik_stylesheet" /></head>
+<body id="bd" class="homepage home-layout1 res" onload='popunder();'>
+    <form name="form1" method="post" action="./dang-ky-tham-gia-chuong-trinh-chu-nhat-do-2026-hien-mau-cuu-nguoi-sinh-menh-cua-ban-va-toi" id="form1">
+<div>
+<input type="hidden" name="RadScriptManager1_TSM" id="RadScriptManager1_TSM" value="" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPaA8FDzhkZjRlNmZjMjY5ZjNkMxgCBR5fX0NvbnRyb2xzUmVxdWlyZVBvc3RCYWNrS2V5X18WAgURUmFkV2luZG93TWFuYWdlcjEFF2N0bDE2JGN0bDAyJHJ3VXNlckxvZ2luBRljdGwxNiRjdGwwMiRSYWREYXRhUGFnZXIxDxQrAARkZgIKZmR5Q5HuVPrDXXH8M/i57ODr1LLvpqIH/HHtdTVK+b1ycg==" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=cCz_ainw9RAOCGmJbpQmZc76HU-3FZXWNkNMoBuBFQzvQIKoKPsdDASEb-IYaprZcxENDcdABhFgvnNvLiSjFwY3epjEgVT1432jDM2HnbQ1&amp;t=638914616334897068" type="text/javascript"></script>
+
+
+<script src="/Telerik.Web.UI.WebResource.axd?_TSM_HiddenField_=RadScriptManager1_TSM&amp;compress=1&amp;_TSM_CombinedScripts_=%3b%3bSystem.Web.Extensions%2c+Version%3d4.0.0.0%2c+Culture%3dneutral%2c+PublicKeyToken%3d31bf3856ad364e35%3avi-VN%3ab0290e94-80ea-457c-96c5-ab52881b7490%3aea597d4b%3ab25378d2%3bTelerik.Web.UI%2c+Version%3d2024.1.131.45%2c+Culture%3dneutral%2c+PublicKeyToken%3d121fae78165ba3d4%3avi-VN%3a9948a144-ff46-44f4-9ae0-6f54d8eaff7b%3a16e4e7cd%3af7645509%3a24ee1bba%3ab2e06756%3a92fe8ea0%3afa31b949%3ac128760b%3a874f8ea2%3a4877f69a%3a33715776%3a19620875%3af46195d3%3a490a9d4e%3abd8f85e4" type="text/javascript"></script>
+<div>
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="CA0B0334" />
+</div>
+        <div id="RadWindowManager1" style="display:none;">
+	<!-- 2024.1.131.45 --><div id="RadWindowManager1_alerttemplate" style="display:none;">
+        <div class="rwDialogPopup radalert">
+            <div class="rwDialogText">
+            {1}
+            </div>
+
+            <div>
+                <a  onclick="$find('{0}').close(true);"
+                class="rwPopupButton" href="javascript:void(0);">
+                    <span class="rwOuterSpan">
+                        <span class="rwInnerSpan">##LOC[OK]##</span>
+                    </span>
+                </a>
+            </div>
+        </div>
+        </div><div id="RadWindowManager1_prompttemplate" style="display:none;">
+         <div class="rwDialogPopup radprompt">
+                <div class="rwDialogText">
+                {1}
+                </div>
+                <div>
+                    <script type="text/javascript">
+                    function RadWindowprompt_detectenter(id, ev, input)
+                    {
+                        if (!ev) ev = window.event;
+                        if (ev.keyCode == 13)
+                        {
+                            var but = input.parentNode.parentNode.getElementsByTagName("A")[0];
+                            if (but)
+                            {
+                                if (but.click) but.click();
+                                else if (but.onclick)
+                                {
+                                    but.focus(); var click = but.onclick; but.onclick = null; if (click) click.call(but);
+                                }
+                            }
+                           return false;
+                        }
+                        else return true;
+                    }
+                    </script>
+                    <input title="Enter Value" onkeydown="return RadWindowprompt_detectenter('{0}', event, this);" type="text"  class="rwDialogInput" value="{2}" />
+                </div>
+                <div>
+                    <a onclick="$find('{0}').close(this.parentNode.parentNode.getElementsByTagName('input')[0].value);"
+                        class="rwPopupButton" href="javascript:void(0);" ><span class="rwOuterSpan"><span class="rwInnerSpan">##LOC[OK]##</span></span></a>
+                    <a onclick="$find('{0}').close(null);" class="rwPopupButton"  href="javascript:void(0);"><span class="rwOuterSpan"><span class="rwInnerSpan">##LOC[Cancel]##</span></span></a>
+                </div>
+            </div>
+        </div><div id="RadWindowManager1_confirmtemplate" style="display:none;">
+        <div class="rwDialogPopup radconfirm">
+            <div class="rwDialogText">
+            {1}
+            </div>
+            <div>
+                <a onclick="$find('{0}').close(true);"  class="rwPopupButton" href="javascript:void(0);" ><span class="rwOuterSpan"><span class="rwInnerSpan">##LOC[OK]##</span></span></a>
+                <a onclick="$find('{0}').close(false);" class="rwPopupButton"  href="javascript:void(0);"><span class="rwOuterSpan"><span class="rwInnerSpan">##LOC[Cancel]##</span></span></a>
+            </div>
+        </div>
+        </div><input id="RadWindowManager1_ClientState" name="RadWindowManager1_ClientState" type="hidden" />
+</div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('RadScriptManager1', 'form1', [], [], [], 90, '');
+//]]>
+</script>
+
+        
+
+<link href="/Resources/ImagesPortal/Khoa/vendors/css/normalize.css" rel="stylesheet" />
+<link href="/Resources/ImagesPortal/Khoa/vendors/css/font-awesome.min.css" rel="stylesheet" />
+<link href="/Resources/ImagesPortal/Khoa/Css/jquery.smartmenus.bootstrap.css" rel="stylesheet" />
+<link href="/Resources/ImagesPortal/Khoa/Css/review.css" rel="stylesheet" />
+<link href="/Resources/ImagesPortal/Khoa/Css/VH_khoa.css" rel="stylesheet" />
+
+<link href="/Resources/ImagesPortal/Khoa/css/VH_styles_chitiet.css" rel="stylesheet" />
+<link href="/Resources/ImagesPortal/Khoa/css/VH_styles_list_tin_tuc.css" rel="stylesheet" />
+<script src="/Resources/ImagesPortal/Khoa/vendors/js/jquery.smartmenus.min.js"></script>
+<script src="/Resources/ImagesPortal/Khoa/vendors/js/jquery.smartmenus.bootstrap.min.js"></script>
+<link href="/Resources/ImagesPortal/Khoa/Css/VH_khoa_fix.css" rel="stylesheet" />
+<div id="khoa-page" class="width-common">
+ <div id="psc-divPanelWrapper">
+	<div id="psc-divPanelTop" style=" width:100%; float:left;
+ 	">
+		<div id="psc-divPanelTop-Content" style="min-height: 30px;">
+			<div id="psc-divPortlet-087f07e1-818a-4822-bb68-b18738b9b0ed" class="psc-divPortlet-Wrapper" style="">
+				<div class="psc-divPortlet-Content">
+					<div id="khoa-top-link" class="width-common">
+<div class="container">
+<div class="row">
+<div class="khoa-left col-xs-7 col-md-6">
+<a href="http://vhu.edu.vn/"><span class="fa fa-home"></span> trang chủ đh văn hiến</a>
+</div>
+<div class="khoa-right col-xs-5 col-md-6">
+<ul>
+    <li class="two">
+    <a href="https://www.facebook.com/khoadulich.vhu.edu.vn/" title="facebook"><span class="fa fa-facebook-square" aria-hidden="true"></span></a>
+    <a href="https://www.youtube.com/user/DHVanHien" title="youtube"><span class="fa fa-youtube-square" aria-hidden="true"></span></a>
+    </li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+
+				</div>
+			</div><div id="psc-divPortlet-0f0846c6-0cc1-4bd8-be42-a5bf60319f60" class="psc-divPortlet-Wrapper" style=" width:100%; float:left;
+ 	">
+				<div class="psc-divPortlet-Content">
+					
+
+
+<div class="top-menu">
+    <!-- Navbar static top -->
+    <div class="navbar navbar-default navbar-static-top" role="navigation">
+        <div class="container">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="https://vhu.edu.vn/"><img alt="" src="/Resources/Images/SubDomain/yd/2020/VHU-YD.png" />
+</a>
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <div class="mobile-search">
+                    <input type="text" name="search" placeholder="Tìm kiếm..." />
+                </div>
+            </div>
+            <div class="navbar-collapse collapse">
+                <!-- Right nav -->
+                <ul class="nav navbar-nav">
+                    <li ><a href='https://yd.vhu.edu.vn/'>Trang chủ</a></li><li><a>Giới thiệu<span class='caret'></span></a><ul class=dropdown-menu ><li><a href='/vi/gioi-thieu-khoa-1618/gioi-thieu-khoa-0659'>Giới thiệu Khoa</a></li><li><a href='/vi/co-cau-to-chuc-2008/co-cau-to-chuc-4520'>Cơ cấu tổ chức</a></li><li><a href='/vi/doi-ngu-giang-vien-1634'>Đội ngũ giảng viên</a></li></ul></li><li ><a href='/vi/chuong-trinh-dao-tao-1616/chuong-trinh-dao-tao-nganh-dieu-duong-2431'>Đào tạo</a></li><li><a>Hoạt động<span class='caret'></span></a><ul class=dropdown-menu ><li><a href='/vi/hoat-dong-khoa/co-van-hoc-tap-4201'>Cố vấn học tập</a></li></ul></li><li ><a href='https://tuyensinh.vhu.edu.vn'>Tuyển sinh</a></li><li ><a href='#'>Thông báo</a></li><li ><a href='/module/lien-he'>Liên hệ</a></li>
+                    <li class="hidden-xs"><a href="#toggle-search"><span class="glyphicon glyphicon-search"></span></a></li>
+                </ul>
+
+            </div>
+            <!--/.nav-collapse -->
+        </div>
+        <!--/.container -->
+        <div class="bootsnipp-search animate">
+            <div class="container">
+                <form action="http://bootsnipp.com/search" method="GET" role="search">
+                    <div class="input-group">
+                        <input type="text" class="form-control" name="q" placeholder="Search ..." id="txtSearchArticle" onkeydown="return SearchProcess(event,document.getElementById('txtSearchArticle').value);">
+                        <span class="input-group-btn">
+                            <button class="btn btn-danger" type="reset">
+                                <span class="glyphicon glyphicon-remove"></span>
+                            </button>
+                        </span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- /.navbar -->
+</div>
+
+				</div>
+			</div>
+		</div>
+	</div><div id="psc-divPanelMid">
+		<div id="psc-divPanelCenter" style="width:100%; float:left;
+ 	">
+			<div id="psc-divPanelCenter-Content" style="min-height: 30px;">
+				
+<script src="/Scripts/GetAppIdBySubDomain.js"></script>
+
+<style type="text/css">
+    .Default.reWrapper {
+        width: 100% !important;
+    }
+
+    .RadEditor table.reLayoutWrapper {
+        height: 250px !important;
+    }
+
+    .Default.RadEditor .reContentCell {
+        height: 250px !important;
+    }
+
+    .form-control, .reToolZone span {
+        font-size: 13px;
+    }
+
+    .reContentCell iframe {
+        height: 250px !important;
+    }
+
+    .column-gopy {
+        padding: 5px 0px;
+    }
+
+    table {
+        border: solid 1px !important;
+    }
+
+        table td {
+            border: 1px solid #000;
+            padding: 3px;
+        }
+
+    .anhien, anhien0, .anhien1, .anhien2, .anhien3, .anhien4, .anhien5, .anhien6 {
+        padding: 5px;
+        margin: 5px 0px;
+        text-align: center;
+        background-color: #e5eecc;
+        border: solid 1px #c3c3c3;
+        font-weight: bold;
+        width: 100%;
+        float: left;
+    }
+
+    .download {
+        height: 20px;
+        width: 100%;
+        float: left;
+    }
+
+        .download img {
+            float: left;
+            padding: 0px 5px 0px 0px;
+            width: 20px;
+        }
+
+    .icon-down {
+        float: right;
+        margin: 0px 10px;
+    }
+
+    .icon-in {
+        float: right;
+    }
+
+
+    @media (max-width: 768px) {
+
+
+        /* màn hình dưới 768*/
+        .column-1,
+        .column-2,
+        .column-3,
+        .column-4 {
+            padding-left: 0px !important;
+        }
+
+        .name {
+            padding: 0px;
+        }
+    }
+
+    .wrapper li {
+        list-style: inherit !important
+    }
+
+    table tr td:first-child > span:lang(NL) {
+        font-size: 12px !important;
+    }
+
+    ._5lm5 _2pi3 _3-8y {
+        display: none !important;
+    }
+</style>
+
+<script type="text/javascript">
+
+    var dialogMethod;
+    function CallWebMethodSuccess(results, context, methodName) {
+        switch (methodName) {
+            case "AllowWatchArticle":
+                {
+                    CheckUserWatchCallback(results, context, methodName);
+                }
+                break;
+        }
+    }
+
+    function CallWebMethodFailed(results, context, methodName) {
+        alert(results._message);
+    }
+    // check user login
+    function getQuerystringNameValue(name) {
+        // For example... passing a name parameter of "name1" will return a value of "100", etc.
+        // page.htm?name1=100 or page.htm/name1/100
+        var articleId;
+        var winURL = window.location.href;
+        var index = winURL.indexOf(name);
+        if (index > -1) {
+            winURL = winURL.substr(index, winURL.length);
+            var arr = winURL.indexOf("/") > -1 ? winURL.split("/") : winURL.split("=");;
+            articleId = arr[1];
+        }
+        return articleId;
+    }
+    function CheckUserWatchArticle() {
+        PSCPortal.Services.CMS.AllowWatchArticle("60a790a2-23b5-4922-b438-b474b0aa7f1b", CallWebMethodSuccess);
+    }
+    var dialogMethod;
+    function CheckUserWatchCallback(results, context, methodName) {
+        if (!results) {
+            dialogMethod = "CheckUserWatchArticle";
+            var oWnd = $find("ctl16_ctl02_rwUserLogin");
+            oWnd.setSize(380, 180);
+            oWnd.setUrl("/Modules/CMS/UserLogin.aspx");
+            oWnd.set_title("Login");
+            oWnd.show();
+        }
+    }
+    function RadCheckUserWatchClose(sender, args) {
+        switch (dialogMethod) {
+            case "CheckUserWatchArticle":
+                {
+                    PSCPortal.Services.CMS.CheckUserWatchArticle(CallCheckUserWatchWebMethodSuccess);
+                }
+                break;
+        }
+    }
+    function CallCheckUserWatchWebMethodSuccess(results, context, methodName) {
+        if (!results) {
+
+            if (history.length === 1) {
+                window.close();
+            } else {
+                window.history.back();
+            }
+        }
+    }
+    //end check user login
+
+    window.onload = function (e) {
+        $('.form-inline iframe').load(function () {
+            $('.form-inline iframe').contents().find("._5lm5 _2pi3 _3-8y").css("float", "right");
+        });
+
+        $('.form-inline iframe').load(function () {
+            var css = '<style type="text/css">.container{background:blue};</style>';
+            $('.form-inline iframe').contents().find("head").append(css);
+        });
+        CheckUserWatchArticle();
+    }
+
+
+</script>
+<script type="text/javascript">
+    function OnSendArticle() {
+        var result = window.showModalDialog("/Modules/CMS/SendArticle.aspx", document.URL, "dialogHeight: 320px; dialogWidth: 450px;");
+    }
+    function OnBack() {
+        window.history.back();
+    }
+    function OnGoToHead() {
+        window.moveTo(0, 0);
+    }
+
+    function PrintDiv() {
+        var divToPrintTieuDe = document.getElementById('print-tieude');
+        var divToPrintChiTiet = document.getElementById('print-chitiet');
+        var popupWin = window.open("", "_blank", "width=700,height=800");
+        popupWin.document.writeln('' + divToPrintTieuDe.innerHTML + divToPrintChiTiet.innerHTML + '');
+        popupWin.document.close();
+        popupWin.focus();
+        popupWin.print();
+    }
+
+</script>
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        $(".slidingDiv").show();
+        $(".show_hide").show();
+
+        $('.show_hide').click(function () {
+            $(".slidingDiv").slideToggle();
+        });
+        $('.noidungxem').show(); // khi không xem 
+        $('.anhien').show();     // thì đóng tab đó
+        $('.anhien').click(function () {
+            $(".noidungxem").slideToggle();
+        });
+        $("#homepage-url").prop("href", "https://" + location.hostname);
+
+        var a = ('42bd4e69-1793-4dd5-9a01-518692fa341a')
+        if (a == '235abc79-aad7-4e16-b249-7a9d4616b6c4') {
+            $(".home ul li:nth-child(3) a").prop("href", "/module/thong-bao/tin-moi");
+        }
+    });
+
+</script>
+
+
+<script src="https://apis.google.com/js/platform.js" async defer>
+  {lang: 'vi'}
+</script>
+<div id="fb-root"></div>
+<script>
+    var appid = AppID();
+    window.fbAsyncInit = function () {
+        FB.init({
+            appId: "'" + appid + "'", status: true, cookie: true,
+            xfbml: true
+        });
+    };
+    (function (d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s); js.id = id;
+        js.src = "//connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v2.8&appId=" + appid + "";
+        fjs.parentNode.insertBefore(js, fjs);
+    }(document, 'script', 'facebook-jssdk'));
+
+</script>
+<div class="chitiet container">
+    <div class="chitiet width-common">
+        <div class="header width-common">
+            <div class="title col-sm-8">
+                <h1>Đăng ký tham gia chương trình "Chủ nhật Đỏ 2026“ Hiến máu cứu người - Sinh mệnh của bạn và tôi</h1>
+            </div>
+            <div class="link col-sm-4">
+                <ul>
+                    <li><a id="homepage-url" href="#">Trang Chủ<span class="fa fa-angle-right" aria-hidden="true"></span></a></li>
+                    <li><a href="/vi/tin-moi-1614">Tin mới</a></li>
+                </ul>
+            </div>
+        </div>
+        <!-- ./header -->
+        <div class="line width-common">
+            <img src="/Resources/ImagesPortal/HomePage/imgs/line-nhan-dien.png" alt="line">
+        </div>
+
+        <div class="ngaydang width-common">
+            <div class="ngaydang-baiviet">
+                <span class="fa fa-calendar" aria-hidden="true"></span>
+                <span class="text-uppercase">03 tháng 03 năm 2026</span>
+            </div>
+            <div class="tien-ich">
+                <ul>
+                    <li><a href="javascript:void()" onclick="print()" class="text-uppercase"><span class="fa fa-print" aria-hidden="true"></span>in bài viết</a></li>
+                    <li><a href="javascript:void()" onclick="sendpdf()" class="text-uppercase"><span class="fa fa-file-pdf-o" aria-hidden="true"></span>xuất pdf</a></li>
+                </ul>
+            </div>
+        </div>
+        <!-- ./ngaydang -->
+
+        <div class="bai-viet width-common">
+            <div class="noidung-baiviet col-sm-8">
+                <div class="wrapper">
+                    <p style="text-align: justify;"><span style="color: #000000;"><em>&rdquo;Chủ nhật Đỏ 2026&rdquo; kh&ocirc;ng chỉ l&agrave; một chương tr&igrave;nh hiến m&aacute;u, m&agrave; l&agrave; nơi những tr&aacute;i tim Văn Hiến c&ugrave;ng chung một nhịp đập - nhịp đập của y&ecirc;u thương, tr&aacute;ch nhiệm v&agrave; sẻ chia. Mỗi giọt m&aacute;u trao đi l&agrave; một cơ hội sống được giữ lại, l&agrave; niềm hy vọng được thắp s&aacute;ng cho những bệnh nh&acirc;n đang cấp cứu v&agrave; điều trị. <br />
+H&atilde;y để tuổi trẻ của ch&uacute;ng ta kh&ocirc;ng chỉ được đo bằng những mục ti&ecirc;u, m&agrave; c&ograve;n bằng những điều tử tế đ&atilde; trao đi cho cộng đồng.</em><br />
+<strong>HƯỚNG DẪN ĐĂNG K&Yacute; THAM GIA CHƯƠNG TR&Igrave;NH<br />
+</strong>
+<strong>- Bước 1:</strong> Nhấp v&agrave;o đường link: <a href="https://events.myu.vn/khaosat/6078/ ">https://events.myu.vn/khaosat/6078/ </a> hoặc qu&eacute;t QR code bằng app myU v&agrave; điền đầy đủ th&ocirc;ng tin c&aacute; nh&acirc;n theo mẫu.<br />
+-<strong> Bước 2:</strong> BTC sẽ gửi thư mời qua thư điện tử (email) sau 01 ng&agrave;y đăng k&yacute;, c&aacute;c bạn nhớ kiểm tra h&ograve;m thư điện tử nh&eacute;!<br />
+<strong>- Bước 3</strong>: Check &ndash; in v&agrave;o cổng bằng thư mời đ&atilde; gửi đến bạn qua email.<br />
+(*) Thời gian đăng k&yacute;: đến 15h00 ng&agrave;y 06/3/2026. <br />
+<strong>LƯU &Yacute; QUAN TRỌNG KHI THAM GIA CHƯƠNG TR&Igrave;NH <br />
+</strong>
+<strong>1. Thời gian hiến m&aacute;u từ 06h30 đến 10h00 <br />
+</strong>
+Trong khung giờ n&agrave;y, đội ngũ y b&aacute;c sĩ sẽ tiến h&agrave;nh tiếp nhận v&agrave; lấy 350 đơn vị m&aacute;u theo kế hoạch chuy&ecirc;n m&ocirc;n.<br />
+V&igrave; vậy, c&aacute;c bạn đăng k&yacute; tham gia hiến m&aacute;u nhớ đến sớm, đ&uacute;ng giờ để đảm bảo chất lượng m&aacute;u v&agrave; quy tr&igrave;nh diễn ra thuận lợi c&aacute;c bạn nh&eacute;. <br />
+<strong>2. Nhiều hoạt động &yacute; nghĩa trong chương tr&igrave;nh <br />
+</strong>
+Ngo&agrave;i hoạt động hiến m&aacute;u, khi đến tham gia chương tr&igrave;nh c&aacute;c bạn kh&ocirc;ng chỉ lan tỏa tinh thần sẻ chia của sinh vi&ecirc;n Văn Hiến m&agrave; c&ograve;n được giao lưu c&ugrave;ng nghệ sĩ kh&aacute;ch mời. <br />
+Hoạt động tại c&aacute;c gian h&agrave;ng đồng h&agrave;nh với nhiều nội dung tương t&aacute;c, qu&agrave; tặng v&agrave; trải nghiệm d&agrave;nh cho sinh vi&ecirc;n tham gia.<br />
+Kh&ocirc;ng gian check-in, ghi lại khoảnh khắc đẹp của h&agrave;nh tr&igrave;nh &ldquo;trao giọt m&aacute;u &ndash; gửi y&ecirc;u thương&rdquo;.<br />
+Nhằm ghi nhận tinh thần sẻ chia y&ecirc;u thương v&agrave; tr&aacute;ch nhiệm v&igrave; cộng đồng của sinh vi&ecirc;n, Nh&agrave; trường sẽ cộng điểm r&egrave;n luyện cho c&aacute;c bạn tham gia:<br />
+&bull; Sinh vi&ecirc;n tham gia hiến m&aacute;u: +5 điểm r&egrave;n luyện<br />
+&bull; Sinh vi&ecirc;n tham chương tr&igrave;nh: +5 điểm r&egrave;n luyện <br />
+VHUers ơi, h&atilde;y c&ugrave;ng đăng k&yacute; tham gia chương tr&igrave;nh &ldquo;Chủ nhật Đỏ 2026&rdquo; để nghĩa cử cao đẹp ấy được lan tỏa mạnh mẽ hơn nữa trong cộng đồng, bởi mỗi giọt m&aacute;u cho đi, một cuộc đời ở lại. <br />
+-------------------------------- <br />
+<strong>CHƯƠNG TR&Igrave;NH &ldquo;CHỦ NHẬT ĐỎ 2026&rdquo;<br />
+</strong>
+- Thời gian diễn ra: 06h30 ng&agrave;y 08/03/2026<br />
+- Địa điểm: Trường Đại học Văn Hiến &ndash; Cơ sở HungHau Campus, Đại lộ Nguyễn Văn Linh, Khu đ&ocirc; thị ph&iacute;a Nam th&agrave;nh phố, TP.HCM.</span></p>
+<p style="text-align: center;"><span style="color: #000000;"><img alt="" src="/Resources/Images/SubDomain/yd/2026/Th%C3%A1ng%2003/Ch%E1%BB%A7%20nh%E1%BA%ADt%20%C4%91%E1%BB%8F/ChuNhatDo-resize.jpg" /></span></p>
+                    
+
+                </div>
+                <div id="ctl16_ctl02_ValidationSummary1" style="color:Red;display:none;">
+
+				</div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-md-12" style="display: none">
+                        
+                    </div>
+                </div>
+                <div class="gopy" style="display: none;">
+                    <div style="float: left; padding-bottom: 5px; width: 100%;">
+                        <div style="background-color: #7a1214; border-radius: 6px; no-repeat; width: 76px; height: 24px; float: left;">
+                            <div style="font-weight: bold; font: 13px Verdana; color: #fff; padding-top: 3px; text-align: center"
+                                class="show_hide">
+                                Góp ý
+                            </div>
+                        </div>
+                    </div>
+                    <div style="font-family: Verdana; font-size: small; color: #FF0000; float: left; width: 100%;">
+                        
+                    </div>
+
+                    <div class="slidingDiv" style="float: left; display: block; width: 100%; padding-top: 20px; border-top: 1px solid #c2c2c2">
+
+                        <form class="form-inline">
+                            <div class="row">
+                                <div class="fb-comments" data-width="100%" data-href="https://yd.vhu.edu.vn//vi/tin-moi-1614/dang-ky-tham-gia-chuong-trinh-chu-nhat-do-2026-hien-mau-cuu-nguoi-sinh-menh-cua-ban-va-toi" data-numposts="5"></div>
+                            </div>
+                            
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+            <!-- ./noidung-baiviet -->
+            <div class="tin-lien-quan col-sm-4">
+
+                <div id="ctl16_ctl02_pnCactinkhac">
+					
+                    <div class="text-head width-common">các tin liên quan</div>
+                    <div class="box-list width-common">
+                        <ul>
+                            
+                                    <article>
+                                        <span class="out-line">◦</span>
+                                        <a class="title" href="/vi/tin-moi-1614/chuc-mung-71-nam-ngay-thay-thuoc-viet-nam-27-02-1955-27-02-2026" title="Chúc mừng 71 năm ngày Thầy Thuốc Việt Nam  (27/02/1955 - 27/02/2026)">Chúc mừng 71 năm ngày Thầy Thuốc Việt Nam  (27/02/1955 - 27/02/2026)</a>
+                                        <span class="date">26 tháng 02 năm 2026</span>
+                                    </article>
+                                
+                                    <article>
+                                        <span class="out-line">◦</span>
+                                        <a class="title" href="/vi/tin-moi-1614/chung-tay-lan-toa-yeu-thuong-cung-chuong-trinh-phau-thuat-duc-thuy-tinh-the-anh-sang-sen-hong-lan-ii-nam-2026" title="Chung tay lan tỏa yêu thương cùng chương trình phẫu thuật đục thủy tinh thể “Ánh sáng sen hồng” – Lần II, năm 2026">Chung tay lan tỏa yêu thương cùng chương trình phẫu thuật đục thủy tinh thể “Ánh sáng sen hồng” – Lần II, năm 2026</a>
+                                        <span class="date">15 tháng 01 năm 2026</span>
+                                    </article>
+                                
+                                    <article>
+                                        <span class="out-line">◦</span>
+                                        <a class="title" href="/vi/tin-moi-1614/ao-khoa-y-duoc-hot-trend-2025-chinh-thuc-len-song" title="Áo Khoa Y Dược - Hot trend 2025 chính thức lên sóng!">Áo Khoa Y Dược - Hot trend 2025 chính thức lên sóng!</a>
+                                        <span class="date">03 tháng 12 năm 2025</span>
+                                    </article>
+                                
+                        </ul>
+
+                    </div>
+                
+				</div>
+                <div class="quang-cao width-common">
+                    
+                    <div class="item">
+                        <a href="#">
+                            <img src="/Resources/ImagesPortal/HomePage/imgs/quang_cao.jpg" alt="quang cao"></a>
+                    </div>
+                </div>
+            </div>
+            <!-- ./tin-lien-quan -->
+        </div>
+
+        <!-- ./bai-viet -->
+    </div>
+</div>
+
+
+
+
+
+
+
+<div id="ctl16_ctl02_rwUserLogin" style="display:none;">
+					<div id="ctl16_ctl02_rwUserLogin_C" style="display:none;">
+
+					</div><input id="ctl16_ctl02_rwUserLogin_ClientState" name="ctl16_ctl02_rwUserLogin_ClientState" type="hidden" />
+				</div>
+
+<style type="text/css">
+    .TelerikModalOverlay {
+        filter: alpha(opacity=95) !important; /*for IE 5.5+*/
+        opacity: 1 !important; /*for FF 2x, Opera 9x*/
+        -moz-opacity: 1 !important; /*for FF 1x*/
+        background-color: #BE1E2D !important;
+    }
+</style>
+
+			</div>
+		</div>
+	</div><div id="psc-divPanelBottom" style="width:100%; float:left;">
+		<div id="psc-divPanelBottom-Content" style="min-height: 30px;">
+			<div id="psc-divPortlet-66f801e7-7c3c-4e4b-b32c-8dd167e078f3" class="psc-divPortlet-Wrapper" style="float:left;width:100%">
+				<div class="psc-divPortlet-Content">
+					<link href="/Components/CarouselSlider/CSS/owl.carousel.css" rel="stylesheet" />
+<link href="/Components/CarouselSlider/CSS/owl.theme.css" rel="stylesheet" />
+<script src="/Components/CarouselSlider/Scripts/owl.carousel.js"></script>
+<div id="lien-ket" class="width-common ">
+<div class="container">
+<div class="backgroud-lienket">
+<h1 class="topic col-sm-12"><a href="#"><span style="font-size: 18px;">LI&Ecirc;N KẾT</span></a></h1>
+<div class="block-link">
+<ul class="tabs">
+    <li class="tab-title active" id="tab-slick1"><a data-toggle="tab" href="#khoa">Khoa</a><span> //</span></li>
+    <li class="tab-title" id="tab-slick2"><a data-toggle="tab" href="#vien">Vi&ecirc;̣n - Trung T&acirc;m</a><span>// </span></li>
+    <li class="tab-title" id="tab-slick3"><a data-toggle="tab" href="#phong">Phòng Ban</a></li>
+</ul>
+</div>
+<div class="tab-content">
+<section id="vien" class="tab-pane active">
+<div class="width-common" id="owl-vien">
+<div class="hover-item ">
+<a href="https://csnh.vhu.edu.vn/">
+</a>
+&nbsp;<img alt="" src="/Resources/Images/SubDomain/homepage/2020/6-2020/logo-lien-ket/TT.%20Cham%20soc%20nguoi%20hoc%202023.jpg" />&nbsp;
+<div class="title"><a href="https://csnh.vhu.edu.vn/">
+Trung t&acirc;m Chăm s&oacute;c Người học
+</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://vkhtt.vhu.edu.vn/">
+</a>
+<img alt="" src="/Resources/Images/TT.%20Dao%20tao%20the%20thao%20so%202023.jpg" />&nbsp;
+<div class="title"><a href="https://vkhtt.vhu.edu.vn/'">
+Viện Khoa học Thể thao </a></div>
+</div>
+<div class="hover-item ">
+<a href="https://lib.vhu.edu.vn/">
+</a><img alt="" src="/Resources/Images/SubDomain/homepage/2020/6-2020/logo-lien-ket/TT.%20Trung%20tam%20Hoc%20lieu%202023.jpg" />
+<div class="title"><a href="https://lib.vhu.edu.vn/">
+Trung t&acirc;m Học liệu
+</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://htdn.vhu.edu.vn/">
+</a>
+<a href="https://htdn.vhu.edu.vn/">
+<img alt="" src="/Resources/Images/SubDomain/HomePage/2020/6-2020/logo-lien-ket/HTDN2024.png" /></a>
+<div class="title"><a href="https://htdn.vhu.edu.vn/">
+Trung t&acirc;m Hợp t&aacute;c Doanh nghiệp
+</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://ttktdbcl.vhu.edu.vn/">
+</a><img alt="" src="/Resources/Images/SubDomain/homepage/2020/6-2020/logo-lien-ket/TT.%20Khao%20thi%20&amp;%20dam%20bao%20chat%20luong%202023.jpg" />
+<div class="title"><a href="https://ttktdbcl.vhu.edu.vn/">
+Trung t&acirc;m Khảo th&iacute; v&agrave; Đảm bảo chất lượng
+</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://pvcdnh.vhu.edu.vn/">
+</a>
+<img alt="" src="/Resources/Images/TT.%20Phuc%20vu%20cong%20dong%20SV%202023.jpg" />&nbsp;
+<div class="title"><a href="https://pvcdnh.vhu.edu.vn/">
+Trung t&acirc;m Phục vụ Cộng đồng Người học</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://tuyensinh.vhu.edu.vn/">
+</a>
+<img alt="" src="/Resources/Images/SubDomain/homepage/2020/6-2020/logo-lien-ket/Tu%20van%20tuyen%20sinh-2023.jpg" />&nbsp;
+<div class="title"><a href="https://tuyensinh.vhu.edu.vn/">
+Trung t&acirc;m Tư vấn Tuyển sinh</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://tuyensinh.vhu.edu.vn/">
+</a>
+<img alt="" src="/Resources/Images/SubDomain/homepage/2020/6-2020/logo-lien-ket/truyen%20thong%202023.jpg" />&nbsp;
+<div class="title"><a href="#">Trung t&acirc;m Th&ocirc;ng tin &amp; Truyền th&ocirc;ng</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://vsdh.vhu.edu.vn/">
+</a>
+<img alt="" src="/Resources/Images/SubDomain/homepage/2020/6-2020/logo-lien-ket/Vien%20SDH%20&amp;%20DTQT%202023.jpg" />&nbsp;
+<div class="title"><a href="https://vsdh.vhu.edu.vn/">
+Viện Sau Đại học&nbsp;</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://vapec.vhu.edu.vn/">
+</a>
+<a href="https://vapec.vhu.edu.vn/">
+<img alt="" src="/Resources/Images/SubDomain/homepage/2023/Lienket/APEC%202023.jpg" /></a>
+<div class="title"><a href="https://vapec.vhu.edu.vn/">
+Viện Chuyển giao Kết nối APEC</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://viendoanhtri.vhu.edu.vn/">
+</a>
+<a href="https://viendoanhtri.vhu.edu.vn/">
+<img alt="" src="/Resources/Images/SubDomain/homepage/2020/6-2020/logo-lien-ket/vien-doanh-tri%202023.jpg" /></a>
+<div class="title"><a href="https://viendoanhtri.vhu.edu.vn/">
+Viện Doanh tr&iacute;</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://ttth.vhu.edu.vn/">
+</a>
+<a href="https://ttth.vhu.edu.vn/">
+<img alt="" src="/Resources/Images/SubDomain/homepage/2020/6-2020/logo-lien-ket/tt-cong-nghe-thong-tin%202023.jpg" /></a>
+<div class="title"><a href="https://ttth.vhu.edu.vn/">
+Trung t&acirc;m Tin học
+</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://litc.vhu.edu.vn/">
+</a>
+<img alt="" src="/Resources/Images/SubDomain/homepage/2020/6-2020/logo-lien-ket/Trung%20tam%20ngoai%20ngu%202023.jpg" />&nbsp;
+<div class="title"><a href="https://litc.vhu.edu.vn/">
+Trung t&acirc;m Ngoại ngữ
+</a></div>
+</div>
+</div>
+</section>
+<section id="khoa" class="tab-pane">
+<div class="width-common" id="owl-khoa">
+<div class="hover-item ">
+<a href="https://dl.vhu.edu.vn/">
+</a>
+<img alt="" src="/Resources/Images/SubDomain/homepage/2020/6-2020/logo-lien-ket/khoa%20du%20lich%202023.jpg" />&nbsp;
+<div class="title"><a href="https://dl.vhu.edu.vn/">
+Khoa Du lịch
+</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://yd.vhu.edu.vn/">
+</a>
+<img alt="" src="/Resources/Images/SubDomain/homepage/2020/6-2020/logo-lien-ket/khoa%20y%20duoc%202023.jpg" />&nbsp;
+<div class="title"><a href="https://yd.vhu.edu.vn/">
+Khoa Y - Dược
+</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://khxhnv.vhu.edu.vn/">
+</a>
+<img alt="" src="/Resources/Images/SubDomain/homepage/2020/6-2020/logo-lien-ket/khoa%20xhtt%202023.jpg" />&nbsp;
+<div class="title"><a href="https://khxhnv.vhu.edu.vn/">
+Khoa Khoa học X&atilde; hội v&agrave; Nh&acirc;n văn
+</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://cntt.vhu.edu.vn/">
+</a><img alt="" src="/Resources/Images/SubDomain/homepage/2020/6-2020/logo-lien-ket/khoa%20cntt%202023.jpg" />
+<div class="title"><a href="https://cntt.vhu.edu.vn/">
+Khoa C&ocirc;ng nghệ Th&ocirc;ng tin
+</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://ktcn.vhu.edu.vn/">
+</a>
+<img alt="" src="/Resources/Images/SubDomain/homepage/2020/6-2020/logo-lien-ket/khoa%20ky%20thuat%20cong%20nghe%202023.jpg" />&nbsp;
+<div class="title"><a href="https://ktcn.vhu.edu.vn/">
+Khoa Kỹ thuật - C&ocirc;ng nghệ
+</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://nt.vhu.edu.vn/">
+</a>
+<img alt="" src="/Resources/Images/SubDomain/homepage/2020/6-2020/logo-lien-ket/khoa%20nghe%20thuat%202023.jpg" />&nbsp;
+<div class="title"><a href="https://nt.vhu.edu.vn/">
+Khoa Nghệ thuật
+</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://ktqt.vhu.edu.vn/">
+</a>
+<img alt="" src="/Resources/Images/SubDomain/homepage/2020/6-2020/logo-lien-ket/khoa%20kinh%20te%20quan%20tri%202023.jpg" />&nbsp;
+<div class="title"><a href="https://ktqt.vhu.edu.vn/">
+Khoa Kinh tế - Quản trị
+</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://ktqt.vhu.edu.vn/">
+</a><img alt="" src="/Resources/Images/SubDomain/homepage/2020/6-2020/logo-lien-ket/KTTC.jpg" />
+<div class="title"><a href="https://kttc.vhu.edu.vn/">
+Khoa Kế to&aacute;n - T&agrave;i ch&iacute;nh
+</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://nn.vhu.edu.vn/">
+</a>
+<img alt="" src="/Resources/Images/SubDomain/homepage/2020/6-2020/logo-lien-ket/Khoa%20Ngoai%20ngu%202023.jpg" />
+<div class="title"><a href="https://nn.vhu.edu.vn/">
+Khoa Ngoại ngữ
+</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://dph.vhu.edu.vn/">
+</a>
+<img alt="" src="/Resources/Images/SubDomain/homepage/2020/6-2020/logo-lien-ket/khoa-dph-2023.jpg" />
+<div class="title"><a href="https://dph.vhu.edu.vn/">
+Khoa Đ&ocirc;ng phương học
+</a></div>
+</div>
+</div>
+</section>
+<section id="phong" class="tab-pane">
+<div class="width-common" id="owl-phong">
+<div class="hover-item ">
+<a href="https://hcns.vhu.edu.vn/">
+<img alt="" src="/Resources/Images/Phong%20HCNS%202023.jpg" class="img-responsive" />
+</a>
+<div class="title"><a href="https://hcns.vhu.edu.vn/">Ban H&agrave;nh ch&iacute;nh Nh&acirc;n sự</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://qldt.vhu.edu.vn/">
+<img alt="" src="/Resources/Images/Quan%20ly%20dao%20tao%202023.jpg" />&nbsp;</a>
+<div class="title"><a href="https://qldt.vhu.edu.vn/">Ban Quản l&yacute; đ&agrave;o tạo
+</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://qlkh.vhu.edu.vn/">
+<img alt="" src="/Resources/Images/SubDomain/homepage/slider/Quan%20ly%20khoa%20hoc%20&amp;%20hop%20tac%20quoc%20te%202023.jpg" class="img-responsive" /></a>
+<div class="title"><a href="https://qlkh.vhu.edu.vn/">Ban Quản l&yacute; Khoa học
+</a></div>
+</div>
+<div class="hover-item ">
+<a href="#"><img alt="" src="/Resources/Images/Phong%20Quan%20tri%20co%20so%20vat%20chat%202023.jpg" class="img-responsive" /></a>
+<div class="title"><a href="#"> Ban Quản l&yacute; Cơ sở vật chất</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://tckt.vhu.edu.vn/">
+<img alt="" src="/Resources/Images/Phong%20TCKT%202023.jpg" class="img-responsive" />
+</a>
+<div class="title"><a href="https://tckt.vhu.edu.vn/">Ban T&agrave;i ch&iacute;nh</a></div>
+</div>
+<div class="hover-item ">
+<a href="http://dangbo.vhu.edu.vn/">
+<img alt="" src="/Resources/Images/SubDomain/homepage/N%C4%83m%202017/dang-bo-2023.jpg" class="img-responsive" />
+</a>
+<div class="title"><a href="https://dangbo.vhu.edu.vn/">
+Đảng Bộ</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://tckh.vhu.edu.vn/"><img alt="" src="/Resources/Images/SubDomain/homepage/slider/Tap%20chi%20khoa%20hoc%202023.jpg" class="img-responsive" /></a>
+<div class="title"><a href="https://tckh.vhu.edu.vn/">
+Tạp ch&iacute; Khoa học
+</a></div>
+</div>
+<div class="hover-item ">
+<a href="http://doanhoi.vhu.edu.vn/">
+<img alt="" src="/Resources/Images/SubDomain/homepage/2020/6-2020/logo-lien-ket/Doan%20Hoi%202023.jpg" />&nbsp;</a>
+<div class="title"><a href="https://doanhoi.vhu.edu.vn/">
+Đo&agrave;n - Hội
+</a></div>
+</div>
+<div class="hover-item ">
+<a href="https://alumni.vhu.edu.vn/">
+</a>
+<img alt="" src="/Resources/Images/cuu%20sinh%20vien%202023.jpg" />&nbsp;
+<div class="title"><a href="https://alumni.vhu.edu.vn/">
+Hội Cựu Sinh vi&ecirc;n
+</a></div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</div>
+<script>
+    $(document).ready(function() {
+	$("#owl-khoa").owlCarousel({
+
+            autoPlay: 3000, //Set AutoPlay to 3 seconds
+            navigation: true,
+            navigationText: ["prev", "next"],
+            rewindNav: true,
+            scrollPerPage: false,
+            items: 4,
+            itemsDesktop: [1199, 3],
+            itemsDesktopSmall: [979, 3]
+
+        });
+        $('#owl-vien').owlCarousel({
+
+            autoPlay: 3000, //Set AutoPlay to 3 seconds
+            navigation: true,
+            navigationText: ["prev", "next"],
+            rewindNav: true,
+            scrollPerPage: false,
+            items: 4,
+            itemsDesktop: [1199, 3],
+            itemsDesktopSmall: [979, 3]
+
+        });
+        
+        $("#owl-phong").owlCarousel({
+
+            autoPlay: 3000, //Set AutoPlay to 3 seconds
+            navigation: true,
+            navigationText: ["prev", "next"],
+            rewindNav: true,
+            scrollPerPage: false,
+            items: 4,
+            itemsDesktop: [1199, 3],
+            itemsDesktopSmall: [979, 3]
+
+        });
+
+    });
+</script>
+<style>
+    #lien-ket .hover-item .title {width:200px;}
+    #owl-demo .item {
+    margin: 3px;
+    }
+    #owl-demo .item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    }
+    @media (min-width: 992px){
+    .container {
+    width: 970px;
+    }
+    }
+</style>
+
+				</div>
+			</div><div id="psc-divPortlet-f4f1d55d-02f5-40c1-a21d-451597d97ba6" class="psc-divPortlet-Wrapper" style="float:left;width:100%">
+				<div class="psc-divPortlet-Content">
+					<div id="khoa-footer" class="width-common">
+<div class="container border-bottom"><a class="f-logo" href="#"><img alt="" src="/Resources/Images/SubDomain/yd/2020/VHU-YDUOC.png" /><br />
+</a>
+<div class="f-content row">
+<div class="f-item col-sm-6 col-sm-offset-1 col-xs-12">
+<div><span style="color: #a5a5a5;"></span>
+<div style="text-align: justify;"><span style="font-size: 14px; font-family: Arial; color: #a5a5a5;"><strong></strong></span>
+<div style="text-align: justify;"><span style="font-size: 14px; font-family: Arial; color: #a5a5a5;"><strong></strong></span>
+<div style="text-align: justify;"><span style="font-size: 14px; font-family: Arial; color: #a5a5a5;"><strong>Trụ sở ch&iacute;nh</strong>:<br />
+⦁ HungHau House:&nbsp;<span data-teams="true">613 &Acirc;u Cơ, Phường T&acirc;n Ph&uacute;, TP.HCM</span></span></div>
+<div style="text-align: justify;"><span style="font-size: 14px; font-family: Arial; color: #a5a5a5;"><strong>C&aacute;c cơ sở đ&agrave;o tạo</strong>:</span></div>
+<div style="text-align: justify;"><span style="font-size: 14px; font-family: Arial; color: #a5a5a5;">⦁ Harmony Campus:&nbsp;<span data-teams="true">624 &Acirc;u Cơ, Phường Bảy Hiền, TP.HCM</span></span></div>
+<div style="text-align: justify;"><span style="font-size: 14px; font-family: Arial; color: #a5a5a5;">⦁ HungHau Campus: Khu chức năng, 13E Đại lộ Nguyễn Văn Linh, X&atilde; B&igrave;nh Hưng, TP.HCM</span><span style="text-align: left;"></span></div>
+<div style="text-align: justify;"><span style="font-size: 14px; font-family: Arial; color: #a5a5a5;">⦁ myU Campus:&nbsp;<span data-teams="true">665-667-669 Điện Bi&ecirc;n Phủ, Phường B&agrave;n Cờ, TP.HCM</span></span>
+<div><span style="font-size: 14px; font-family: Arial; color: #a5a5a5;">⦁&nbsp;<span data-teams="true">8-14 Nguyễn B&aacute; Tuyển, Phường Bảy Hiền, TP.HCM</span></span></div>
+<div><span style="font-size: 14px; font-family: Arial; color: #a5a5a5;">⦁&nbsp;<span data-teams="true">2A2 Quốc lộ 1A, Phường Thới An, TP.HCM</span></span></div>
+<p><span style="font-size: 14px; font-family: Arial; color: #a5a5a5;">⦁&nbsp;615 &Acirc;u Cơ, Phường T&acirc;n Ph&uacute;, TP. Hồ Ch&iacute; Minh.</span></p>
+</div>
+</div>
+</div>
+</div>
+<p><span style="font-size: 16px; color: #a5a5a5;">Email: info@vhu.edu.vn</span></p>
+<p><span style="font-size: 16px; color: #a5a5a5;">M&atilde; trường: DVH - Hotline:18001568</span></p>
+</div>
+<div class="f-item col-sm-5 col-xs-12 f-copyright">
+<p><span style="font-size: 16px; color: #a5a5a5;">COPYRIGHT &copy; 2024 - <a href="https://vhu.edu.vn" target="_blank">TRƯỜNG ĐẠI HỌC VĂN HIẾN</a></span></p>
+</div>
+</div>
+</div>
+</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+</div>
+
+
+
+        
+
+        <div id="articleModal" class="modal fade" role="form">
+            <div class="modal-dialog modal-lg vertical-align-center-modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Some text in the modal.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    
+<script type="text/javascript">
+//<![CDATA[
+var Page_ValidationSummaries =  new Array(document.getElementById("ctl16_ctl02_ValidationSummary1"));
+//]]>
+</script>
+
+<script type="text/javascript">
+//<![CDATA[
+var ctl16_ctl02_ValidationSummary1 = document.all ? document.all["ctl16_ctl02_ValidationSummary1"] : document.getElementById("ctl16_ctl02_ValidationSummary1");
+ctl16_ctl02_ValidationSummary1.showmessagebox = "True";
+ctl16_ctl02_ValidationSummary1.showsummary = "False";
+ctl16_ctl02_ValidationSummary1.validationGroup = "Feedback";
+//]]>
+</script>
+
+
+<script type="text/javascript">
+//<![CDATA[
+window.__TsmHiddenField = $get('RadScriptManager1_TSM');
+(function(id) {
+    var e = document.getElementById(id);
+    if (e) {
+        e.dispose = function() {
+            Array.remove(Page_ValidationSummaries, document.getElementById(id));
+        }
+        e = null;
+    }
+})('ctl16_ctl02_ValidationSummary1');
+Sys.Application.add_init(function() {
+    $create(Telerik.Web.UI.RadWindowManager, {"clientStateFieldID":"RadWindowManager1_ClientState","formID":"form1","iconUrl":"","minimizeIconUrl":"","name":"RadWindowManager1","skin":"Default","windowControls":"[]"}, null, null, $get("RadWindowManager1"));
+});
+Sys.Application.add_init(function() {
+    $create(Telerik.Web.UI.RadWindow, {"_dockMode":false,"behaviors":36,"clientStateFieldID":"ctl16_ctl02_rwUserLogin_ClientState","formID":"form1","iconUrl":"","minimizeIconUrl":"","modal":true,"name":"rwUserLogin","skin":"Default","visibleStatusbar":false}, {"close":RadCheckUserWatchClose}, null, $get("ctl16_ctl02_rwUserLogin"));
+});
+//]]>
+</script>
+</form>
+
+</body>
+</html>

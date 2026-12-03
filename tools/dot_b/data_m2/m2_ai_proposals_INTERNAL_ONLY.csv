@@ -1,0 +1,211 @@
+﻿item_id,item_level,split,proposed_label,source_origin
+M1-F01,fragment,dev,HAS_SCHEDULE_CONTENT,"vnu.edu.vn (Hội thảo GMC 2026 công khai, thu 2026-11-29)"
+M1-F02,fragment,dev,NO_SCHEDULE_CONTENT,"tự dựng (thành phần trích từ M1-D01, 2026-11-29)"
+M1-F03,fragment,dev,NEEDS_CONTEXT,"tự dựng (thành phần trích từ M1-D01, 2026-11-29)"
+M1-F04,fragment,dev,HAS_SCHEDULE_CONTENT,"tự dựng (thành phần trích từ M1-D01, 2026-11-29)"
+M1-F05,fragment,dev,NO_SCHEDULE_CONTENT,"vnulib.edu.vn (Giờ phục vụ Thư viện Trung tâm ĐHQG TP.HCM, thu 2026-11-29)"
+M1-F06,fragment,dev,NO_SCHEDULE_CONTENT,tự dựng (2026-11-29)
+M1-F07,fragment,dev,HAS_SCHEDULE_CONTENT,tự dựng (2026-11-29)
+M1-F08,fragment,dev,HAS_SCHEDULE_CONTENT,"tự dựng (thành phần trích từ M1-D02, 2026-11-29)"
+M1S-F01,fragment,dev,HAS_SCHEDULE_CONTENT,tự dựng | 2026-11-29 (mục đích: kiểm thử cặp hành động gắn hạn giờ thiếu ngày theo Q1 v1.1)
+M1S-F02,fragment,dev,NEEDS_CONTEXT,tự dựng | 2026-11-29 (mục đích: kiểm thử cặp mẩu chỉ có giờ đứng riêng theo Q1 v1.1)
+M1S-F03,fragment,dev,HAS_SCHEDULE_CONTENT,tự dựng | 2026-11-29 (mục đích: kiểm thử cặp đổi lịch xác định rõ sự kiện dù thiếu giờ cũ)
+M1S-F04,fragment,dev,NEEDS_CONTEXT,tự dựng | 2026-11-29 (mục đích: kiểm thử cặp đổi lịch thiếu đối tượng sự kiện)
+M1S-F05,fragment,dev,NO_SCHEDULE_CONTENT,tự dựng theo mẫu giờ hành chính đại học công khai | 2026-11-29
+M1S-F06,fragment,dev,HAS_SCHEDULE_CONTENT,"vnulib.edu.vn (thông báo mở cửa trở lại ngày 04/01/2027, thu 2026-11-29)"
+M2F-DEV-01,fragment,dev,HAS_SCHEDULE_CONTENT,https://education.vnu.edu.vn/tin-tuc/tin-tuc-dai-hoc-quoc-gia-ha-noi/chuong-trinh-hoi-thao-giao-duc-truc-tuyen-toan-cau-2026-gmc-2026-tai-dhqghn/
+M2F-DEV-02,fragment,dev,HAS_SCHEDULE_CONTENT,https://dtdb.ou.edu.vn/14808/thong-bao-ke-hoach-hoc-ky-1-nam-hoc-2026-2027/
+M2F-DEV-03,fragment,dev,HAS_SCHEDULE_CONTENT,https://dtdb.ou.edu.vn/14808/thong-bao-ke-hoach-hoc-ky-1-nam-hoc-2026-2027/
+M2F-DEV-04,fragment,dev,HAS_SCHEDULE_CONTENT,https://uet.vnu.edu.vn/chuong-trinh-hoc-bong-img-nam-hoc-2026-2027/
+M2F-DEV-05,fragment,dev,HAS_SCHEDULE_CONTENT,https://uet.vnu.edu.vn/mo-cong-dang-ky-ho-so-xet-tuyen-dai-hoc-chinh-quy-nam-2026/
+M2F-DEV-06,fragment,dev,HAS_SCHEDULE_CONTENT,https://ai.ptit.edu.vn/phat-dong-tham-gia-chuong-trinh-sinh-vien-the-he-moi-2026/
+M2F-DEV-07,fragment,dev,HAS_SCHEDULE_CONTENT,https://ai.ptit.edu.vn/phat-dong-tham-gia-chuong-trinh-sinh-vien-the-he-moi-2026/
+M2F-DEV-08,fragment,dev,HAS_SCHEDULE_CONTENT,https://hpu.edu.vn/blogs/thong-bao-cua-nha-truong/thong-bao-hien-mau-tinh-nguyen-dot-1-nam-2026
+M2F-DEV-09,fragment,dev,HAS_SCHEDULE_CONTENT,"tự dựng (trích từ M2D-DEV-07, 2026-11-29)"
+M2F-DEV-10,fragment,dev,HAS_SCHEDULE_CONTENT,https://giaovu.ptit.edu.vn/thong-bao-v-v-thu-hoc-phi-con-lai-cua-cac-lop-khoa-2026-dot-2/
+M2F-DEV-11,fragment,dev,NO_SCHEDULE_CONTENT,https://www.vnulib.edu.vn/eng/index.php/general/37-vnuhcm-library-system/128-libraries-at-vnu-hcm-library-system
+M2F-DEV-12,fragment,dev,NO_SCHEDULE_CONTENT,https://www.vnulib.edu.vn/eng/index.php/general/37-vnuhcm-library-system/128-libraries-at-vnu-hcm-library-system
+M2F-DEV-13,fragment,dev,NO_SCHEDULE_CONTENT,https://hcmus.edu.vn/noi-quy-lao-dong-truong-dh-khtn/
+M2F-DEV-14,fragment,dev,NO_SCHEDULE_CONTENT,https://hcmus.edu.vn/noi-quy-lao-dong-truong-dh-khtn/
+M2F-DEV-15,fragment,dev,NO_SCHEDULE_CONTENT,https://www.dthu.edu.vn/eView.aspx?idp=2377&idmn=0
+M2F-DEV-16,fragment,dev,NO_SCHEDULE_CONTENT,https://iuyouth.edu.vn/doan-hoi-khoa-cong-nghe-thong-tin-tong-ket-chuong-trinh-hoi-thao-ai-agent-2o26/
+M2F-DEV-17,fragment,dev,NO_SCHEDULE_CONTENT,https://uneti.edu.vn/ngay-hoi-hien-mau-giot-hong-uneti-2026-lan-2/
+M2F-DEV-18,fragment,dev,NO_SCHEDULE_CONTENT,https://caodangquoctesaigon.vn/giai-dap-cac-van-de-sinh-vien-dac-biet-quan-tam-khi-dang-ky-xet-tuyen-tai-sic.htm
+M2F-DEV-19,fragment,dev,NO_SCHEDULE_CONTENT,https://uet.vnu.edu.vn/quy-che-dao-tao-dai-hoc-cua-dai-hoc-quoc-gia-ha-noi-theo-quyet-dinh-5115qd-dhqghn/
+M2F-DEV-20,fragment,dev,NO_SCHEDULE_CONTENT,https://thuvien.huit.edu.vn/Page/tong-quan
+M2F-DEV-21,fragment,dev,NO_SCHEDULE_CONTENT,https://uet.vnu.edu.vn/chuong-trinh-hoc-bong-img-nam-hoc-2026-2027/
+M2F-DEV-22,fragment,dev,NO_SCHEDULE_CONTENT,https://hnue.edu.vn/tin-tuc/5595?page=26
+M2F-DEV-23,fragment,dev,NEEDS_CONTEXT,"tự dựng (trích từ M2D-DEV-17, 2026-11-29)"
+M2F-DEV-24,fragment,dev,NEEDS_CONTEXT,"tự dựng (trích từ M2D-DEV-18, 2026-11-29)"
+M2F-DEV-25,fragment,dev,NEEDS_CONTEXT,"tự dựng (trích từ M2D-DEV-21, 2026-11-29)"
+M2F-DEV-26,fragment,dev,NEEDS_CONTEXT,tự dựng (2026-11-29)
+M2F-TEST-01,fragment,test_final,HAS_SCHEDULE_CONTENT,https://nc.uit.edu.vn/giao-vu/ke-hoach-to-chuc-bao-ve-khoa-luan-tot-nghiep-hk2-nam-hoc-2025-2026.html
+M2F-TEST-02,fragment,test_final,HAS_SCHEDULE_CONTENT,https://nc.uit.edu.vn/giao-vu/ke-hoach-to-chuc-bao-ve-khoa-luan-tot-nghiep-hk2-nam-hoc-2025-2026.html
+M2F-TEST-03,fragment,test_final,HAS_SCHEDULE_CONTENT,https://nc.uit.edu.vn/giao-vu/ke-hoach-to-chuc-bao-ve-khoa-luan-tot-nghiep-hk2-nam-hoc-2025-2026.html
+M2F-TEST-04,fragment,test_final,HAS_SCHEDULE_CONTENT,https://nc.uit.edu.vn/giao-vu/ke-hoach-to-chuc-bao-ve-khoa-luan-tot-nghiep-hk2-nam-hoc-2025-2026.html
+M2F-TEST-05,fragment,test_final,HAS_SCHEDULE_CONTENT,https://nc.uit.edu.vn/giao-vu/ke-hoach-to-chuc-bao-ve-khoa-luan-tot-nghiep-hk2-nam-hoc-2025-2026.html
+M2F-TEST-06,fragment,test_final,HAS_SCHEDULE_CONTENT,https://uet.vnu.edu.vn/chuong-trinh-trao-doi-mua-dong-future-tech-winter-school-2026-tai-dai-hoc-mtuci-lien-bang-nga/
+M2F-TEST-07,fragment,test_final,HAS_SCHEDULE_CONTENT,https://uet.vnu.edu.vn/chuong-trinh-trao-doi-mua-dong-future-tech-winter-school-2026-tai-dai-hoc-mtuci-lien-bang-nga/
+M2F-TEST-08,fragment,test_final,HAS_SCHEDULE_CONTENT,https://ussh.vnu.edu.vn/vi/news/thong-bao/thong-bao-chuong-trinh-giao-luu-danh-cho-hs-sv-tai-truong-dai-hoc-su-pham-hoa-dong-trung-quoc-24610.html
+M2F-TEST-09,fragment,test_final,HAS_SCHEDULE_CONTENT,https://sim.ussh.vnu.edu.vn/vi/news/dao-tao/truong-dai-hoc-khoa-hoc-xa-hoi-va-nhan-van-dai-hoc-quoc-gia-ha-noi-thong-bao-tuyen-sinh-thac-si-dot-2-nam-2026-718.html
+M2F-TEST-10,fragment,test_final,HAS_SCHEDULE_CONTENT,https://sim.ussh.vnu.edu.vn/vi/news/dao-tao/truong-dai-hoc-khoa-hoc-xa-hoi-va-nhan-van-dai-hoc-quoc-gia-ha-noi-thong-bao-tuyen-sinh-thac-si-dot-2-nam-2026-718.html
+M2F-TEST-11,fragment,test_final,HAS_SCHEDULE_CONTENT,https://sim.ussh.vnu.edu.vn/vi/news/dao-tao/truong-dai-hoc-khoa-hoc-xa-hoi-va-nhan-van-dai-hoc-quoc-gia-ha-noi-thong-bao-tuyen-sinh-thac-si-dot-2-nam-2026-718.html
+M2F-TEST-12,fragment,test_final,HAS_SCHEDULE_CONTENT,https://eript.ptit.edu.vn/vien-kinh-te-buu-dien-tuyen-chon-sinh-vien-tham-gia-chuong-trinh-giao-luu-giao-duc-quoc-te-trai-nghiem-son-tay-tai-trung-quoc/
+M2F-TEST-13,fragment,test_final,HAS_SCHEDULE_CONTENT,https://eript.ptit.edu.vn/vien-kinh-te-buu-dien-tuyen-chon-sinh-vien-tham-gia-chuong-trinh-giao-luu-giao-duc-quoc-te-trai-nghiem-son-tay-tai-trung-quoc/
+M2F-TEST-14,fragment,test_final,HAS_SCHEDULE_CONTENT,https://httt.uit.edu.vn/khoa-he-thong-thong-tin-thong-bao-lich-le-tot-nghiep-va-trao-bang-dot-2-nam-2026/
+M2F-TEST-15,fragment,test_final,HAS_SCHEDULE_CONTENT,https://httt.uit.edu.vn/khoa-he-thong-thong-tin-thong-bao-lich-le-tot-nghiep-va-trao-bang-dot-2-nam-2026/
+M2F-TEST-16,fragment,test_final,HAS_SCHEDULE_CONTENT,https://dntu.edu.vn/su-kien-sap-dien-ra/ngay-hoi-hien-mau-tinh-nguyen-2026
+M2F-TEST-17,fragment,test_final,HAS_SCHEDULE_CONTENT,https://dntu.edu.vn/su-kien-sap-dien-ra/ngay-hoi-hien-mau-tinh-nguyen-2026
+M2F-TEST-18,fragment,test_final,HAS_SCHEDULE_CONTENT,https://yd.vhu.edu.vn/vi/tin-moi-1614/dang-ky-tham-gia-chuong-trinh-chu-nhat-do-2026-hien-mau-cuu-nguoi-sinh-menh-cua-ban-va-toi
+M2F-TEST-19,fragment,test_final,HAS_SCHEDULE_CONTENT,https://oep.uit.edu.vn/vi/tbke-hoach-dang-ky-hoc-phan-hoc-ky-1-nam-hoc-2026-2027
+M2F-TEST-20,fragment,test_final,HAS_SCHEDULE_CONTENT,https://oep.uit.edu.vn/vi/tbke-hoach-dang-ky-hoc-phan-hoc-ky-1-nam-hoc-2026-2027
+M2F-TEST-21,fragment,test_final,HAS_SCHEDULE_CONTENT,https://oep.uit.edu.vn/vi/tbke-hoach-dang-ky-hoc-phan-hoc-ky-1-nam-hoc-2026-2027
+M2F-TEST-22,fragment,test_final,HAS_SCHEDULE_CONTENT,https://www.ctu.edu.vn/tin-tuc-su-kien/15-don-vi-tranh-tai-tai-hoi-thao-truyen-thong-dai-hoc-can-tho-lan-thu-45-nam-2026-lan-toa-tinh-than-doan-ket-nang-dong-va-khat-vong-tuoi-tre.html
+M2F-TEST-23,fragment,test_final,HAS_SCHEDULE_CONTENT,"tự dựng (trích từ M2D-TEST-14, 2026-11-29)"
+M2F-TEST-24,fragment,test_final,HAS_SCHEDULE_CONTENT,"tự dựng (trích từ M2D-TEST-20, 2026-11-29)"
+M2F-TEST-25,fragment,test_final,HAS_SCHEDULE_CONTENT,"tự dựng (trích từ M2D-TEST-23, 2026-11-29)"
+M2F-TEST-26,fragment,test_final,HAS_SCHEDULE_CONTENT,"tự dựng (trích từ M2D-TEST-24, 2026-11-29)"
+M2F-TEST-27,fragment,test_final,HAS_SCHEDULE_CONTENT,"tự dựng (trích từ M2D-TEST-24, 2026-11-29)"
+M2F-TEST-28,fragment,test_final,HAS_SCHEDULE_CONTENT,"tự dựng (trích từ M2D-TEST-26, 2026-11-29)"
+M2F-TEST-29,fragment,test_final,HAS_SCHEDULE_CONTENT,https://ump.edu.vn/nghien-cuu-khoa-hoc/nguon-tai-tro/thong-bao-ve-viec-dang-ky-de-tai-cap-co-so-dot-2-nam-2026/10707
+M2F-TEST-30,fragment,test_final,HAS_SCHEDULE_CONTENT,tự dựng (2026-11-29)
+M2F-TEST-31,fragment,test_final,HAS_SCHEDULE_CONTENT,tự dựng (2026-11-29)
+M2F-TEST-32,fragment,test_final,HAS_SCHEDULE_CONTENT,tự dựng (2026-11-29)
+M2F-TEST-33,fragment,test_final,HAS_SCHEDULE_CONTENT,https://vya.edu.vn/tb-ve-viec-thu-hoc-phi-hki-20252026
+M2F-TEST-34,fragment,test_final,NO_SCHEDULE_CONTENT,https://uet.vnu.edu.vn/mot-van-ban-mau-bieu/
+M2F-TEST-35,fragment,test_final,NO_SCHEDULE_CONTENT,https://uet.vnu.edu.vn/mot-van-ban-mau-bieu/
+M2F-TEST-36,fragment,test_final,NO_SCHEDULE_CONTENT,https://uet.vnu.edu.vn/mot-van-ban-mau-bieu/
+M2F-TEST-37,fragment,test_final,NO_SCHEDULE_CONTENT,https://ussh.vnu.edu.vn/vi/nckh/tin-tuc-khoa-hoc/thong-bao-ke-hoach-tai-tro-nghien-cuu-co-ban-nam-2026-19592.html
+M2F-TEST-38,fragment,test_final,NO_SCHEDULE_CONTENT,https://ussh.vnu.edu.vn/vi/nckh/tin-tuc-khoa-hoc/thong-bao-ke-hoach-tai-tro-nghien-cuu-co-ban-nam-2026-19592.html
+M2F-TEST-39,fragment,test_final,NO_SCHEDULE_CONTENT,https://sdh.ptit.edu.vn/2026/08/21/thong-bao-tuyen-sinh-trinh-do-thac-si-dot-2-nam-2026/
+M2F-TEST-40,fragment,test_final,NO_SCHEDULE_CONTENT,https://uhd.edu.vn/khoa-toan-va-khoa-hoc-tu-nhien/tin-tuc/tong-ket-nam-hoc-2025---2026:-nhung-dau-an-noi-bat-cua-khoa-toan-&-khoa-hoc-tu-nhien-postJzQ4XLMvg0CVZm27aADg
+M2F-TEST-41,fragment,test_final,NO_SCHEDULE_CONTENT,https://ulis.vnu.edu.vn/ngay-hoi-ket-noi-va-tong-ket-chuong-trinh-dai-su-truyen-thong-nam-hoc-2025-2026/
+M2F-TEST-42,fragment,test_final,NO_SCHEDULE_CONTENT,https://ulis.vnu.edu.vn/ngay-hoi-ket-noi-va-tong-ket-chuong-trinh-dai-su-truyen-thong-nam-hoc-2025-2026/
+M2F-TEST-43,fragment,test_final,NO_SCHEDULE_CONTENT,https://ts.huit.edu.vn/thong-bao/hoi-thao-mung-xuan-binh-ngo-huit-connection-2026
+M2F-TEST-44,fragment,test_final,NO_SCHEDULE_CONTENT,https://huit.edu.vn/nguoi-hoc/huit-student-sports-festival-2025-2026-officially-concludes
+M2F-TEST-45,fragment,test_final,NO_SCHEDULE_CONTENT,https://www.uit.edu.vn/bai-viet/ngay-hoi-hien-mau-tinh-nguyen-2026
+M2F-TEST-46,fragment,test_final,NO_SCHEDULE_CONTENT,https://www.uit.edu.vn/bai-viet/ngay-hoi-hien-mau-tinh-nguyen-2026
+M2F-TEST-47,fragment,test_final,NO_SCHEDULE_CONTENT,https://ndun.edu.vn/ngay-hoi-hien-mau-tinh-nguyen-nam-2026-tai-truong-dai-hoc-dieu-duong-nam-dinh.html
+M2F-TEST-48,fragment,test_final,NO_SCHEDULE_CONTENT,https://vlute.edu.vn/ngay-hoi-hien-mau-tinh-nguyen-lan-thu-iv-nam-2026?language=vi
+M2F-TEST-49,fragment,test_final,NO_SCHEDULE_CONTENT,http://v1.ou.edu.vn/qldt/Pages/Quy-che-hoc-vu-theo-hoc-che-tin-chi.aspx
+M2F-TEST-50,fragment,test_final,NO_SCHEDULE_CONTENT,https://lic.huc.edu.vn/gioi-thieu-thu-vien/
+M2F-TEST-51,fragment,test_final,NO_SCHEDULE_CONTENT,https://www.vnulib.edu.vn/index.php/gioi-thieu-chung-tvtt/phong-chuc-nang-chuyen-mon
+M2F-TEST-52,fragment,test_final,NO_SCHEDULE_CONTENT,https://www.vnulib.edu.vn/index.php/gioi-thieu-chung-tvtt/phong-chuc-nang-chuyen-mon
+M2F-TEST-53,fragment,test_final,NO_SCHEDULE_CONTENT,https://oep.uit.edu.vn/vi/tbke-hoach-dang-ky-hoc-phan-hoc-ky-1-nam-hoc-2026-2027
+M2F-TEST-54,fragment,test_final,NO_SCHEDULE_CONTENT,https://nc.uit.edu.vn/giao-vu/ke-hoach-to-chuc-bao-ve-khoa-luan-tot-nghiep-hk2-nam-hoc-2025-2026.html
+M2F-TEST-55,fragment,test_final,NO_SCHEDULE_CONTENT,https://ussh.vnu.edu.vn/vi/news/thong-bao/thong-bao-chuong-trinh-giao-luu-danh-cho-hs-sv-tai-truong-dai-hoc-su-pham-hoa-dong-trung-quoc-24610.html
+M2F-TEST-56,fragment,test_final,NO_SCHEDULE_CONTENT,https://thuvien.ftu.edu.vn/noi-dung/thoi-gian-phuc-vu
+M2F-TEST-57,fragment,test_final,NO_SCHEDULE_CONTENT,https://thuvien.ftu.edu.vn/noi-dung/thoi-gian-phuc-vu
+M2F-TEST-58,fragment,test_final,NO_SCHEDULE_CONTENT,https://thuvien.ftu.edu.vn/noi-dung/thoi-gian-phuc-vu
+M2F-TEST-59,fragment,test_final,NO_SCHEDULE_CONTENT,https://ueh.edu.vn/college/phvl-aao/vi/ueh-mekong-thong-bao-ke-hoach-dang-ky-hoc-phan-va-nop-hoc-phi-hoc-ky-cuoi-2026-ap-dung-sinh-vien-cac-khoa-dai-hoc-chinh-quy-dhcq-lien-thong-dai-hoc-chinh-quy-ltdhcq-vua-lam-vua-hoc-vlvh-tai-phan-hieu-dai-hoc-kinh-te-thanh-pho-ho-chi-minh-tai-tinh-vinh-long-77083
+M2F-TEST-60,fragment,test_final,NO_SCHEDULE_CONTENT,https://tlu.edu.vn/mot-so-quy-dinh-trach-nhiem-cua-sinh-vien-trong-cac-ky-thi-hoc-ky-48054
+M2F-TEST-61,fragment,test_final,NO_SCHEDULE_CONTENT,https://lhu.edu.vn/318/42315/Thoi-gian-hoat-dong-cua-Thu-vien.html
+M2F-TEST-62,fragment,test_final,NO_SCHEDULE_CONTENT,https://thuvien.ftu.edu.vn/noi-dung/thoi-gian-phuc-vu
+M2F-TEST-63,fragment,test_final,NO_SCHEDULE_CONTENT,https://lhu.edu.vn/318/42315/Thoi-gian-hoat-dong-cua-Thu-vien.html
+M2F-TEST-64,fragment,test_final,NO_SCHEDULE_CONTENT,tự dựng (2026-11-29)
+M2F-TEST-65,fragment,test_final,NO_SCHEDULE_CONTENT,tự dựng (2026-11-29)
+M2F-TEST-66,fragment,test_final,NO_SCHEDULE_CONTENT,tự dựng (2026-11-29)
+M2F-TEST-67,fragment,test_final,NO_SCHEDULE_CONTENT,https://tlu.edu.vn/mot-so-quy-dinh-trach-nhiem-cua-sinh-vien-trong-cac-ky-thi-hoc-ky-48054
+M2F-TEST-68,fragment,test_final,NEEDS_CONTEXT,"tự dựng (trích từ M2D-TEST-51, 2026-11-29)"
+M2F-TEST-69,fragment,test_final,NEEDS_CONTEXT,"tự dựng (trích từ M2D-TEST-52, 2026-11-29)"
+M2F-TEST-70,fragment,test_final,NEEDS_CONTEXT,"tự dựng (trích từ M2D-TEST-53, 2026-11-29)"
+M2F-TEST-71,fragment,test_final,NEEDS_CONTEXT,"tự dựng (trích từ M2D-TEST-54, 2026-11-29)"
+M2F-TEST-72,fragment,test_final,NEEDS_CONTEXT,"tự dựng (trích từ M2D-TEST-25, 2026-11-29)"
+M2F-TEST-73,fragment,test_final,NEEDS_CONTEXT,"tự dựng (trích từ M2D-TEST-17, 2026-11-29)"
+M2F-TEST-74,fragment,test_final,NEEDS_CONTEXT,"tự dựng (trích từ M2D-TEST-17, 2026-11-29)"
+M2F-TEST-75,fragment,test_final,NEEDS_CONTEXT,"tự dựng (trích từ M2D-TEST-19, 2026-11-29)"
+M2F-TEST-76,fragment,test_final,NEEDS_CONTEXT,"tự dựng (trích từ M2D-TEST-56, 2026-11-29)"
+M2F-TEST-77,fragment,test_final,NEEDS_CONTEXT,"tự dựng (trích từ M2D-TEST-57, 2026-11-29)"
+M2F-TEST-78,fragment,test_final,NEEDS_CONTEXT,"tự dựng (trích từ M2D-TEST-59, 2026-11-29)"
+M2F-TEST-79,fragment,test_final,NEEDS_CONTEXT,"tự dựng (trích từ M2D-TEST-60, 2026-11-29)"
+M2F-TEST-80,fragment,test_final,NEEDS_CONTEXT,tự dựng (2026-11-29)
+M1-D01,document,dev,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,tự dựng (mô phỏng tin nhắn nhóm ẩn danh) | 2026-11-29
+M1-D02,document,dev,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,tự dựng (mô phỏng email nội bộ) | 2026-11-29
+M1-D03,document,dev,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,tự dựng HTML fixture (m1_d03_exam_table.html) | 2026-11-29
+M1-D04,document,dev,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,tự dựng HTML fixture (m1_d04_header_list.html) | 2026-11-29
+M1-D05,document,dev,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,vnulib.edu.vn + vnkgu.edu.vn (kết hợp & rút gọn từ trang giờ phục vụ công khai) | 2026-11-29
+M1-D06,document,dev,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,vnu.edu.vn (Thông tin Hội thảo Quốc tế SIC 2026 tại UEB-VNU) | 2026-11-29
+M1-D07,document,dev,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,tự dựng (mô phỏng tin nhắn nhóm ẩn danh) | 2026-11-29
+M1S-D01,document,dev,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,tự dựng HTML fixture (m1s_d01_seminar_table.html) | 2026-11-29
+M1S-D02,document,dev,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,tự dựng HTML fixture (m1s_d02_lost_credit_header.html) | 2026-11-29
+M2D-DEV-01,document,dev,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://education.vnu.edu.vn/tin-tuc/tin-tuc-dai-hoc-quoc-gia-ha-noi/chuong-trinh-hoi-thao-giao-duc-truc-tuyen-toan-cau-2026-gmc-2026-tai-dhqghn/
+M2D-DEV-02,document,dev,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://dtdb.ou.edu.vn/14808/thong-bao-ke-hoach-hoc-ky-1-nam-hoc-2026-2027/
+M2D-DEV-03,document,dev,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://uet.vnu.edu.vn/chuong-trinh-hoc-bong-img-nam-hoc-2026-2027/
+M2D-DEV-04,document,dev,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://ai.ptit.edu.vn/phat-dong-tham-gia-chuong-trinh-sinh-vien-the-he-moi-2026/
+M2D-DEV-05,document,dev,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://hpu.edu.vn/blogs/thong-bao-cua-nha-truong/thong-bao-hien-mau-tinh-nguyen-dot-1-nam-2026
+M2D-DEV-06,document,dev,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://www.vnulib.edu.vn/index.php/general/9-tin-tuc-su-kien-thong-bao/461-tha-ng-ba-o-va-via-c-ia-u-cha-nh-tha-i-gian-ma-ca-a-pha-c-va-ta-i-th-via-n-trung-ta-m-a-tra-sa-cha-nh
+M2D-DEV-07,document,dev,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,constructed_pair_merged | 2026-11-29
+M2D-DEV-08,document,dev,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,constructed_html_fixture (m2_dev_table_maintenance.html) | 2026-11-29
+M2D-DEV-09,document,dev,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://www.vnulib.edu.vn/eng/index.php/general/37-vnuhcm-library-system/128-libraries-at-vnu-hcm-library-system
+M2D-DEV-10,document,dev,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://hcmus.edu.vn/noi-quy-lao-dong-truong-dh-khtn/
+M2D-DEV-11,document,dev,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://www.dthu.edu.vn/eView.aspx?idp=2377&idmn=0
+M2D-DEV-12,document,dev,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://iuyouth.edu.vn/doan-hoi-khoa-cong-nghe-thong-tin-tong-ket-chuong-trinh-hoi-thao-ai-agent-2o26/
+M2D-DEV-13,document,dev,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://uneti.edu.vn/ngay-hoi-hien-mau-giot-hong-uneti-2026-lan-2/
+M2D-DEV-14,document,dev,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://caodangquoctesaigon.vn/giai-dap-cac-van-de-sinh-vien-dac-biet-quan-tam-khi-dang-ky-xet-tuyen-tai-sic.htm
+M2D-DEV-15,document,dev,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://uet.vnu.edu.vn/quy-che-dao-tao-dai-hoc-cua-dai-hoc-quoc-gia-ha-noi-theo-quyet-dinh-5115qd-dhqghn/
+M2D-DEV-16,document,dev,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://thuvien.huit.edu.vn/Page/tong-quan
+M2D-DEV-17,document,dev,raw=NEEDS_CONTEXT|ext=NEEDS_CONTEXT,constructed_chat | 2026-11-29
+M2D-DEV-18,document,dev,raw=NEEDS_CONTEXT|ext=NEEDS_CONTEXT,constructed_chat | 2026-11-29
+M2D-DEV-19,document,dev,raw=NEEDS_CONTEXT|ext=NEEDS_CONTEXT,https://fc.huit.edu.vn/thong-bao/ke-hoach-nop-bai-va-thoi-gian-bao-ve-khoa-luan-tot-nghiep-nganh-marketing-va-thuong-mai-dien-tu-nam-2026-2027
+M2D-DEV-20,document,dev,raw=NEEDS_CONTEXT|ext=NEEDS_CONTEXT,constructed_chat | 2026-11-29
+M2D-DEV-21,document,dev,raw=NEEDS_CONTEXT|ext=NEEDS_CONTEXT,constructed_chat | 2026-11-29
+M2D-TEST-01,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://nc.uit.edu.vn/giao-vu/ke-hoach-to-chuc-bao-ve-khoa-luan-tot-nghiep-hk2-nam-hoc-2025-2026.html
+M2D-TEST-02,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://uet.vnu.edu.vn/chuong-trinh-trao-doi-mua-dong-future-tech-winter-school-2026-tai-dai-hoc-mtuci-lien-bang-nga/
+M2D-TEST-03,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://ussh.vnu.edu.vn/vi/news/thong-bao/thong-bao-chuong-trinh-giao-luu-danh-cho-hs-sv-tai-truong-dai-hoc-su-pham-hoa-dong-trung-quoc-24610.html
+M2D-TEST-04,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://sim.ussh.vnu.edu.vn/vi/news/dao-tao/truong-dai-hoc-khoa-hoc-xa-hoi-va-nhan-van-dai-hoc-quoc-gia-ha-noi-thong-bao-tuyen-sinh-thac-si-dot-2-nam-2026-718.html
+M2D-TEST-05,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://eript.ptit.edu.vn/vien-kinh-te-buu-dien-tuyen-chon-sinh-vien-tham-gia-chuong-trinh-giao-luu-giao-duc-quoc-te-trai-nghiem-son-tay-tai-trung-quoc/
+M2D-TEST-06,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://httt.uit.edu.vn/khoa-he-thong-thong-tin-thong-bao-lich-le-tot-nghiep-va-trao-bang-dot-2-nam-2026/
+M2D-TEST-07,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://dntu.edu.vn/su-kien-sap-dien-ra/ngay-hoi-hien-mau-tinh-nguyen-2026
+M2D-TEST-08,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://yd.vhu.edu.vn/vi/tin-moi-1614/dang-ky-tham-gia-chuong-trinh-chu-nhat-do-2026-hien-mau-cuu-nguoi-sinh-menh-cua-ban-va-toi
+M2D-TEST-09,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://oep.uit.edu.vn/vi/tbke-hoach-dang-ky-hoc-phan-hoc-ky-1-nam-hoc-2026-2027
+M2D-TEST-10,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://ussh.vnu.edu.vn/vi/news/thong-bao/thong-bao-chuong-trinh-giao-luu-danh-cho-hs-sv-tai-truong-dai-hoc-su-pham-hoa-dong-trung-quoc-24610.html
+M2D-TEST-11,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://nc.uit.edu.vn/giao-vu/ke-hoach-to-chuc-bao-ve-khoa-luan-tot-nghiep-hk2-nam-hoc-2025-2026.html
+M2D-TEST-12,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://httt.uit.edu.vn/khoa-he-thong-thong-tin-thong-bao-lich-le-tot-nghiep-va-trao-bang-dot-2-nam-2026/
+M2D-TEST-13,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,constructed_html_fixture (m2_tf_table_grading.html) | 2026-11-29
+M2D-TEST-14,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,constructed_pair_merged (cùng group G-M2T-13 với M2D-TEST-13) | 2026-11-29
+M2D-TEST-15,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,constructed_html_fixture (m2_tf_header_lost_visit.html) | 2026-11-29
+M2D-TEST-16,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,constructed_html_fixture (m2_tf_header_lost_lab.html) | 2026-11-29
+M2D-TEST-17,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,constructed_pair_split (cùng group G-M2T-16) | 2026-11-29
+M2D-TEST-18,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,constructed_pair_merged (cùng group G-M2T-16) | 2026-11-29
+M2D-TEST-19,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,constructed_pair_split (cùng group G-M2T-17) | 2026-11-29
+M2D-TEST-20,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,constructed_pair_merged (cùng group G-M2T-17) | 2026-11-29
+M2D-TEST-21,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://eript.ptit.edu.vn/vien-kinh-te-buu-dien-tuyen-chon-sinh-vien-tham-gia-chuong-trinh-giao-luu-giao-duc-quoc-te-trai-nghiem-son-tay-tai-trung-quoc/
+M2D-TEST-22,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://oep.uit.edu.vn/vi/tbke-hoach-dang-ky-hoc-phan-hoc-ky-1-nam-hoc-2026-2027
+M2D-TEST-23,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,constructed_email_reschedule | 2026-11-29
+M2D-TEST-24,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,constructed_academic_cancellation | 2026-11-29
+M2D-TEST-25,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,constructed_scattered_chat | 2026-11-29
+M2D-TEST-26,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,constructed_service_reopen | 2026-11-29
+M2D-TEST-27,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://ump.edu.vn/nghien-cuu-khoa-hoc/nguon-tai-tro/thong-bao-ve-viec-dang-ky-de-tai-cap-co-so-dot-2-nam-2026/10707
+M2D-TEST-28,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://httt.uit.edu.vn/khoa-he-thong-thong-tin-thong-bao-lich-le-tot-nghiep-va-trao-bang-dot-2-nam-2026/
+M2D-TEST-29,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://nc.uit.edu.vn/giao-vu/ke-hoach-to-chuc-bao-ve-khoa-luan-tot-nghiep-hk2-nam-hoc-2025-2026.html
+M2D-TEST-30,document,test_final,raw=HAS_SCHEDULE_CONTENT|ext=HAS_SCHEDULE_CONTENT,https://yd.vhu.edu.vn/vi/tin-moi-1614/dang-ky-tham-gia-chuong-trinh-chu-nhat-do-2026-hien-mau-cuu-nguoi-sinh-menh-cua-ban-va-toi
+M2D-TEST-31,document,test_final,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://uet.vnu.edu.vn/mot-van-ban-mau-bieu/
+M2D-TEST-32,document,test_final,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://ussh.vnu.edu.vn/vi/nckh/tin-tuc-khoa-hoc/thong-bao-ke-hoach-tai-tro-nghien-cuu-co-ban-nam-2026-19592.html
+M2D-TEST-33,document,test_final,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://sdh.ptit.edu.vn/2026/08/21/thong-bao-tuyen-sinh-trinh-do-thac-si-dot-2-nam-2026/
+M2D-TEST-34,document,test_final,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://uhd.edu.vn/khoa-toan-va-khoa-hoc-tu-nhien/tin-tuc/tong-ket-nam-hoc-2025---2026:-nhung-dau-an-noi-bat-cua-khoa-toan-&-khoa-hoc-tu-nhien-postJzQ4XLMvg0CVZm27aADg
+M2D-TEST-35,document,test_final,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://ulis.vnu.edu.vn/ngay-hoi-ket-noi-va-tong-ket-chuong-trinh-dai-su-truyen-thong-nam-hoc-2025-2026/
+M2D-TEST-36,document,test_final,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://ts.huit.edu.vn/thong-bao/hoi-thao-mung-xuan-binh-ngo-huit-connection-2026
+M2D-TEST-37,document,test_final,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://huit.edu.vn/nguoi-hoc/huit-student-sports-festival-2025-2026-officially-concludes
+M2D-TEST-38,document,test_final,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://www.uit.edu.vn/bai-viet/ngay-hoi-hien-mau-tinh-nguyen-2026
+M2D-TEST-39,document,test_final,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://ndun.edu.vn/ngay-hoi-hien-mau-tinh-nguyen-nam-2026-tai-truong-dai-hoc-dieu-duong-nam-dinh.html
+M2D-TEST-40,document,test_final,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://vlute.edu.vn/ngay-hoi-hien-mau-tinh-nguyen-lan-thu-iv-nam-2026?language=vi
+M2D-TEST-41,document,test_final,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,http://v1.ou.edu.vn/qldt/Pages/Quy-che-hoc-vu-theo-hoc-che-tin-chi.aspx
+M2D-TEST-42,document,test_final,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://lic.huc.edu.vn/gioi-thieu-thu-vien/
+M2D-TEST-43,document,test_final,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://www.vnulib.edu.vn/index.php/gioi-thieu-chung-tvtt/phong-chuc-nang-chuyen-mon
+M2D-TEST-44,document,test_final,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://thuvien.ftu.edu.vn/noi-dung/thoi-gian-phuc-vu
+M2D-TEST-45,document,test_final,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://ueh.edu.vn/college/phvl-aao/vi/ueh-mekong-thong-bao-ke-hoach-dang-ky-hoc-phan-va-nop-hoc-phi-hoc-ky-cuoi-2026-ap-dung-sinh-vien-cac-khoa-dai-hoc-chinh-quy-dhcq-lien-thong-dai-hoc-chinh-quy-ltdhcq-vua-lam-vua-hoc-vlvh-tai-phan-hieu-dai-hoc-kinh-te-thanh-pho-ho-chi-minh-tai-tinh-vinh-long-77083
+M2D-TEST-46,document,test_final,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://tlu.edu.vn/mot-so-quy-dinh-trach-nhiem-cua-sinh-vien-trong-cac-ky-thi-hoc-ky-48054
+M2D-TEST-47,document,test_final,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://hust.edu.vn/vi/news/tin-tuc-su-kien/dai-hoc-bach-khoa-ha-noi-tap-huan-su-dung-quy-trinh-so-656086.html
+M2D-TEST-48,document,test_final,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://hust.edu.vn/vi/news/khoa-hoc-cong-nghe-dmst/dai-hoc-bach-khoa-ha-noi-ket-noi-mang-luoi-khoa-hoc-su-song-ben-vung-656094.html
+M2D-TEST-49,document,test_final,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://ulis.vnu.edu.vn/tap-huan-cong-tac-giao-vien-chu-nhiem-va-co-van-hoc-tap-nam-hoc-2026-2027/
+M2D-TEST-50,document,test_final,raw=NO_SCHEDULE_CONTENT|ext=NO_SCHEDULE_CONTENT,https://lhu.edu.vn/318/42315/Thoi-gian-hoat-dong-cua-Thu-vien.html
+M2D-TEST-51,document,test_final,raw=NEEDS_CONTEXT|ext=NEEDS_CONTEXT,constructed_needs_context_chat | 2026-11-29
+M2D-TEST-52,document,test_final,raw=NEEDS_CONTEXT|ext=NEEDS_CONTEXT,constructed_needs_context_chat | 2026-11-29
+M2D-TEST-53,document,test_final,raw=NEEDS_CONTEXT|ext=NEEDS_CONTEXT,constructed_needs_context_chat | 2026-11-29
+M2D-TEST-54,document,test_final,raw=NEEDS_CONTEXT|ext=NEEDS_CONTEXT,constructed_needs_context_chat | 2026-11-29
+M2D-TEST-55,document,test_final,raw=NEEDS_CONTEXT|ext=NEEDS_CONTEXT,constructed_needs_context_email | 2026-11-29
+M2D-TEST-56,document,test_final,raw=NEEDS_CONTEXT|ext=NEEDS_CONTEXT,constructed_needs_context_chat | 2026-11-29
+M2D-TEST-57,document,test_final,raw=NEEDS_CONTEXT|ext=NEEDS_CONTEXT,constructed_needs_context_chat | 2026-11-29
+M2D-TEST-58,document,test_final,raw=NEEDS_CONTEXT|ext=NEEDS_CONTEXT,constructed_needs_context_chat | 2026-11-29
+M2D-TEST-59,document,test_final,raw=NEEDS_CONTEXT|ext=NEEDS_CONTEXT,constructed_needs_context_chat | 2026-11-29
+M2D-TEST-60,document,test_final,raw=NEEDS_CONTEXT|ext=NEEDS_CONTEXT,constructed_needs_context_chat | 2026-11-29

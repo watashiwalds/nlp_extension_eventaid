@@ -4,9 +4,9 @@
   "is_pilot": false,
   "sample_count": 60,
   "f1": {
-    "point_estimate": 0.8787878787878788,
-    "ci_95_lower": 0.7837544065804936,
-    "ci_95_upper": 0.9552238805970149
+    "point_estimate": 1.0,
+    "ci_95_lower": 1.0,
+    "ci_95_upper": 1.0
   },
   "recall": {
     "point_estimate": 1.0,

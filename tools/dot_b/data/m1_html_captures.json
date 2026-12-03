@@ -1,0 +1,42 @@
+{
+  "M1-D03": {
+    "fixture": "tools/dot_b/fixtures/m1_d03_exam_table.html",
+    "fixtureSha256": "bef72c66ae911a654e79f6eeea80992c36bb74cd7bee3ae1914d05f4cd27e556",
+    "url": "https://constructed.local/dot-b/m1-d03-exam-table",
+    "html": "<!DOCTYPE html>\n<html lang=\"vi\">\n<head><meta charset=\"utf-8\"><title>Lịch thi kết thúc học phần Kỳ 2026.1</title></head>\n<body>\n<main>\n  <h2>Lịch thi kết thúc học phần Kỳ 2026.1</h2>\n  <p>Sinh viên có mặt trước giờ thi 15 phút và mang theo thẻ sinh viên.</p>\n  <table>\n    <tr><th>Học phần</th><th>Ngày thi</th><th>Giờ thi</th><th>Phòng</th></tr>\n    <tr><td>Xử lý ngôn ngữ tự nhiên</td><td>18/12/2026</td><td>07:30</td><td>D3-201</td></tr>\n    <tr><td>Học máy nâng cao</td><td>21/12/2026</td><td>13:30</td><td>C1-305</td></tr>\n  </table>\n</main>\n</body>\n</html>\n",
+    "rootName": "main",
+    "usedFallback": false,
+    "extractionMethod": "readability",
+    "extensionText": "Lịch thi kết thúc học phần Kỳ 2026.1\n Sinh viên có mặt trước giờ thi 15 phút và mang theo thẻ sinh viên.\n \n Học phầnNgày thiGiờ thiPhòng\n Xử lý ngôn ngữ tự nhiên18/12/202607:30D3-201\n Học máy nâng cao21/12/202613:30C1-305"
+  },
+  "M1-D04": {
+    "fixture": "tools/dot_b/fixtures/m1_d04_header_list.html",
+    "fixtureSha256": "5b9bc3b9199e4079ec4eb7048670fa83072f104c8c69c27a2eb785e6eae3725b",
+    "url": "https://constructed.local/dot-b/m1-d04-header-list",
+    "html": "<!DOCTYPE html>\n<html lang=\"vi\">\n<head><meta charset=\"utf-8\"><title>Lịch bảo vệ đồ án tốt nghiệp</title></head>\n<body>\n<header><h1>LỊCH BẢO VỆ ĐỒ ÁN TỐT NGHIỆP NGÀY 10/12/2026</h1></header>\n<main>\n<p>Các nhóm sinh viên có mặt đúng khung giờ phân công tại phòng B1-204 để hội đồng kiểm tra máy và chạy thử demo trước khi trình bày:</p>\n<ul>\n<li>08:00 – Nhóm 01: Hệ thống gợi ý học tập</li>\n<li>09:30 – Nhóm 02: Trợ lý tóm tắt văn bản hành chính</li>\n</ul>\n</main>\n</body>\n</html>\n",
+    "rootName": "main",
+    "usedFallback": false,
+    "extractionMethod": "readability",
+    "extensionText": "Các nhóm sinh viên có mặt đúng khung giờ phân công tại phòng B1-204 để hội đồng kiểm tra máy và chạy thử demo trước khi trình bày:\n\n08:00 – Nhóm 01: Hệ thống gợi ý học tập\n09:30 – Nhóm 02: Trợ lý tóm tắt văn bản hành chính"
+  },
+  "M1S-D01": {
+    "fixture": "tools/dot_b/fixtures/m1s_d01_seminar_table.html",
+    "fixtureSha256": "db232888835d1b39dcf1e28c44d918b542dd0e28a2cddfc3c211a7d2a7ae2300",
+    "url": "https://constructed.local/dot-b/m1s-d01-seminar-table",
+    "html": "<!DOCTYPE html>\n<html lang=\"vi\">\n<head><meta charset=\"utf-8\"><title>Lịch seminar chuyên đề Khoa CNTT</title></head>\n<body>\n<main>\n  <h2>Lịch báo cáo chuyên đề Nghiên cứu khoa học sinh viên</h2>\n  <p>Các nhóm tham dự đầy đủ đúng giờ tại giảng đường Tạ Quang Bửu và gửi slide cho ban thư ký trước buổi báo cáo.</p>\n  <table>\n    <tr><th>Chuyên đề</th><th>Ngày báo cáo</th><th>Khung giờ</th><th>Địa điểm</th></tr>\n    <tr><td>Phân tích cảm xúc bình luận tiếng Việt</td><td>12/12/2026</td><td>09:00 - 10:30</td><td>B1-402</td></tr>\n    <tr><td>Tóm tắt văn bản đa nguồn</td><td>14/12/2026</td><td>14:00 - 15:30</td><td>B1-402</td></tr>\n  </table>\n</main>\n</body>\n</html>\n",
+    "rootName": "main",
+    "usedFallback": false,
+    "extractionMethod": "readability",
+    "extensionText": "Lịch báo cáo chuyên đề Nghiên cứu khoa học sinh viên\n Các nhóm tham dự đầy đủ đúng giờ tại giảng đường Tạ Quang Bửu và gửi slide cho ban thư ký trước buổi báo cáo.\n \n Chuyên đềNgày báo cáoKhung giờĐịa điểm\n Phân tích cảm xúc bình luận tiếng Việt12/12/202609:00 - 10:30B1-402\n Tóm tắt văn bản đa nguồn14/12/202614:00 - 15:30B1-402"
+  },
+  "M1S-D02": {
+    "fixture": "tools/dot_b/fixtures/m1s_d02_lost_credit_header.html",
+    "fixtureSha256": "47684bd1e30f2dbac2c883bc27f3976045ce039b9998bfddffbc6176fc33bea9",
+    "url": "https://constructed.local/dot-b/m1s-d02-lost-credit-header",
+    "html": "<!DOCTYPE html>\n<html lang=\"vi\">\n<head><meta charset=\"utf-8\"><title>Thông báo đăng ký học phần học kỳ II</title></head>\n<body>\n<header><h1>THÔNG BÁO MỞ CỔNG ĐĂNG KÝ TÍN CHỈ HỌC KỲ II NGÀY 15/01/2027</h1></header>\n<main>\n<p>Phân luồng khung giờ truy cập cổng hệ thống theo nhóm tài khoản sinh viên nhằm tránh nghẽn mạng:</p>\n<ul>\n<li>Nhóm A: 08:00 – 10:00</li>\n<li>Nhóm B: 14:00 – 16:00</li>\n</ul>\n<p>Mọi người chủ động kiểm tra kết nối mạng ổn định trước khi đăng nhập thao tác trên cổng.</p>\n</main>\n</body>\n</html>\n",
+    "rootName": "main",
+    "usedFallback": false,
+    "extractionMethod": "readability",
+    "extensionText": "Phân luồng khung giờ truy cập cổng hệ thống theo nhóm tài khoản sinh viên nhằm tránh nghẽn mạng:\n\nNhóm A: 08:00 – 10:00\nNhóm B: 14:00 – 16:00\n\nMọi người chủ động kiểm tra kết nối mạng ổn định trước khi đăng nhập thao tác trên cổng."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "method": "Lowercase + strip punctuation + collapse whitespace -> difflib.SequenceMatcher.ratio()",
+  "thresholds": {
+    "exact": ">= 0.99",
+    "near_duplicate": ">= 0.80"
+  },
+  "checked_against": {
+    "seed_train": 240,
+    "seed_validation": 80,
+    "seed_test_holdout": 80,
+    "web_eval_60": 60,
+    "cross_split_dev_vs_test_final": "70 dev x 140 test_final"
+  },
+  "results": {
+    "external_exact_duplicates": 0,
+    "external_near_duplicates_ge_080": 0,
+    "max_external_similarity": 0.6298,
+    "cross_split_exact_duplicates": 0,
+    "cross_split_near_duplicates_ge_080": 0,
+    "max_cross_split_similarity": 0.7059
+  },
+  "external_hits": [],
+  "cross_split_hits": []
+}

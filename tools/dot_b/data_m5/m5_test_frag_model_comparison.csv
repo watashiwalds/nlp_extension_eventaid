@@ -1,0 +1,7 @@
+﻿model_key,role,description,n_binary_decided,binary_precision_has,binary_recall_has,binary_f1_has,binary_accuracy,binary_macro_f1,TP,FP,TN,FN,nc_total,nc_pred_has,nc_pred_no,nc_forward_rate_pct,sens80_recall_forward,sens80_f1_forward,lat_mean_ms,lat_median_ms,lat_p95_ms,lat_total80_ms
+phobert_t020,official_baseline,"PhoBERT Schedule Gate (thresh=0.20, serving app.py)",66,0.5323,1.0,0.6947,0.5606,0.4555,33,29,4,0,14,12,2,85.71,0.9574,0.7438,60.6141,60.8123,75.5161,4849.418
+tfidf_nb,official_baseline,"TF-IDF + MultinomialNB (ngram=(1,2), sublinear_tf=True, MultinomialNB(alpha=0.5))",66,0.55,1.0,0.7097,0.5909,0.5087,33,27,6,0,14,12,2,85.71,0.9574,0.7563,1.229,1.1563,1.7078,98.4123
+tfidf_logreg,official_baseline,"TF-IDF + LogisticRegression (ngram=(1,2), LogisticRegression(C=2.0, class_weight=balanced))",66,0.5333,0.9697,0.6882,0.5606,0.4723,32,28,5,1,14,12,2,85.71,0.9362,0.7395,1.1518,1.1138,1.5803,92.2401
+tfidf_linearsvm,official_baseline,"TF-IDF + LinearSVM (ngram=(1, 1), LinearSVC(C=0.5, cw=balanced))",66,0.5636,0.9394,0.7045,0.6061,0.5568,31,24,9,2,14,11,3,78.57,0.8936,0.7434,1.1103,1.0783,1.5964,88.9369
+rule_vi_temporal,official_baseline,Baseline luật thời gian tiếng Việt (Guideline v1.1),66,0.8889,0.7273,0.8,0.8182,0.8167,24,3,30,9,14,6,8,42.86,0.6383,0.75,0.0501,0.0478,0.083,4.0325
+diag_hhmm_only,diagnostic_only,Chẩn đoán riêng: Luật HH:MM thuần cú pháp,66,0.5556,0.4545,0.5,0.5455,0.5417,15,12,21,18,14,7,7,50.0,0.4681,0.5432,0.0065,0.0059,0.0153,0.5506

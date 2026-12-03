@@ -11,6 +11,8 @@ presentation*
 *pptx*
 .idea/
 ml_hasevent_filter/handover_api_code/models
+results_phobert/models/
+EventAid_Models.zip
 
 # venv cho skill viết báo cáo
 .venv/

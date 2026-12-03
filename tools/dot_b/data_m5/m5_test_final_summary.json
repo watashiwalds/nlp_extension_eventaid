@@ -1,0 +1,694 @@
+{
+  "milestone": "M5",
+  "protocol_lock_verified": true,
+  "protocol_lock_sha256": "b23b8bb8fe8f4679930f4ab121ecd81ace3e5316cfcb0d7f04feb70b371e0c88",
+  "locked_config": {
+    "threshold": 0.2,
+    "skip_confidence": 0.85,
+    "min_sentences_to_skip": 3,
+    "window_chars": 4000,
+    "rounding_decimals": 4,
+    "document_models": [
+      "OFF_OFFLINE",
+      "B0",
+      "B1"
+    ],
+    "b1_scope": "ONLY re-evaluates documents where B0 decides SKIP",
+    "b2_enabled": false,
+    "threshold_sweep_enabled": false,
+    "primary_doc_input": "extension_text",
+    "secondary_capture_analysis_input": "raw_text",
+    "fragment_models": [
+      "phobert_t020",
+      "tfidf_nb",
+      "tfidf_logreg",
+      "tfidf_linearsvm",
+      "rule_vi_temporal",
+      "diag_hhmm_only (diagnostic_only)"
+    ],
+    "seed": 42,
+    "production_code_and_weights_frozen": true
+  },
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.14",
+    "device": "cpu",
+    "torch": "2.14.1+cpu",
+    "transformers": "5.20.2",
+    "sklearn": "1.9.1",
+    "pandas": "3.1.0"
+  },
+  "document_level_60": {
+    "extension_text": {
+      "OFF_OFFLINE": {
+        "n_docs": 60,
+        "forwarded_total": 60,
+        "skipped_total": 0,
+        "decision_breakdown": {
+          "not_run": 60
+        },
+        "pos_total": 29,
+        "pos_forwarded": 29,
+        "pos_missed_skipped": 0,
+        "pos_recall_forward": 1.0,
+        "neg_total": 19,
+        "neg_skipped": 0,
+        "neg_forwarded": 19,
+        "neg_skip_rate": 0.0,
+        "needs_context_total": 12,
+        "needs_context_forwarded": 12,
+        "needs_context_skipped": 0,
+        "needs_context_forward_rate": 1.0,
+        "llm_calls_total": 60,
+        "llm_calls_saved_vs_off": 0,
+        "total_scored_sentences": 584,
+        "total_windows": 60,
+        "filter_latency_mean_ms": 0.0,
+        "filter_latency_median_ms": 0.0,
+        "filter_latency_p95_ms": 0.0,
+        "filter_latency_total_ms": 0.0
+      },
+      "B0": {
+        "n_docs": 60,
+        "forwarded_total": 60,
+        "skipped_total": 0,
+        "decision_breakdown": {
+          "has_event": 59,
+          "uncertain": 1
+        },
+        "pos_total": 29,
+        "pos_forwarded": 29,
+        "pos_missed_skipped": 0,
+        "pos_recall_forward": 1.0,
+        "neg_total": 19,
+        "neg_skipped": 0,
+        "neg_forwarded": 19,
+        "neg_skip_rate": 0.0,
+        "needs_context_total": 12,
+        "needs_context_forwarded": 12,
+        "needs_context_skipped": 0,
+        "needs_context_forward_rate": 1.0,
+        "llm_calls_total": 60,
+        "llm_calls_saved_vs_off": 0,
+        "total_scored_sentences": 584,
+        "total_windows": 60,
+        "filter_latency_mean_ms": 570.1813,
+        "filter_latency_median_ms": 316.6723,
+        "filter_latency_p95_ms": 1868.988,
+        "filter_latency_total_ms": 34210.8761
+      },
+      "B1": {
+        "n_docs": 60,
+        "forwarded_total": 60,
+        "skipped_total": 0,
+        "decision_breakdown": {
+          "has_event": 59,
+          "uncertain": 1
+        },
+        "pos_total": 29,
+        "pos_forwarded": 29,
+        "pos_missed_skipped": 0,
+        "pos_recall_forward": 1.0,
+        "neg_total": 19,
+        "neg_skipped": 0,
+        "neg_forwarded": 19,
+        "neg_skip_rate": 0.0,
+        "needs_context_total": 12,
+        "needs_context_forwarded": 12,
+        "needs_context_skipped": 0,
+        "needs_context_forward_rate": 1.0,
+        "llm_calls_total": 60,
+        "llm_calls_saved_vs_off": 0,
+        "total_scored_sentences": 584,
+        "total_windows": 60,
+        "filter_latency_mean_ms": 570.1813,
+        "filter_latency_median_ms": 316.6723,
+        "filter_latency_p95_ms": 1868.988,
+        "filter_latency_total_ms": 34210.8761
+      }
+    },
+    "raw_text": {
+      "B0_RAW": {
+        "n_docs": 60,
+        "forwarded_total": 60,
+        "skipped_total": 0,
+        "decision_breakdown": {
+          "has_event": 59,
+          "uncertain": 1
+        },
+        "pos_total": 31,
+        "pos_forwarded": 31,
+        "pos_missed_skipped": 0,
+        "pos_recall_forward": 1.0,
+        "neg_total": 19,
+        "neg_skipped": 0,
+        "neg_forwarded": 19,
+        "neg_skip_rate": 0.0,
+        "needs_context_total": 10,
+        "needs_context_forwarded": 10,
+        "needs_context_skipped": 0,
+        "needs_context_forward_rate": 1.0,
+        "llm_calls_total": 60,
+        "llm_calls_saved_vs_off": 0,
+        "total_scored_sentences": 592,
+        "total_windows": 60,
+        "filter_latency_mean_ms": 574.5804,
+        "filter_latency_median_ms": 344.0421,
+        "filter_latency_p95_ms": 1868.988,
+        "filter_latency_total_ms": 34474.8251
+      },
+      "B1_RAW": {
+        "n_docs": 60,
+        "forwarded_total": 60,
+        "skipped_total": 0,
+        "decision_breakdown": {
+          "has_event": 59,
+          "uncertain": 1
+        },
+        "pos_total": 31,
+        "pos_forwarded": 31,
+        "pos_missed_skipped": 0,
+        "pos_recall_forward": 1.0,
+        "neg_total": 19,
+        "neg_skipped": 0,
+        "neg_forwarded": 19,
+        "neg_skip_rate": 0.0,
+        "needs_context_total": 10,
+        "needs_context_forwarded": 10,
+        "needs_context_skipped": 0,
+        "needs_context_forward_rate": 1.0,
+        "llm_calls_total": 60,
+        "llm_calls_saved_vs_off": 0,
+        "total_scored_sentences": 592,
+        "total_windows": 60,
+        "filter_latency_mean_ms": 574.5804,
+        "filter_latency_median_ms": 344.0421,
+        "filter_latency_p95_ms": 1868.988,
+        "filter_latency_total_ms": 34474.8251
+      }
+    },
+    "b1_vs_b0_comparison": {
+      "same_decisions_as_b0": true,
+      "b1_invoked_doc_ids": [],
+      "pos_rescued_by_b1": 0,
+      "nc_extra_forwarded_by_b1": 0,
+      "neg_extra_forwarded_by_b1": 0,
+      "b1_service_hour_checks_on_skipped_negatives": [],
+      "note": "Chưa quan sát được lợi ích bổ sung từ B1 trên test_final (B0 và B1 cho cùng quyết định trên 60/60 tài liệu)."
+    },
+    "raw_vs_ext_diff_count": 4
+  },
+  "fragment_level_80": {
+    "n_frags": 80,
+    "models": {
+      "phobert_t020": {
+        "description": "PhoBERT Schedule Gate (thresh=0.20, serving app.py)",
+        "role": "official_baseline",
+        "latency_stats": {
+          "mean_ms": 60.6141,
+          "median_ms": 60.8123,
+          "p95_ms": 75.5161,
+          "min_ms": 46.8457,
+          "max_ms": 78.5641,
+          "total_40_ms": 4849.418
+        },
+        "metrics": {
+          "n_total": 80,
+          "n_binary": 66,
+          "n_pos_binary": 33,
+          "n_neg_binary": 33,
+          "binary_accuracy": 0.5606,
+          "binary_precision_has": 0.5323,
+          "binary_recall_has": 1.0,
+          "binary_f1_has": 0.6947,
+          "binary_macro_f1": 0.4555,
+          "confusion_matrix_binary": {
+            "tn_trueNO_predNO": 4,
+            "fp_trueNO_predHAS": 29,
+            "fn_trueHAS_predNO": 0,
+            "tp_trueHAS_predHAS": 33
+          },
+          "needs_context": {
+            "n_needs_context": 14,
+            "pred_has_forwarded": 12,
+            "pred_no_dropped": 2,
+            "forward_rate_pct": 85.71,
+            "drop_rate_pct": 14.29
+          },
+          "matrix_3x2": {
+            "true_HAS": {
+              "pred_HAS": 33,
+              "pred_NO": 0
+            },
+            "true_NO": {
+              "pred_HAS": 29,
+              "pred_NO": 4
+            },
+            "true_NEEDS_CONTEXT": {
+              "pred_HAS": 12,
+              "pred_NO": 2
+            }
+          },
+          "sensitivity_forward_non_no_all": {
+            "n_should_forward": 47,
+            "precision": 0.6081,
+            "recall": 0.9574,
+            "f1": 0.7438
+          }
+        }
+      },
+      "tfidf_nb": {
+        "description": "TF-IDF + MultinomialNB (ngram=(1,2), sublinear_tf=True, MultinomialNB(alpha=0.5))",
+        "role": "official_baseline",
+        "latency_stats": {
+          "mean_ms": 1.229,
+          "median_ms": 1.1563,
+          "p95_ms": 1.7078,
+          "min_ms": 0.7459,
+          "max_ms": 2.0898,
+          "total_40_ms": 98.4123
+        },
+        "metrics": {
+          "n_total": 80,
+          "n_binary": 66,
+          "n_pos_binary": 33,
+          "n_neg_binary": 33,
+          "binary_accuracy": 0.5909,
+          "binary_precision_has": 0.55,
+          "binary_recall_has": 1.0,
+          "binary_f1_has": 0.7097,
+          "binary_macro_f1": 0.5087,
+          "confusion_matrix_binary": {
+            "tn_trueNO_predNO": 6,
+            "fp_trueNO_predHAS": 27,
+            "fn_trueHAS_predNO": 0,
+            "tp_trueHAS_predHAS": 33
+          },
+          "needs_context": {
+            "n_needs_context": 14,
+            "pred_has_forwarded": 12,
+            "pred_no_dropped": 2,
+            "forward_rate_pct": 85.71,
+            "drop_rate_pct": 14.29
+          },
+          "matrix_3x2": {
+            "true_HAS": {
+              "pred_HAS": 33,
+              "pred_NO": 0
+            },
+            "true_NO": {
+              "pred_HAS": 27,
+              "pred_NO": 6
+            },
+            "true_NEEDS_CONTEXT": {
+              "pred_HAS": 12,
+              "pred_NO": 2
+            }
+          },
+          "sensitivity_forward_non_no_all": {
+            "n_should_forward": 47,
+            "precision": 0.625,
+            "recall": 0.9574,
+            "f1": 0.7563
+          }
+        }
+      },
+      "tfidf_logreg": {
+        "description": "TF-IDF + LogisticRegression (ngram=(1,2), LogisticRegression(C=2.0, class_weight=balanced))",
+        "role": "official_baseline",
+        "latency_stats": {
+          "mean_ms": 1.1518,
+          "median_ms": 1.1138,
+          "p95_ms": 1.5803,
+          "min_ms": 0.7395,
+          "max_ms": 1.9373,
+          "total_40_ms": 92.2401
+        },
+        "metrics": {
+          "n_total": 80,
+          "n_binary": 66,
+          "n_pos_binary": 33,
+          "n_neg_binary": 33,
+          "binary_accuracy": 0.5606,
+          "binary_precision_has": 0.5333,
+          "binary_recall_has": 0.9697,
+          "binary_f1_has": 0.6882,
+          "binary_macro_f1": 0.4723,
+          "confusion_matrix_binary": {
+            "tn_trueNO_predNO": 5,
+            "fp_trueNO_predHAS": 28,
+            "fn_trueHAS_predNO": 1,
+            "tp_trueHAS_predHAS": 32
+          },
+          "needs_context": {
+            "n_needs_context": 14,
+            "pred_has_forwarded": 12,
+            "pred_no_dropped": 2,
+            "forward_rate_pct": 85.71,
+            "drop_rate_pct": 14.29
+          },
+          "matrix_3x2": {
+            "true_HAS": {
+              "pred_HAS": 32,
+              "pred_NO": 1
+            },
+            "true_NO": {
+              "pred_HAS": 28,
+              "pred_NO": 5
+            },
+            "true_NEEDS_CONTEXT": {
+              "pred_HAS": 12,
+              "pred_NO": 2
+            }
+          },
+          "sensitivity_forward_non_no_all": {
+            "n_should_forward": 47,
+            "precision": 0.6111,
+            "recall": 0.9362,
+            "f1": 0.7395
+          }
+        }
+      },
+      "tfidf_linearsvm": {
+        "description": "TF-IDF + LinearSVM (ngram=(1, 1), LinearSVC(C=0.5, cw=balanced))",
+        "role": "official_baseline",
+        "latency_stats": {
+          "mean_ms": 1.1103,
+          "median_ms": 1.0783,
+          "p95_ms": 1.5964,
+          "min_ms": 0.6728,
+          "max_ms": 1.7683,
+          "total_40_ms": 88.9369
+        },
+        "metrics": {
+          "n_total": 80,
+          "n_binary": 66,
+          "n_pos_binary": 33,
+          "n_neg_binary": 33,
+          "binary_accuracy": 0.6061,
+          "binary_precision_has": 0.5636,
+          "binary_recall_has": 0.9394,
+          "binary_f1_has": 0.7045,
+          "binary_macro_f1": 0.5568,
+          "confusion_matrix_binary": {
+            "tn_trueNO_predNO": 9,
+            "fp_trueNO_predHAS": 24,
+            "fn_trueHAS_predNO": 2,
+            "tp_trueHAS_predHAS": 31
+          },
+          "needs_context": {
+            "n_needs_context": 14,
+            "pred_has_forwarded": 11,
+            "pred_no_dropped": 3,
+            "forward_rate_pct": 78.57,
+            "drop_rate_pct": 21.43
+          },
+          "matrix_3x2": {
+            "true_HAS": {
+              "pred_HAS": 31,
+              "pred_NO": 2
+            },
+            "true_NO": {
+              "pred_HAS": 24,
+              "pred_NO": 9
+            },
+            "true_NEEDS_CONTEXT": {
+              "pred_HAS": 11,
+              "pred_NO": 3
+            }
+          },
+          "sensitivity_forward_non_no_all": {
+            "n_should_forward": 47,
+            "precision": 0.6364,
+            "recall": 0.8936,
+            "f1": 0.7434
+          }
+        }
+      },
+      "rule_vi_temporal": {
+        "description": "Baseline luật thời gian tiếng Việt (Guideline v1.1)",
+        "role": "official_baseline",
+        "latency_stats": {
+          "mean_ms": 0.0501,
+          "median_ms": 0.0478,
+          "p95_ms": 0.083,
+          "min_ms": 0.0092,
+          "max_ms": 0.0946,
+          "total_40_ms": 4.0325
+        },
+        "metrics": {
+          "n_total": 80,
+          "n_binary": 66,
+          "n_pos_binary": 33,
+          "n_neg_binary": 33,
+          "binary_accuracy": 0.8182,
+          "binary_precision_has": 0.8889,
+          "binary_recall_has": 0.7273,
+          "binary_f1_has": 0.8,
+          "binary_macro_f1": 0.8167,
+          "confusion_matrix_binary": {
+            "tn_trueNO_predNO": 30,
+            "fp_trueNO_predHAS": 3,
+            "fn_trueHAS_predNO": 9,
+            "tp_trueHAS_predHAS": 24
+          },
+          "needs_context": {
+            "n_needs_context": 14,
+            "pred_has_forwarded": 6,
+            "pred_no_dropped": 8,
+            "forward_rate_pct": 42.86,
+            "drop_rate_pct": 57.14
+          },
+          "matrix_3x2": {
+            "true_HAS": {
+              "pred_HAS": 24,
+              "pred_NO": 9
+            },
+            "true_NO": {
+              "pred_HAS": 3,
+              "pred_NO": 30
+            },
+            "true_NEEDS_CONTEXT": {
+              "pred_HAS": 6,
+              "pred_NO": 8
+            }
+          },
+          "sensitivity_forward_non_no_all": {
+            "n_should_forward": 47,
+            "precision": 0.9091,
+            "recall": 0.6383,
+            "f1": 0.75
+          }
+        }
+      },
+      "diag_hhmm_only": {
+        "description": "Chẩn đoán riêng: Luật HH:MM thuần cú pháp",
+        "role": "diagnostic_only",
+        "latency_stats": {
+          "mean_ms": 0.0065,
+          "median_ms": 0.0059,
+          "p95_ms": 0.0153,
+          "min_ms": 0.001,
+          "max_ms": 0.0265,
+          "total_40_ms": 0.5506
+        },
+        "metrics": {
+          "n_total": 80,
+          "n_binary": 66,
+          "n_pos_binary": 33,
+          "n_neg_binary": 33,
+          "binary_accuracy": 0.5455,
+          "binary_precision_has": 0.5556,
+          "binary_recall_has": 0.4545,
+          "binary_f1_has": 0.5,
+          "binary_macro_f1": 0.5417,
+          "confusion_matrix_binary": {
+            "tn_trueNO_predNO": 21,
+            "fp_trueNO_predHAS": 12,
+            "fn_trueHAS_predNO": 18,
+            "tp_trueHAS_predHAS": 15
+          },
+          "needs_context": {
+            "n_needs_context": 14,
+            "pred_has_forwarded": 7,
+            "pred_no_dropped": 7,
+            "forward_rate_pct": 50.0,
+            "drop_rate_pct": 50.0
+          },
+          "matrix_3x2": {
+            "true_HAS": {
+              "pred_HAS": 15,
+              "pred_NO": 18
+            },
+            "true_NO": {
+              "pred_HAS": 12,
+              "pred_NO": 21
+            },
+            "true_NEEDS_CONTEXT": {
+              "pred_HAS": 7,
+              "pred_NO": 7
+            }
+          },
+          "sensitivity_forward_non_no_all": {
+            "n_should_forward": 47,
+            "precision": 0.6471,
+            "recall": 0.4681,
+            "f1": 0.5432
+          }
+        }
+      }
+    },
+    "comparison_table": [
+      {
+        "model_key": "phobert_t020",
+        "role": "official_baseline",
+        "description": "PhoBERT Schedule Gate (thresh=0.20, serving app.py)",
+        "n_binary_decided": 66,
+        "binary_precision_has": 0.5323,
+        "binary_recall_has": 1.0,
+        "binary_f1_has": 0.6947,
+        "binary_accuracy": 0.5606,
+        "binary_macro_f1": 0.4555,
+        "TP": 33,
+        "FP": 29,
+        "TN": 4,
+        "FN": 0,
+        "nc_total": 14,
+        "nc_pred_has": 12,
+        "nc_pred_no": 2,
+        "nc_forward_rate_pct": 85.71,
+        "sens80_recall_forward": 0.9574,
+        "sens80_f1_forward": 0.7438,
+        "lat_mean_ms": 60.6141,
+        "lat_median_ms": 60.8123,
+        "lat_p95_ms": 75.5161,
+        "lat_total80_ms": 4849.418
+      },
+      {
+        "model_key": "tfidf_nb",
+        "role": "official_baseline",
+        "description": "TF-IDF + MultinomialNB (ngram=(1,2), sublinear_tf=True, MultinomialNB(alpha=0.5))",
+        "n_binary_decided": 66,
+        "binary_precision_has": 0.55,
+        "binary_recall_has": 1.0,
+        "binary_f1_has": 0.7097,
+        "binary_accuracy": 0.5909,
+        "binary_macro_f1": 0.5087,
+        "TP": 33,
+        "FP": 27,
+        "TN": 6,
+        "FN": 0,
+        "nc_total": 14,
+        "nc_pred_has": 12,
+        "nc_pred_no": 2,
+        "nc_forward_rate_pct": 85.71,
+        "sens80_recall_forward": 0.9574,
+        "sens80_f1_forward": 0.7563,
+        "lat_mean_ms": 1.229,
+        "lat_median_ms": 1.1563,
+        "lat_p95_ms": 1.7078,
+        "lat_total80_ms": 98.4123
+      },
+      {
+        "model_key": "tfidf_logreg",
+        "role": "official_baseline",
+        "description": "TF-IDF + LogisticRegression (ngram=(1,2), LogisticRegression(C=2.0, class_weight=balanced))",
+        "n_binary_decided": 66,
+        "binary_precision_has": 0.5333,
+        "binary_recall_has": 0.9697,
+        "binary_f1_has": 0.6882,
+        "binary_accuracy": 0.5606,
+        "binary_macro_f1": 0.4723,
+        "TP": 32,
+        "FP": 28,
+        "TN": 5,
+        "FN": 1,
+        "nc_total": 14,
+        "nc_pred_has": 12,
+        "nc_pred_no": 2,
+        "nc_forward_rate_pct": 85.71,
+        "sens80_recall_forward": 0.9362,
+        "sens80_f1_forward": 0.7395,
+        "lat_mean_ms": 1.1518,
+        "lat_median_ms": 1.1138,
+        "lat_p95_ms": 1.5803,
+        "lat_total80_ms": 92.2401
+      },
+      {
+        "model_key": "tfidf_linearsvm",
+        "role": "official_baseline",
+        "description": "TF-IDF + LinearSVM (ngram=(1, 1), LinearSVC(C=0.5, cw=balanced))",
+        "n_binary_decided": 66,
+        "binary_precision_has": 0.5636,
+        "binary_recall_has": 0.9394,
+        "binary_f1_has": 0.7045,
+        "binary_accuracy": 0.6061,
+        "binary_macro_f1": 0.5568,
+        "TP": 31,
+        "FP": 24,
+        "TN": 9,
+        "FN": 2,
+        "nc_total": 14,
+        "nc_pred_has": 11,
+        "nc_pred_no": 3,
+        "nc_forward_rate_pct": 78.57,
+        "sens80_recall_forward": 0.8936,
+        "sens80_f1_forward": 0.7434,
+        "lat_mean_ms": 1.1103,
+        "lat_median_ms": 1.0783,
+        "lat_p95_ms": 1.5964,
+        "lat_total80_ms": 88.9369
+      },
+      {
+        "model_key": "rule_vi_temporal",
+        "role": "official_baseline",
+        "description": "Baseline luật thời gian tiếng Việt (Guideline v1.1)",
+        "n_binary_decided": 66,
+        "binary_precision_has": 0.8889,
+        "binary_recall_has": 0.7273,
+        "binary_f1_has": 0.8,
+        "binary_accuracy": 0.8182,
+        "binary_macro_f1": 0.8167,
+        "TP": 24,
+        "FP": 3,
+        "TN": 30,
+        "FN": 9,
+        "nc_total": 14,
+        "nc_pred_has": 6,
+        "nc_pred_no": 8,
+        "nc_forward_rate_pct": 42.86,
+        "sens80_recall_forward": 0.6383,
+        "sens80_f1_forward": 0.75,
+        "lat_mean_ms": 0.0501,
+        "lat_median_ms": 0.0478,
+        "lat_p95_ms": 0.083,
+        "lat_total80_ms": 4.0325
+      },
+      {
+        "model_key": "diag_hhmm_only",
+        "role": "diagnostic_only",
+        "description": "Chẩn đoán riêng: Luật HH:MM thuần cú pháp",
+        "n_binary_decided": 66,
+        "binary_precision_has": 0.5556,
+        "binary_recall_has": 0.4545,
+        "binary_f1_has": 0.5,
+        "binary_accuracy": 0.5455,
+        "binary_macro_f1": 0.5417,
+        "TP": 15,
+        "FP": 12,
+        "TN": 21,
+        "FN": 18,
+        "nc_total": 14,
+        "nc_pred_has": 7,
+        "nc_pred_no": 7,
+        "nc_forward_rate_pct": 50.0,
+        "sens80_recall_forward": 0.4681,
+        "sens80_f1_forward": 0.5432,
+        "lat_mean_ms": 0.0065,
+        "lat_median_ms": 0.0059,
+        "lat_p95_ms": 0.0153,
+        "lat_total80_ms": 0.5506
+      }
+    ]
+  }
+}

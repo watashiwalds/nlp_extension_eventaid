@@ -1,0 +1,58 @@
+{
+  "locked_at": "2026-11-30T00:53:16.432469+07:00",
+  "status": "LOCKED_BEFORE_TEST_FINAL_OPEN",
+  "locked_config": {
+    "threshold": 0.2,
+    "skip_confidence": 0.85,
+    "min_sentences_to_skip": 3,
+    "window_chars": 4000,
+    "rounding_decimals": 4,
+    "document_models": [
+      "OFF_OFFLINE",
+      "B0",
+      "B1"
+    ],
+    "b1_scope": "ONLY re-evaluates documents where B0 decides SKIP",
+    "b2_enabled": false,
+    "threshold_sweep_enabled": false,
+    "primary_doc_input": "extension_text",
+    "secondary_capture_analysis_input": "raw_text",
+    "fragment_models": [
+      "phobert_t020",
+      "tfidf_nb",
+      "tfidf_logreg",
+      "tfidf_linearsvm",
+      "rule_vi_temporal",
+      "diag_hhmm_only (diagnostic_only)"
+    ],
+    "seed": 42,
+    "production_code_and_weights_frozen": true
+  },
+  "file_hashes": {
+    "EventAid_M2_QA.zip": "66b86e0e8db4d0fe7d125920fa7c67f20d89dec93a74dabd4d02428ec149f6bc",
+    "tools/dot_b/m2_qa_accepted/SHA256SUMS": "c8318b33dc2a12f755d7a03a73ef3c2d91f41801aa67dd9d70dec597a74257db",
+    "tools/dot_b/m2_qa_accepted/01_LABELING_GUIDELINE_v1.1.md": "5f6d0682458a485ca000dcd3437acc4b8b09fa88e8cca08075f03dcac5397949",
+    "tools/dot_b/m2_qa_accepted/data_m2/m2_fragments.csv": "0299f43418b6bd43124119abe62579e0e8717ca2f1d1ad3ca4c3b6715e1a6898",
+    "tools/dot_b/m2_qa_accepted/data_m2/m2_documents.csv": "65a4ca7ac49c5247bd78ae0f640149cee3ca3f90dc5b8557df8878661290b721",
+    "phobert_schedule_gate_dataset.xlsx": "50b895e2a23d17177b0d3ad0685d3604c6252f7aabd27bbced6cbdb2138efcc4",
+    "ml_hasevent_filter/handover_api_code/app.py": "e42fe427f3cf9442eca00d559762a71f932b61d40eefa53d9cea34c2e3731d1e",
+    "ml_hasevent_filter/handover_api_code/model_config.json": "d721904df53bfe15504be2ab8ca7196f00bd952bb775d03ab3ef15159bc3fa47",
+    "ml_hasevent_filter/handover_api_code/models/phobert_schedule_classifier_final/model.safetensors": "b3956c04e56b642416e92580099a09e22b864da81b7929fc3274f6d4bdf7d0c1",
+    "ml_hasevent_filter/handover_api_code/models/phobert_schedule_classifier_final/config.json": "155a12aa3e4add245adbaddd40946309835dc203d34f5268cf25e4d2e2c6df77",
+    "tools/dot_b/run_m3_dev_benchmark.py": "a5fb42f83de0f5ea594cef5bbf3c50ae264c446687501b40db19c3707ccce240",
+    "tools/dot_b/run_m4_dev_doc_eval.py": "1b2d5557ba5e65029169d089331431b44d7c0a123b155dd2458b71d7026a806f",
+    "tools/dot_b/test_b0_parity.py": "d03ad6490a740147125ceba18e980afc17b72b75fbb963920f481384b81c3315",
+    "tools/dot_b/run_m5_test_final_eval.py": "a752f5edea264f2fe41e847c0b117c7ba0908b0de0aae26131f0b82c7f61ca73"
+  },
+  "b1_rule_spec_sha256": "25aa09dd4aae3ed08faf277472349a6b02085fe2907d13df796e587be28026b8",
+  "b1_rule_patterns": {
+    "RE_B1_TIME_DATE": "(?:\\b\\d{1,2}\\s*(?::|h|giờ)\\s*(?:\\d{2})?\\b|\\b\\d{1,2}[/-]\\d{1,2}(?:[/-]\\d{2,4})?\\b|ngày\\s+\\d{1,2}|\\b(?:thứ\\s+(?:hai|ba|tư|năm|sáu|bảy|[2-7])|chủ\\s+nhật|hôm\\s+nay|ngày\\s+mai|chiều\\s+mai|sáng\\s+mai|hôm\\s+sau|tuần\\s+(?:này|tới|sau))\\b)",
+    "RE_B1_ACTION_EVENT": "(?:họp|phiên\\s+họp|lịch|hạn(?:\\s+cuối|\\s+chót)?|thời\\s+hạn|deadline|nộp|đăng\\s+ký|bảo\\s+vệ|thi\\b|kiểm\\s+tra|hội\\s+thảo|seminar|workshop|tập\\s+huấn|khai\\s+mạc|tổ\\s+chức|diễn\\s+ra|bắt\\s+đầu|thu\\s+học\\s+phí|dời|hoãn|chuyển\\s+sang|hủy|tạm\\s+ngưng|mở\\s+(?:cửa\\s+)?(?:phục\\s+vụ\\s+)?lại|mở\\s+cổng|mở\\s+khóa|hiến\\s+máu|trình\\s+bày)",
+    "RE_B1_RESCHEDULE": "(?:dời|hoãn|chuyển\\s+sang|tạm\\s+hủy|\\bhủy\\b|tạm\\s+ngưng|mở\\s+(?:cửa\\s+)?(?:phục\\s+vụ\\s+)?(?:trở\\s+)?lại|học\\s+bù)",
+    "RE_B1_SERVICE_RECURRING": "(?:mở\\s+cửa|phục\\s+vụ|làm\\s+việc|trực|tiếp\\s+nhận|hoạt\\s+động).{0,65}?(?:hàng\\s+ngày|hằng\\s+ngày|hàng\\s+tuần|hằng\\s+tuần|tiêu\\s+chuẩn|khung\\s+giờ|tất\\s+cả\\s+các\\s+ngày|giờ\\s+hành\\s+chính|ngoài\\s+giờ|\\bnghỉ\\b)",
+    "RE_B1_SPECIFIC_CHANGE": "(?:tạm\\s+ngưng|tạm\\s+đóng|mở\\s+(?:cửa\\s+)?(?:phục\\s+vụ\\s+)?(?:trở\\s+)?lại|điều\\s+chỉnh)",
+    "RE_B1_PAST": "(?:\\bđã\\s+(?:diễn\\s+ra|kết\\s+thúc|khép\\s+lại|tổ\\s+chức|hoàn\\s+thành|thu\\s+về|cập\\s+bến|đạt|công\\s+bố|được\\s+đổi\\s+tên)\\b|\\bvừa\\s+qua\\b|\\bkết\\s+thúc\\b.{0,30}\\bđã\\b|\\btham\\s+dự\\s+lễ\\s+tổng\\s+kết\\b)",
+    "RE_B1_FUTURE_OVERRIDE": "(?:\\bsẽ\\b|\\bdự\\s+kiến\\b|\\bdời\\b|\\bchuyển\\s+sang\\b|\\btạm\\s+ngưng\\b|\\bmở\\s+(?:cửa\\s+)?(?:phục\\s+vụ\\s+)?(?:trở\\s+)?lại\\b|\\bthu\\s+học\\s+phí\\b)",
+    "RE_B1_DOC_ISSUE": "(?:ban\\s+hành|quyết\\s+định\\s+số|thông\\s+báo\\s+số|quy\\s+chế\\s+này|\\bnội\\s+quy\\b)"
+  }
+}

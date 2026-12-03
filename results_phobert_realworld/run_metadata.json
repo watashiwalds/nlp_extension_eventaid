@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-11-26T15:00:53+0700",
+  "timestamp": "2026-12-03T19:24:04+0700",
   "environment": {
-    "OS": "Windows-11-10.0.26200-SP0",
+    "OS": "Windows-11-10.0.26300-SP0",
     "python": "3.13.14",
     "torch": "2.14.1+cpu",
     "transformers": "5.20.2",
@@ -9,8 +9,8 @@
     "random_seed": 42
   },
   "model": {
-    "checkpoint_path": "results_phobert/models/phobert_runs/checkpoint-30",
-    "weights_sha256": "b3956c04e56b642416e92580099a09e22b864da81b7929fc3274f6d4bdf7d0c1",
+    "checkpoint_path": "ml_hasevent_filter/handover_api_code/models/phobert_schedule_classifier_final",
+    "weights_sha256": "8086b8ba1c815e2d4eaca84b2dcf2aa203d2861638099a0e1375d9fb5b22f2f9",
     "base_model": "vinai/phobert-base-v2",
     "num_labels": 2,
     "id2label": {

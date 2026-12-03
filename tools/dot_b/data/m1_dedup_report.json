@@ -1,0 +1,249 @@
+{
+  "method": "Lowercase + strip punctuation + collapse whitespace -> difflib.SequenceMatcher.ratio()",
+  "thresholds": {
+    "exact_duplicate": ">= 0.99",
+    "near_duplicate": ">= 0.80"
+  },
+  "reference_corpora": {
+    "seed_400": 400,
+    "web_eval_60": 60
+  },
+  "summary": {
+    "total_checked": 23,
+    "exact_duplicates": 0,
+    "near_duplicates_ge_080": 0,
+    "max_external_similarity": 0.5818
+  },
+  "items": [
+    {
+      "item_id": "M1-F01",
+      "kind": "orig_frag",
+      "max_similarity_vs_seed_or_web": 0.4537,
+      "closest_external_source": "web_eval_60",
+      "max_similarity_vs_orig15": null,
+      "closest_orig_id": null,
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    },
+    {
+      "item_id": "M1-F02",
+      "kind": "orig_frag",
+      "max_similarity_vs_seed_or_web": 0.5035,
+      "closest_external_source": "seed_400",
+      "max_similarity_vs_orig15": null,
+      "closest_orig_id": null,
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    },
+    {
+      "item_id": "M1-F03",
+      "kind": "orig_frag",
+      "max_similarity_vs_seed_or_web": 0.5797,
+      "closest_external_source": "seed_400",
+      "max_similarity_vs_orig15": null,
+      "closest_orig_id": null,
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    },
+    {
+      "item_id": "M1-F04",
+      "kind": "orig_frag",
+      "max_similarity_vs_seed_or_web": 0.425,
+      "closest_external_source": "seed_400",
+      "max_similarity_vs_orig15": null,
+      "closest_orig_id": null,
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    },
+    {
+      "item_id": "M1-F05",
+      "kind": "orig_frag",
+      "max_similarity_vs_seed_or_web": 0.4058,
+      "closest_external_source": "seed_400",
+      "max_similarity_vs_orig15": null,
+      "closest_orig_id": null,
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    },
+    {
+      "item_id": "M1-F06",
+      "kind": "orig_frag",
+      "max_similarity_vs_seed_or_web": 0.5444,
+      "closest_external_source": "seed_400",
+      "max_similarity_vs_orig15": null,
+      "closest_orig_id": null,
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    },
+    {
+      "item_id": "M1-F07",
+      "kind": "orig_frag",
+      "max_similarity_vs_seed_or_web": 0.4252,
+      "closest_external_source": "seed_400",
+      "max_similarity_vs_orig15": null,
+      "closest_orig_id": null,
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    },
+    {
+      "item_id": "M1-F08",
+      "kind": "orig_frag",
+      "max_similarity_vs_seed_or_web": 0.5818,
+      "closest_external_source": "seed_400",
+      "max_similarity_vs_orig15": null,
+      "closest_orig_id": null,
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    },
+    {
+      "item_id": "M1-D01",
+      "kind": "orig_doc_raw",
+      "max_similarity_vs_seed_or_web": 0.3946,
+      "closest_external_source": "seed_400",
+      "max_similarity_vs_orig15": null,
+      "closest_orig_id": null,
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    },
+    {
+      "item_id": "M1-D02",
+      "kind": "orig_doc_raw",
+      "max_similarity_vs_seed_or_web": 0.3077,
+      "closest_external_source": "seed_400",
+      "max_similarity_vs_orig15": null,
+      "closest_orig_id": null,
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    },
+    {
+      "item_id": "M1-D03",
+      "kind": "orig_doc_raw",
+      "max_similarity_vs_seed_or_web": 0.3473,
+      "closest_external_source": "web_eval_60",
+      "max_similarity_vs_orig15": null,
+      "closest_orig_id": null,
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    },
+    {
+      "item_id": "M1-D04",
+      "kind": "orig_doc_raw",
+      "max_similarity_vs_seed_or_web": 0.3342,
+      "closest_external_source": "web_eval_60",
+      "max_similarity_vs_orig15": null,
+      "closest_orig_id": null,
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    },
+    {
+      "item_id": "M1-D05",
+      "kind": "orig_doc_raw",
+      "max_similarity_vs_seed_or_web": 0.2568,
+      "closest_external_source": "web_eval_60",
+      "max_similarity_vs_orig15": null,
+      "closest_orig_id": null,
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    },
+    {
+      "item_id": "M1-D06",
+      "kind": "orig_doc_raw",
+      "max_similarity_vs_seed_or_web": 0.2584,
+      "closest_external_source": "web_eval_60",
+      "max_similarity_vs_orig15": null,
+      "closest_orig_id": null,
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    },
+    {
+      "item_id": "M1-D07",
+      "kind": "orig_doc_raw",
+      "max_similarity_vs_seed_or_web": 0.3548,
+      "closest_external_source": "web_eval_60",
+      "max_similarity_vs_orig15": null,
+      "closest_orig_id": null,
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    },
+    {
+      "item_id": "M1S-F01",
+      "kind": "supp_frag",
+      "max_similarity_vs_seed_or_web": 0.4054,
+      "closest_external_source": "seed_400",
+      "max_similarity_vs_orig15": 0.3551,
+      "closest_orig_id": "M1-F04",
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    },
+    {
+      "item_id": "M1S-F02",
+      "kind": "supp_frag",
+      "max_similarity_vs_seed_or_web": 0.3077,
+      "closest_external_source": "seed_400",
+      "max_similarity_vs_orig15": 0.4186,
+      "closest_orig_id": "M1-F04",
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    },
+    {
+      "item_id": "M1S-F03",
+      "kind": "supp_frag",
+      "max_similarity_vs_seed_or_web": 0.5562,
+      "closest_external_source": "seed_400",
+      "max_similarity_vs_orig15": 0.4378,
+      "closest_orig_id": "M1-F08",
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    },
+    {
+      "item_id": "M1S-F04",
+      "kind": "supp_frag",
+      "max_similarity_vs_seed_or_web": 0.4769,
+      "closest_external_source": "seed_400",
+      "max_similarity_vs_orig15": 0.6387,
+      "closest_orig_id": "M1-F07",
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    },
+    {
+      "item_id": "M1S-F05",
+      "kind": "supp_frag",
+      "max_similarity_vs_seed_or_web": 0.4098,
+      "closest_external_source": "seed_400",
+      "max_similarity_vs_orig15": 0.4615,
+      "closest_orig_id": "M1-F05",
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    },
+    {
+      "item_id": "M1S-F06",
+      "kind": "supp_frag",
+      "max_similarity_vs_seed_or_web": 0.3459,
+      "closest_external_source": "seed_400",
+      "max_similarity_vs_orig15": 0.4124,
+      "closest_orig_id": "M1-F05",
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    },
+    {
+      "item_id": "M1S-D01",
+      "kind": "supp_doc_raw",
+      "max_similarity_vs_seed_or_web": 0.2871,
+      "closest_external_source": "web_eval_60",
+      "max_similarity_vs_orig15": 0.24,
+      "closest_orig_id": "M1-D07",
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    },
+    {
+      "item_id": "M1S-D02",
+      "kind": "supp_doc_raw",
+      "max_similarity_vs_seed_or_web": 0.2849,
+      "closest_external_source": "seed_400",
+      "max_similarity_vs_orig15": 0.2797,
+      "closest_orig_id": "M1-D07",
+      "exact_duplicate": false,
+      "near_duplicate_ge_080": false
+    }
+  ]
+}

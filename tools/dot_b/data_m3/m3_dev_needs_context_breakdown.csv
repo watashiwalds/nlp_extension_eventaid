@@ -1,0 +1,43 @@
+﻿model_key,role,fragment_id,qa_final_label,ref_label_provenance,has_hhmm_syntax,exact_input,pred,score_or_cue
+phobert_t020,official_baseline,M1-F03,,M1_GUIDELINE_V1_1_PROPOSAL,False,Hạn cuối vào chiều mai.,HAS_SCHEDULE_CONTENT,0.766
+phobert_t020,official_baseline,M1S-F02,NEEDS_CONTEXT,QA_OR_PO_ADJUDICATED_FINAL,True,Trước 20:00.,HAS_SCHEDULE_CONTENT,0.9169
+phobert_t020,official_baseline,M1S-F04,NEEDS_CONTEXT,QA_OR_PO_ADJUDICATED_FINAL,False,Xin phép dời sang chiều thứ Năm tuần tới nhé mọi người.,HAS_SCHEDULE_CONTENT,0.7032
+phobert_t020,official_baseline,M2F-DEV-23,,M2_PROVISIONAL_AI_PROPOSAL,False,Tuần sau mình xin phép dời sang buổi chiều nhé.,HAS_SCHEDULE_CONTENT,0.2954
+phobert_t020,official_baseline,M2F-DEV-24,,M2_PROVISIONAL_AI_PROPOSAL,False,Mọi người chú ý mốc sáng mai nhé.,HAS_SCHEDULE_CONTENT,0.2286
+phobert_t020,official_baseline,M2F-DEV-25,,M2_PROVISIONAL_AI_PROPOSAL,True,Khung 14:00 ngày kia.,HAS_SCHEDULE_CONTENT,0.9224
+phobert_t020,official_baseline,M2F-DEV-26,,M2_PROVISIONAL_AI_PROPOSAL,False,Nhờ ban hậu cần xác nhận lại khung giờ mới với các bạn nhé.,NO_SCHEDULE_CONTENT,0.1172
+tfidf_nb,official_baseline,M1-F03,,M1_GUIDELINE_V1_1_PROPOSAL,False,Hạn cuối vào chiều mai.,HAS_SCHEDULE_CONTENT,0.9869
+tfidf_nb,official_baseline,M1S-F02,NEEDS_CONTEXT,QA_OR_PO_ADJUDICATED_FINAL,True,Trước 20:00.,HAS_SCHEDULE_CONTENT,0.7262
+tfidf_nb,official_baseline,M1S-F04,NEEDS_CONTEXT,QA_OR_PO_ADJUDICATED_FINAL,False,Xin phép dời sang chiều thứ Năm tuần tới nhé mọi người.,HAS_SCHEDULE_CONTENT,0.9728
+tfidf_nb,official_baseline,M2F-DEV-23,,M2_PROVISIONAL_AI_PROPOSAL,False,Tuần sau mình xin phép dời sang buổi chiều nhé.,HAS_SCHEDULE_CONTENT,0.9704
+tfidf_nb,official_baseline,M2F-DEV-24,,M2_PROVISIONAL_AI_PROPOSAL,False,Mọi người chú ý mốc sáng mai nhé.,HAS_SCHEDULE_CONTENT,0.9375
+tfidf_nb,official_baseline,M2F-DEV-25,,M2_PROVISIONAL_AI_PROPOSAL,True,Khung 14:00 ngày kia.,HAS_SCHEDULE_CONTENT,0.9687
+tfidf_nb,official_baseline,M2F-DEV-26,,M2_PROVISIONAL_AI_PROPOSAL,False,Nhờ ban hậu cần xác nhận lại khung giờ mới với các bạn nhé.,NO_SCHEDULE_CONTENT,0.0169
+tfidf_logreg,official_baseline,M1-F03,,M1_GUIDELINE_V1_1_PROPOSAL,False,Hạn cuối vào chiều mai.,HAS_SCHEDULE_CONTENT,0.7561
+tfidf_logreg,official_baseline,M1S-F02,NEEDS_CONTEXT,QA_OR_PO_ADJUDICATED_FINAL,True,Trước 20:00.,HAS_SCHEDULE_CONTENT,0.5994
+tfidf_logreg,official_baseline,M1S-F04,NEEDS_CONTEXT,QA_OR_PO_ADJUDICATED_FINAL,False,Xin phép dời sang chiều thứ Năm tuần tới nhé mọi người.,HAS_SCHEDULE_CONTENT,0.7294
+tfidf_logreg,official_baseline,M2F-DEV-23,,M2_PROVISIONAL_AI_PROPOSAL,False,Tuần sau mình xin phép dời sang buổi chiều nhé.,HAS_SCHEDULE_CONTENT,0.7089
+tfidf_logreg,official_baseline,M2F-DEV-24,,M2_PROVISIONAL_AI_PROPOSAL,False,Mọi người chú ý mốc sáng mai nhé.,HAS_SCHEDULE_CONTENT,0.6722
+tfidf_logreg,official_baseline,M2F-DEV-25,,M2_PROVISIONAL_AI_PROPOSAL,True,Khung 14:00 ngày kia.,HAS_SCHEDULE_CONTENT,0.7695
+tfidf_logreg,official_baseline,M2F-DEV-26,,M2_PROVISIONAL_AI_PROPOSAL,False,Nhờ ban hậu cần xác nhận lại khung giờ mới với các bạn nhé.,NO_SCHEDULE_CONTENT,0.1939
+tfidf_linearsvm,official_baseline,M1-F03,,M1_GUIDELINE_V1_1_PROPOSAL,False,Hạn cuối vào chiều mai.,HAS_SCHEDULE_CONTENT,0.522
+tfidf_linearsvm,official_baseline,M1S-F02,NEEDS_CONTEXT,QA_OR_PO_ADJUDICATED_FINAL,True,Trước 20:00.,HAS_SCHEDULE_CONTENT,0.2605
+tfidf_linearsvm,official_baseline,M1S-F04,NEEDS_CONTEXT,QA_OR_PO_ADJUDICATED_FINAL,False,Xin phép dời sang chiều thứ Năm tuần tới nhé mọi người.,HAS_SCHEDULE_CONTENT,0.463
+tfidf_linearsvm,official_baseline,M2F-DEV-23,,M2_PROVISIONAL_AI_PROPOSAL,False,Tuần sau mình xin phép dời sang buổi chiều nhé.,HAS_SCHEDULE_CONTENT,0.3236
+tfidf_linearsvm,official_baseline,M2F-DEV-24,,M2_PROVISIONAL_AI_PROPOSAL,False,Mọi người chú ý mốc sáng mai nhé.,HAS_SCHEDULE_CONTENT,0.3534
+tfidf_linearsvm,official_baseline,M2F-DEV-25,,M2_PROVISIONAL_AI_PROPOSAL,True,Khung 14:00 ngày kia.,HAS_SCHEDULE_CONTENT,0.6225
+tfidf_linearsvm,official_baseline,M2F-DEV-26,,M2_PROVISIONAL_AI_PROPOSAL,False,Nhờ ban hậu cần xác nhận lại khung giờ mới với các bạn nhé.,NO_SCHEDULE_CONTENT,-0.7664
+rule_vi_temporal,official_baseline,M1-F03,,M1_GUIDELINE_V1_1_PROPOSAL,False,Hạn cuối vào chiều mai.,HAS_SCHEDULE_CONTENT,rel+action
+rule_vi_temporal,official_baseline,M1S-F02,NEEDS_CONTEXT,QA_OR_PO_ADJUDICATED_FINAL,True,Trước 20:00.,NO_SCHEDULE_CONTENT,no_action
+rule_vi_temporal,official_baseline,M1S-F04,NEEDS_CONTEXT,QA_OR_PO_ADJUDICATED_FINAL,False,Xin phép dời sang chiều thứ Năm tuần tới nhé mọi người.,HAS_SCHEDULE_CONTENT,rel+action
+rule_vi_temporal,official_baseline,M2F-DEV-23,,M2_PROVISIONAL_AI_PROPOSAL,False,Tuần sau mình xin phép dời sang buổi chiều nhé.,HAS_SCHEDULE_CONTENT,rel+action
+rule_vi_temporal,official_baseline,M2F-DEV-24,,M2_PROVISIONAL_AI_PROPOSAL,False,Mọi người chú ý mốc sáng mai nhé.,NO_SCHEDULE_CONTENT,no_action
+rule_vi_temporal,official_baseline,M2F-DEV-25,,M2_PROVISIONAL_AI_PROPOSAL,True,Khung 14:00 ngày kia.,NO_SCHEDULE_CONTENT,no_action
+rule_vi_temporal,official_baseline,M2F-DEV-26,,M2_PROVISIONAL_AI_PROPOSAL,False,Nhờ ban hậu cần xác nhận lại khung giờ mới với các bạn nhé.,NO_SCHEDULE_CONTENT,no_temporal
+diag_hhmm_only,diagnostic_only,M1-F03,,M1_GUIDELINE_V1_1_PROPOSAL,False,Hạn cuối vào chiều mai.,NO_SCHEDULE_CONTENT,0.0
+diag_hhmm_only,diagnostic_only,M1S-F02,NEEDS_CONTEXT,QA_OR_PO_ADJUDICATED_FINAL,True,Trước 20:00.,HAS_SCHEDULE_CONTENT,1.0
+diag_hhmm_only,diagnostic_only,M1S-F04,NEEDS_CONTEXT,QA_OR_PO_ADJUDICATED_FINAL,False,Xin phép dời sang chiều thứ Năm tuần tới nhé mọi người.,NO_SCHEDULE_CONTENT,0.0
+diag_hhmm_only,diagnostic_only,M2F-DEV-23,,M2_PROVISIONAL_AI_PROPOSAL,False,Tuần sau mình xin phép dời sang buổi chiều nhé.,NO_SCHEDULE_CONTENT,0.0
+diag_hhmm_only,diagnostic_only,M2F-DEV-24,,M2_PROVISIONAL_AI_PROPOSAL,False,Mọi người chú ý mốc sáng mai nhé.,NO_SCHEDULE_CONTENT,0.0
+diag_hhmm_only,diagnostic_only,M2F-DEV-25,,M2_PROVISIONAL_AI_PROPOSAL,True,Khung 14:00 ngày kia.,HAS_SCHEDULE_CONTENT,1.0
+diag_hhmm_only,diagnostic_only,M2F-DEV-26,,M2_PROVISIONAL_AI_PROPOSAL,False,Nhờ ban hậu cần xác nhận lại khung giờ mới với các bạn nhé.,NO_SCHEDULE_CONTENT,0.0

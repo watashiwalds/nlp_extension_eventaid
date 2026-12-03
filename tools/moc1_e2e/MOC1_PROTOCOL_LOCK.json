@@ -1,0 +1,81 @@
+{
+  "protocol_id": "EVENTAID_MOC1_THREE_PIPELINES_E2E_LOCK_v1",
+  "locked_at": "2026-11-30T07:44:19.384Z",
+  "status": "LOCKED_BEFORE_CONFIRMATION_RUN",
+  "git_head_commit": "8674e52370b792a017b6bb681a66db828a3e6cd4",
+  "pipelines": {
+    "C0": {
+      "description": "Văn bản -> Llama trực tiếp (không qua bộ lọc)",
+      "llama_pipeline": "extension/src/core/extraction/pipeline.ts (extractEvents)",
+      "prompt_version": "v5",
+      "chunk_chars": 5000,
+      "max_chunks": 4,
+      "max_tokens": 1200,
+      "temperature": 0.1,
+      "retry_rule": "1 retry with RETRY_SUFFIX on JSON/Zod schema parse failure; network/HTTP error recorded as RUNTIME_ERROR"
+    },
+    "C1": {
+      "description": "Văn bản -> PhoBERT Schedule Gate (B0) -> Llama nếu bộ lọc chuyển tiếp",
+      "checkpoint": "ml_hasevent_filter/handover_api_code/models/phobert_schedule_classifier_final/model.safetensors",
+      "sentence_threshold": 0.2,
+      "skip_confidence": 0.85,
+      "min_scored_sentences": 3,
+      "window_chars": 4000,
+      "effective_chars_budget": 20000,
+      "b1_rescue_enabled": false,
+      "fail_open_rule": "Empty text, /health failure, HTTP/timeout/schema error, missing/invalid scored_sentences, scored_sentences < 3, or min_neg_confidence < 0.85 -> uncertain -> FORWARD"
+    },
+    "C2": {
+      "description": "Văn bản -> TF-IDF + Naive Bayes (C2-Rec Guarded từ hồ sơ C-A) -> Llama nếu bộ lọc chuyển tiếp",
+      "artifact": "scratch/dot_c/c2_naive_bayes_model.joblib",
+      "vectorizer_classifier": "TfidfVectorizer(ngram_range=(1,2), sublinear_tf=True) + MultinomialNB(alpha=0.5) on pyvi.ViTokenizer + lam_sach_van_ban (240 train rows, seed=42)",
+      "sentence_threshold": 0.3,
+      "skip_confidence": 0.7,
+      "min_scored_sentences": 2,
+      "window_chars": 4000,
+      "effective_chars_budget": 20000,
+      "b1_rescue_enabled": true,
+      "fail_open_rule": "Empty windows, /health failure, HTTP/timeout error, outer/window scoring exception, invalid scored relation, scored_sentences < 2, min_neg_confidence < 0.70, or cross-line schedule signal rescued by b1_cross_line_rescue_check -> uncertain -> FORWARD"
+    }
+  },
+  "event_matching_rules": {
+    "pairing": "1-to-1 greedy matching in gold event order without reuse",
+    "content": "Normalized title exact match OR token Jaccard >= 0.50 OR all required_keyword_groups present in normalized(title + summary)",
+    "date_time": "Exact YYYY-MM-DD; <= 15 minutes tolerance for explicit HH:mm; strict verification of missing_in_source (date, time, year, exact_time) rejecting invented dates/hours",
+    "change_type": "new | reschedule | cancel — cancel requires explicit closure/suspension/cancellation cue; reschedule must match new target timestamp",
+    "skipped_doc_rule": "If filter decides SKIP, output event list is [] (0 Llama calls); all gold events in that document are recorded as fn_filter",
+    "runtime_error_rule": "Runtime/HTTP/schema failure after retry is recorded as RUNTIME_ERROR separately from OK_NO_EVENTS"
+  },
+  "pipeline_selection_criteria": {
+    "gate_1_safety": "0 events lost by filter compared to C0 (fn_filter == 0 on C0-recoverable events), 100% HAS forwarded (10/10), 100% NEEDS_CONTEXT forwarded (4/4), and Recall(Ck) >= Recall(C0)",
+    "gate_2_utility": "At least >= 15% reduction in real Llama calls vs C0 (>= 4/24 docs skipped cleanly, consistent with C-A >= 9/60 M5 threshold) AND non-degraded end-to-end Median/P95 latency",
+    "gate_3_decision": "Among candidates passing Gates 1 & 2, pick higher call reduction / higher event F1 / lower P95 latency & simpler runtime; if neither C1 nor C2 passes both Gates 1 & 2, select C0 (Direct Llama)"
+  },
+  "locked_file_hashes": {
+    "tools/moc1_e2e/data/moc1_confirmation_24_locked.json": "e552c78fff27e9d006da79b8ac90c0ae4c40e4dfb9845de719834344a2369813",
+    "tools/moc1_e2e/data/moc1_confirmation_24_docs.csv": "fdb637aad7c998276cfe66706dbda28402c25ddb7c5bc5ff965562bc983cfbb7",
+    "tools/moc1_e2e/data/moc1_dedup_audit.json": "174731ff76fbfbd79034eb06171afd0e66be207e345a73decddd92d6bd5502ea",
+    "tools/moc1_e2e/moc1_scorer.mjs": "f588d68eb61ac45a7ee96c3f3e81d7faa998b8d8505a0468bb9f15d60ef4f77d",
+    "tools/moc1_e2e/c2_nb_server.py": "865707cdf068ffa04ae3e72846fc41733afab734e9aa740dd74dbcf53b21ef7f",
+    "extension/src/core/extraction/pipeline.ts": "ed00599d422c02e13962dc10d1115f228ccff2c5e19cc9e341f84c0ffa718767",
+    "extension/src/core/extraction/prompt.ts": "dcf92a8de2fc7df73733a47cb8d53613e517581e240cdc4731d2f8b2b31577f5",
+    "extension/src/core/extraction/normalize.ts": "abe4dac7a55f0b9a638e9e11106fe95003e3357821cf9c7cd03dc9db6ec5da8c",
+    "extension/src/core/extraction/vague-time.ts": "b608229fd90f355fd442768fa52fa3285083ac6d123d060c4c324eac67e33d8b",
+    "extension/src/core/extraction/schema.ts": "3d33d4228dfa57b896973821ae2d1103be60fa93d5bcc6b741b35a4a46aca377",
+    "extension/src/core/extraction/chunk.ts": "d6b5ec283305bafdf210ad59948a34f667f51673a9b69ae036485046efff7240",
+    "extension/src/core/extraction/dedup.ts": "7a91bf95cf53e1723471075f36e1ac800b7a7828783f7ce6e07812027a62dd93",
+    "extension/src/core/extraction/prefilter.ts": "bfd9927964f68128ee8eddd7c97b534fa55fe0843f801947828a6c61dc9a4825",
+    "extension/src/platform/inference/llama-cpp.ts": "f97f1ff719c8b2b7e0babf9c4ee6c9f137e4a56bae4a06973b7667563a66146d",
+    "extension/src/platform/inference/phobert-filter.ts": "2c579f8a3729a357b8ec6e9e2aa3f252444e3a38a0ca9ea9b7101b939f213070",
+    "extension/src/shared/contracts.ts": "9f5e6f9253437d4ebcdec1a62c85512223f2e8648d433ef116f084e04c80b435",
+    "ml_hasevent_filter/handover_api_code/app.py": "e42fe427f3cf9442eca00d559762a71f932b61d40eefa53d9cea34c2e3731d1e",
+    "ml_hasevent_filter/handover_api_code/model_config.json": "d721904df53bfe15504be2ab8ca7196f00bd952bb775d03ab3ef15159bc3fa47",
+    "ml_hasevent_filter/handover_api_code/models/phobert_schedule_classifier_final/model.safetensors": "b3956c04e56b642416e92580099a09e22b864da81b7929fc3274f6d4bdf7d0c1",
+    "tools/dot_c/c2_decision_core.py": "8220d24bb9fbbe7a80c5f3e0c41fca00f61e750c6862274be6d5a0651c65299d",
+    "scratch/dot_c/c2_naive_bayes_model.joblib": "a90040073782955a0c486b8cadccb48d8e9d22d14466f32ecbf50b5467c83295",
+    "scratch/dot_c/c2_naive_bayes_manifest.json": "c57e38f76f5889c2f8eecca27574c47870686ab2a1eb6ece1336983c44f4017f",
+    "tools/dot_b/M5_PROTOCOL_LOCK.json": "b23b8bb8fe8f4679930f4ab121ecd81ace3e5316cfcb0d7f04feb70b371e0c88",
+    "tools/dot_b/data_m5/m5_test_doc_predictions_by_id.csv": "f2d5d8128f218b66db970358116d58bc8830075140c7f6111e6f260c8e10f22f",
+    "scratch/dot_c/m5_c_a_predictions_by_id.csv": "4959c7015fddc5d54f14698eeb8ddaef9e83a599c2f3aed3ecccdfba33f37352"
+  }
+}

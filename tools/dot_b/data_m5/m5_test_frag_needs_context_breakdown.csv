@@ -1,0 +1,85 @@
+﻿model_key,role,fragment_id,final_label,has_hhmm_syntax,exact_input,pred,score_or_cue
+phobert_t020,official_baseline,M2F-TEST-32,NEEDS_CONTEXT,True,Cập nhật bản thiết kế giao diện lên kho lưu trữ dự án trước 21:00.,HAS_SCHEDULE_CONTENT,0.9011
+phobert_t020,official_baseline,M2F-TEST-68,NEEDS_CONTEXT,False,Mình xin phép dời sang sáng thứ Sáu nhé.,HAS_SCHEDULE_CONTENT,0.5518
+phobert_t020,official_baseline,M2F-TEST-69,NEEDS_CONTEXT,True,Khung giờ là từ 15:00 đến 16:30 chiều mai.,HAS_SCHEDULE_CONTENT,0.9262
+phobert_t020,official_baseline,M2F-TEST-70,NEEDS_CONTEXT,False,Tạm hoãn lại sang tuần tới nhé các bạn.,NO_SCHEDULE_CONTENT,0.1983
+phobert_t020,official_baseline,M2F-TEST-71,NEEDS_CONTEXT,False,Đừng quên hạn cuối vào ngày mai.,NO_SCHEDULE_CONTENT,0.1593
+phobert_t020,official_baseline,M2F-TEST-72,NEEDS_CONTEXT,True,Mai gửi trước 11:00.,HAS_SCHEDULE_CONTENT,0.9205
+phobert_t020,official_baseline,M2F-TEST-73,NEEDS_CONTEXT,False,Hạn chốt vào thứ Năm tuần tới.,HAS_SCHEDULE_CONTENT,0.7577
+phobert_t020,official_baseline,M2F-TEST-74,NEEDS_CONTEXT,True,Phải xong trước 18:00 để trưởng nhóm tổng hợp gửi thầy.,HAS_SCHEDULE_CONTENT,0.8802
+phobert_t020,official_baseline,M2F-TEST-75,NEEDS_CONTEXT,False,Tổ chức vào sáng 11/12/2026.,HAS_SCHEDULE_CONTENT,0.9099
+phobert_t020,official_baseline,M2F-TEST-76,NEEDS_CONTEXT,True,...tiếp tục diễn ra vào sáng thứ Tư từ 08:30 đến 11:00.,HAS_SCHEDULE_CONTENT,0.9251
+phobert_t020,official_baseline,M2F-TEST-77,NEEDS_CONTEXT,False,Chuyển từ phòng 204 sang phòng 306 và lùi lại 30 phút so với lịch ban đầu nhé mọi người.,HAS_SCHEDULE_CONTENT,0.2113
+phobert_t020,official_baseline,M2F-TEST-78,NEEDS_CONTEXT,False,Hôm 20/12 hay 21/12 phù hợp hơn nhỉ?,HAS_SCHEDULE_CONTENT,0.7798
+phobert_t020,official_baseline,M2F-TEST-79,NEEDS_CONTEXT,True,"Chiều thứ Ba tới có thay đổi nhỏ, trước 14:00 mình sẽ gửi chi tiết lên kênh thông báo.",HAS_SCHEDULE_CONTENT,0.9058
+phobert_t020,official_baseline,M2F-TEST-80,NEEDS_CONTEXT,True,Từ 13:30 đến 15:00.,HAS_SCHEDULE_CONTENT,0.9187
+tfidf_nb,official_baseline,M2F-TEST-32,NEEDS_CONTEXT,True,Cập nhật bản thiết kế giao diện lên kho lưu trữ dự án trước 21:00.,NO_SCHEDULE_CONTENT,0.0286
+tfidf_nb,official_baseline,M2F-TEST-68,NEEDS_CONTEXT,False,Mình xin phép dời sang sáng thứ Sáu nhé.,HAS_SCHEDULE_CONTENT,0.9642
+tfidf_nb,official_baseline,M2F-TEST-69,NEEDS_CONTEXT,True,Khung giờ là từ 15:00 đến 16:30 chiều mai.,HAS_SCHEDULE_CONTENT,0.9946
+tfidf_nb,official_baseline,M2F-TEST-70,NEEDS_CONTEXT,False,Tạm hoãn lại sang tuần tới nhé các bạn.,HAS_SCHEDULE_CONTENT,0.722
+tfidf_nb,official_baseline,M2F-TEST-71,NEEDS_CONTEXT,False,Đừng quên hạn cuối vào ngày mai.,HAS_SCHEDULE_CONTENT,0.9579
+tfidf_nb,official_baseline,M2F-TEST-72,NEEDS_CONTEXT,True,Mai gửi trước 11:00.,HAS_SCHEDULE_CONTENT,0.943
+tfidf_nb,official_baseline,M2F-TEST-73,NEEDS_CONTEXT,False,Hạn chốt vào thứ Năm tuần tới.,HAS_SCHEDULE_CONTENT,0.9579
+tfidf_nb,official_baseline,M2F-TEST-74,NEEDS_CONTEXT,True,Phải xong trước 18:00 để trưởng nhóm tổng hợp gửi thầy.,NO_SCHEDULE_CONTENT,0.1489
+tfidf_nb,official_baseline,M2F-TEST-75,NEEDS_CONTEXT,False,Tổ chức vào sáng 11/12/2026.,HAS_SCHEDULE_CONTENT,0.9842
+tfidf_nb,official_baseline,M2F-TEST-76,NEEDS_CONTEXT,True,...tiếp tục diễn ra vào sáng thứ Tư từ 08:30 đến 11:00.,HAS_SCHEDULE_CONTENT,0.9978
+tfidf_nb,official_baseline,M2F-TEST-77,NEEDS_CONTEXT,False,Chuyển từ phòng 204 sang phòng 306 và lùi lại 30 phút so với lịch ban đầu nhé mọi người.,HAS_SCHEDULE_CONTENT,0.8062
+tfidf_nb,official_baseline,M2F-TEST-78,NEEDS_CONTEXT,False,Hôm 20/12 hay 21/12 phù hợp hơn nhỉ?,HAS_SCHEDULE_CONTENT,0.921
+tfidf_nb,official_baseline,M2F-TEST-79,NEEDS_CONTEXT,True,"Chiều thứ Ba tới có thay đổi nhỏ, trước 14:00 mình sẽ gửi chi tiết lên kênh thông báo.",HAS_SCHEDULE_CONTENT,0.9834
+tfidf_nb,official_baseline,M2F-TEST-80,NEEDS_CONTEXT,True,Từ 13:30 đến 15:00.,HAS_SCHEDULE_CONTENT,0.9847
+tfidf_logreg,official_baseline,M2F-TEST-32,NEEDS_CONTEXT,True,Cập nhật bản thiết kế giao diện lên kho lưu trữ dự án trước 21:00.,NO_SCHEDULE_CONTENT,0.3061
+tfidf_logreg,official_baseline,M2F-TEST-68,NEEDS_CONTEXT,False,Mình xin phép dời sang sáng thứ Sáu nhé.,HAS_SCHEDULE_CONTENT,0.7024
+tfidf_logreg,official_baseline,M2F-TEST-69,NEEDS_CONTEXT,True,Khung giờ là từ 15:00 đến 16:30 chiều mai.,HAS_SCHEDULE_CONTENT,0.8276
+tfidf_logreg,official_baseline,M2F-TEST-70,NEEDS_CONTEXT,False,Tạm hoãn lại sang tuần tới nhé các bạn.,HAS_SCHEDULE_CONTENT,0.5291
+tfidf_logreg,official_baseline,M2F-TEST-71,NEEDS_CONTEXT,False,Đừng quên hạn cuối vào ngày mai.,HAS_SCHEDULE_CONTENT,0.6978
+tfidf_logreg,official_baseline,M2F-TEST-72,NEEDS_CONTEXT,True,Mai gửi trước 11:00.,HAS_SCHEDULE_CONTENT,0.7023
+tfidf_logreg,official_baseline,M2F-TEST-73,NEEDS_CONTEXT,False,Hạn chốt vào thứ Năm tuần tới.,HAS_SCHEDULE_CONTENT,0.6999
+tfidf_logreg,official_baseline,M2F-TEST-74,NEEDS_CONTEXT,True,Phải xong trước 18:00 để trưởng nhóm tổng hợp gửi thầy.,NO_SCHEDULE_CONTENT,0.3473
+tfidf_logreg,official_baseline,M2F-TEST-75,NEEDS_CONTEXT,False,Tổ chức vào sáng 11/12/2026.,HAS_SCHEDULE_CONTENT,0.7668
+tfidf_logreg,official_baseline,M2F-TEST-76,NEEDS_CONTEXT,True,...tiếp tục diễn ra vào sáng thứ Tư từ 08:30 đến 11:00.,HAS_SCHEDULE_CONTENT,0.861
+tfidf_logreg,official_baseline,M2F-TEST-77,NEEDS_CONTEXT,False,Chuyển từ phòng 204 sang phòng 306 và lùi lại 30 phút so với lịch ban đầu nhé mọi người.,HAS_SCHEDULE_CONTENT,0.6458
+tfidf_logreg,official_baseline,M2F-TEST-78,NEEDS_CONTEXT,False,Hôm 20/12 hay 21/12 phù hợp hơn nhỉ?,HAS_SCHEDULE_CONTENT,0.6911
+tfidf_logreg,official_baseline,M2F-TEST-79,NEEDS_CONTEXT,True,"Chiều thứ Ba tới có thay đổi nhỏ, trước 14:00 mình sẽ gửi chi tiết lên kênh thông báo.",HAS_SCHEDULE_CONTENT,0.7572
+tfidf_logreg,official_baseline,M2F-TEST-80,NEEDS_CONTEXT,True,Từ 13:30 đến 15:00.,HAS_SCHEDULE_CONTENT,0.7637
+tfidf_linearsvm,official_baseline,M2F-TEST-32,NEEDS_CONTEXT,True,Cập nhật bản thiết kế giao diện lên kho lưu trữ dự án trước 21:00.,NO_SCHEDULE_CONTENT,-0.3111
+tfidf_linearsvm,official_baseline,M2F-TEST-68,NEEDS_CONTEXT,False,Mình xin phép dời sang sáng thứ Sáu nhé.,HAS_SCHEDULE_CONTENT,0.4115
+tfidf_linearsvm,official_baseline,M2F-TEST-69,NEEDS_CONTEXT,True,Khung giờ là từ 15:00 đến 16:30 chiều mai.,HAS_SCHEDULE_CONTENT,0.9082
+tfidf_linearsvm,official_baseline,M2F-TEST-70,NEEDS_CONTEXT,False,Tạm hoãn lại sang tuần tới nhé các bạn.,NO_SCHEDULE_CONTENT,-0.1537
+tfidf_linearsvm,official_baseline,M2F-TEST-71,NEEDS_CONTEXT,False,Đừng quên hạn cuối vào ngày mai.,HAS_SCHEDULE_CONTENT,0.3684
+tfidf_linearsvm,official_baseline,M2F-TEST-72,NEEDS_CONTEXT,True,Mai gửi trước 11:00.,HAS_SCHEDULE_CONTENT,0.5138
+tfidf_linearsvm,official_baseline,M2F-TEST-73,NEEDS_CONTEXT,False,Hạn chốt vào thứ Năm tuần tới.,HAS_SCHEDULE_CONTENT,0.3478
+tfidf_linearsvm,official_baseline,M2F-TEST-74,NEEDS_CONTEXT,True,Phải xong trước 18:00 để trưởng nhóm tổng hợp gửi thầy.,NO_SCHEDULE_CONTENT,-0.1997
+tfidf_linearsvm,official_baseline,M2F-TEST-75,NEEDS_CONTEXT,False,Tổ chức vào sáng 11/12/2026.,HAS_SCHEDULE_CONTENT,0.5538
+tfidf_linearsvm,official_baseline,M2F-TEST-76,NEEDS_CONTEXT,True,...tiếp tục diễn ra vào sáng thứ Tư từ 08:30 đến 11:00.,HAS_SCHEDULE_CONTENT,0.9072
+tfidf_linearsvm,official_baseline,M2F-TEST-77,NEEDS_CONTEXT,False,Chuyển từ phòng 204 sang phòng 306 và lùi lại 30 phút so với lịch ban đầu nhé mọi người.,HAS_SCHEDULE_CONTENT,0.2849
+tfidf_linearsvm,official_baseline,M2F-TEST-78,NEEDS_CONTEXT,False,Hôm 20/12 hay 21/12 phù hợp hơn nhỉ?,HAS_SCHEDULE_CONTENT,0.3265
+tfidf_linearsvm,official_baseline,M2F-TEST-79,NEEDS_CONTEXT,True,"Chiều thứ Ba tới có thay đổi nhỏ, trước 14:00 mình sẽ gửi chi tiết lên kênh thông báo.",HAS_SCHEDULE_CONTENT,0.5775
+tfidf_linearsvm,official_baseline,M2F-TEST-80,NEEDS_CONTEXT,True,Từ 13:30 đến 15:00.,HAS_SCHEDULE_CONTENT,0.6988
+rule_vi_temporal,official_baseline,M2F-TEST-32,NEEDS_CONTEXT,True,Cập nhật bản thiết kế giao diện lên kho lưu trữ dự án trước 21:00.,NO_SCHEDULE_CONTENT,no_action
+rule_vi_temporal,official_baseline,M2F-TEST-68,NEEDS_CONTEXT,False,Mình xin phép dời sang sáng thứ Sáu nhé.,HAS_SCHEDULE_CONTENT,rel+action
+rule_vi_temporal,official_baseline,M2F-TEST-69,NEEDS_CONTEXT,True,Khung giờ là từ 15:00 đến 16:30 chiều mai.,NO_SCHEDULE_CONTENT,no_action
+rule_vi_temporal,official_baseline,M2F-TEST-70,NEEDS_CONTEXT,False,Tạm hoãn lại sang tuần tới nhé các bạn.,HAS_SCHEDULE_CONTENT,rel+action
+rule_vi_temporal,official_baseline,M2F-TEST-71,NEEDS_CONTEXT,False,Đừng quên hạn cuối vào ngày mai.,HAS_SCHEDULE_CONTENT,rel+action
+rule_vi_temporal,official_baseline,M2F-TEST-72,NEEDS_CONTEXT,True,Mai gửi trước 11:00.,NO_SCHEDULE_CONTENT,no_action
+rule_vi_temporal,official_baseline,M2F-TEST-73,NEEDS_CONTEXT,False,Hạn chốt vào thứ Năm tuần tới.,HAS_SCHEDULE_CONTENT,rel+action
+rule_vi_temporal,official_baseline,M2F-TEST-74,NEEDS_CONTEXT,True,Phải xong trước 18:00 để trưởng nhóm tổng hợp gửi thầy.,NO_SCHEDULE_CONTENT,no_action
+rule_vi_temporal,official_baseline,M2F-TEST-75,NEEDS_CONTEXT,False,Tổ chức vào sáng 11/12/2026.,HAS_SCHEDULE_CONTENT,date+action
+rule_vi_temporal,official_baseline,M2F-TEST-76,NEEDS_CONTEXT,True,...tiếp tục diễn ra vào sáng thứ Tư từ 08:30 đến 11:00.,HAS_SCHEDULE_CONTENT,time+rel+action
+rule_vi_temporal,official_baseline,M2F-TEST-77,NEEDS_CONTEXT,False,Chuyển từ phòng 204 sang phòng 306 và lùi lại 30 phút so với lịch ban đầu nhé mọi người.,NO_SCHEDULE_CONTENT,no_temporal
+rule_vi_temporal,official_baseline,M2F-TEST-78,NEEDS_CONTEXT,False,Hôm 20/12 hay 21/12 phù hợp hơn nhỉ?,NO_SCHEDULE_CONTENT,no_action
+rule_vi_temporal,official_baseline,M2F-TEST-79,NEEDS_CONTEXT,True,"Chiều thứ Ba tới có thay đổi nhỏ, trước 14:00 mình sẽ gửi chi tiết lên kênh thông báo.",NO_SCHEDULE_CONTENT,no_action
+rule_vi_temporal,official_baseline,M2F-TEST-80,NEEDS_CONTEXT,True,Từ 13:30 đến 15:00.,NO_SCHEDULE_CONTENT,no_action
+diag_hhmm_only,diagnostic_only,M2F-TEST-32,NEEDS_CONTEXT,True,Cập nhật bản thiết kế giao diện lên kho lưu trữ dự án trước 21:00.,HAS_SCHEDULE_CONTENT,1.0
+diag_hhmm_only,diagnostic_only,M2F-TEST-68,NEEDS_CONTEXT,False,Mình xin phép dời sang sáng thứ Sáu nhé.,NO_SCHEDULE_CONTENT,0.0
+diag_hhmm_only,diagnostic_only,M2F-TEST-69,NEEDS_CONTEXT,True,Khung giờ là từ 15:00 đến 16:30 chiều mai.,HAS_SCHEDULE_CONTENT,1.0
+diag_hhmm_only,diagnostic_only,M2F-TEST-70,NEEDS_CONTEXT,False,Tạm hoãn lại sang tuần tới nhé các bạn.,NO_SCHEDULE_CONTENT,0.0
+diag_hhmm_only,diagnostic_only,M2F-TEST-71,NEEDS_CONTEXT,False,Đừng quên hạn cuối vào ngày mai.,NO_SCHEDULE_CONTENT,0.0
+diag_hhmm_only,diagnostic_only,M2F-TEST-72,NEEDS_CONTEXT,True,Mai gửi trước 11:00.,HAS_SCHEDULE_CONTENT,1.0
+diag_hhmm_only,diagnostic_only,M2F-TEST-73,NEEDS_CONTEXT,False,Hạn chốt vào thứ Năm tuần tới.,NO_SCHEDULE_CONTENT,0.0
+diag_hhmm_only,diagnostic_only,M2F-TEST-74,NEEDS_CONTEXT,True,Phải xong trước 18:00 để trưởng nhóm tổng hợp gửi thầy.,HAS_SCHEDULE_CONTENT,1.0
+diag_hhmm_only,diagnostic_only,M2F-TEST-75,NEEDS_CONTEXT,False,Tổ chức vào sáng 11/12/2026.,NO_SCHEDULE_CONTENT,0.0
+diag_hhmm_only,diagnostic_only,M2F-TEST-76,NEEDS_CONTEXT,True,...tiếp tục diễn ra vào sáng thứ Tư từ 08:30 đến 11:00.,HAS_SCHEDULE_CONTENT,1.0
+diag_hhmm_only,diagnostic_only,M2F-TEST-77,NEEDS_CONTEXT,False,Chuyển từ phòng 204 sang phòng 306 và lùi lại 30 phút so với lịch ban đầu nhé mọi người.,NO_SCHEDULE_CONTENT,0.0
+diag_hhmm_only,diagnostic_only,M2F-TEST-78,NEEDS_CONTEXT,False,Hôm 20/12 hay 21/12 phù hợp hơn nhỉ?,NO_SCHEDULE_CONTENT,0.0
+diag_hhmm_only,diagnostic_only,M2F-TEST-79,NEEDS_CONTEXT,True,"Chiều thứ Ba tới có thay đổi nhỏ, trước 14:00 mình sẽ gửi chi tiết lên kênh thông báo.",HAS_SCHEDULE_CONTENT,1.0
+diag_hhmm_only,diagnostic_only,M2F-TEST-80,NEEDS_CONTEXT,True,Từ 13:30 đến 15:00.,HAS_SCHEDULE_CONTENT,1.0

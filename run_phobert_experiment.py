@@ -66,12 +66,15 @@ env_info = {
 for k, v in env_info.items():
     print(f"  {k:18}: {v}")
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ml_hasevent_filter", "handover_api_code"))
+from text_normalize import chuan_hoa_thoi_gian_viet_nam  # noqa: E402
+
 print("\n" + "=" * 80)
 print("2. LOADING AND VERIFYING DATASET")
 print("=" * 80)
-excel_path = "phobert_schedule_gate_dataset.xlsx"
-df_raw = pd.read_excel(excel_path, sheet_name="Dataset")
-print(f"File loaded: {excel_path}, Total rows: {len(df_raw)}")
+dataset_path = "schedule_filter_dataset.csv"
+df_raw = pd.read_csv(dataset_path, encoding="utf-8-sig")
+print(f"File loaded: {dataset_path}, Total rows: {len(df_raw)}")
 
 # Check required columns
 cot_bat_buoc = {
@@ -79,7 +82,7 @@ cot_bat_buoc = {
     "task_label", "task_class", "case_type", "annotation_rationale",
     "source_type", "split", "annotation_status"
 }
-assert cot_bat_buoc.issubset(set(df_raw.columns)), "Missing required columns in Excel!"
+assert cot_bat_buoc.issubset(set(df_raw.columns)), "Missing required columns in CSV!"
 
 # Normalize columns
 df = df_raw.rename(columns={
@@ -90,9 +93,9 @@ df = df_raw.rename(columns={
     "annotation_rationale": "annotation_note"
 }).copy()
 
-assert len(df) == 400, f"Expected 400 rows, got {len(df)}"
-assert int((df["label"] == 1).sum()) == 200, "Expected 200 positive samples"
-assert int((df["label"] == 0).sum()) == 200, "Expected 200 negative samples"
+assert len(df) == 480, f"Expected 480 rows, got {len(df)}"
+assert int((df["label"] == 1).sum()) == 240, "Expected 240 positive samples"
+assert int((df["label"] == 0).sum()) == 240, "Expected 240 negative samples"
 
 print("Class distribution (schedule_label):")
 print(df["label"].value_counts().rename({1: "HAS_SCHEDULE_CONTENT (1)", 0: "NO_SCHEDULE_CONTENT (0)"}))
@@ -100,7 +103,7 @@ print(df["label"].value_counts().rename({1: "HAS_SCHEDULE_CONTENT (1)", 0: "NO_S
 print("\nSplit distribution:")
 split_counts = df["split"].value_counts()
 print(split_counts)
-assert split_counts.get("train", 0) == 240
+assert split_counts.get("train", 0) == 320
 assert split_counts.get("validation", 0) == 80
 assert split_counts.get("test_holdout", 0) == 80
 
@@ -121,7 +124,8 @@ print("=" * 80)
 def lam_sach_van_ban(cau):
     cau = str(cau).strip()
     cau = re.sub(r"\s+", " ", cau)
-    return re.sub(r"\s+([,.!?;:])", r"\1", cau)
+    cau = re.sub(r"\s+([,.!?;:])", r"\1", cau)
+    return chuan_hoa_thoi_gian_viet_nam(cau)
 
 df["text_clean"] = df["sentence"].apply(lam_sach_van_ban)
 df["text_tokenized"] = df["text_clean"].apply(ViTokenizer.tokenize)
@@ -502,7 +506,36 @@ final_summary = {
     "phobert_false_negatives": fn_phobert[["sample_id", "sentence", "case_type", "prob_schedule", "annotation_note"]].to_dict(orient="records")
 }
 with open(os.path.join(out_dir, "experiment_summary.json"), "w", encoding="utf-8") as f:
-    json.dump(final_summary, f, ensure_ascii=False, indent=2)
+    json.dump(
+        final_summary,
+        f,
+        ensure_ascii=False,
+        indent=2,
+        default=lambda o: int(o)
+        if isinstance(o, np.integer)
+        else float(o)
+        if isinstance(o, np.floating)
+        else o.tolist()
+        if isinstance(o, np.ndarray)
+        else str(o),
+    )
+
+# Export updated PhoBERT model & config for FastAPI (port 8081)
+export_dir = os.path.join("ml_hasevent_filter", "handover_api_code", "models", "phobert_schedule_classifier_final")
+os.makedirs(export_dir, exist_ok=True)
+trainer.save_model(export_dir)
+tokenizer_phobert.save_pretrained(export_dir)
+cfg_file = os.path.join("ml_hasevent_filter", "handover_api_code", "model_config.json")
+if os.path.exists(cfg_file):
+    with open(cfg_file, "r", encoding="utf-8") as f:
+        api_cfg = json.load(f)
+else:
+    api_cfg = {}
+api_cfg["task_threshold"] = float(best_threshold)
+with open(cfg_file, "w", encoding="utf-8") as f:
+    json.dump(api_cfg, f, ensure_ascii=False, indent=2)
+
+print(f"Exported PhoBERT checkpoint to {export_dir} (threshold={best_threshold:.2f})")
 
 print("\n" + "=" * 80)
 print("EXPERIMENT COMPLETE! Summary saved to results_phobert/")

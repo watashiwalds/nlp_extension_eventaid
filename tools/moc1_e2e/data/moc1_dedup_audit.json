@@ -1,0 +1,224 @@
+{
+  "prior_items_checked": 571,
+  "prior_urls_checked": 45,
+  "all_passed_zero_overlap": true,
+  "max_4gram_jaccard_observed": 0.1053,
+  "per_doc": [
+    {
+      "doc_id": "V01",
+      "source_origin": "tools/moc1_e2e/fixtures/v01_internship_windows.html",
+      "char_count": 699,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0.027,
+      "nearest_prior_item": "M2_FRAG_dev:M2F-DEV-03"
+    },
+    {
+      "doc_id": "V02",
+      "source_origin": "tools/moc1_e2e/fixtures/v02_health_insurance_notice.html",
+      "char_count": 933,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0.0212,
+      "nearest_prior_item": "M2_DOC_test_final:M2D-TEST-32"
+    },
+    {
+      "doc_id": "V03",
+      "source_origin": "tools/moc1_e2e/fixtures/v03_final_oral_table.html",
+      "char_count": 624,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0.0316,
+      "nearest_prior_item": "M2_DOC_dev:M1-D03"
+    },
+    {
+      "doc_id": "V04",
+      "source_origin": "tools/moc1_e2e/fixtures/v04_symposium_header_list.html",
+      "char_count": 501,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0.0078,
+      "nearest_prior_item": "M2_FRAG_test_final:M2F-TEST-08"
+    },
+    {
+      "doc_id": "V05",
+      "source_origin": "constructed://moc1/v05-scattered-capstone-review",
+      "char_count": 603,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0.0201,
+      "nearest_prior_item": "M2_FRAG_test_final:M2F-TEST-26"
+    },
+    {
+      "doc_id": "V06",
+      "source_origin": "constructed://moc1/v06-reschedule-seminar",
+      "char_count": 340,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0.0283,
+      "nearest_prior_item": "M2_FRAG_dev:M1S-F06"
+    },
+    {
+      "doc_id": "V07",
+      "source_origin": "constructed://moc1/v07-missing-year-and-vague-time",
+      "char_count": 315,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0.0104,
+      "nearest_prior_item": "M2_DOC_test_final:M2D-TEST-18"
+    },
+    {
+      "doc_id": "V08",
+      "source_origin": "constructed://moc1/v08-deadline-hour-missing-date",
+      "char_count": 288,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0,
+      "nearest_prior_item": "null:null"
+    },
+    {
+      "doc_id": "V09",
+      "source_origin": "constructed://moc1/v09-dated-closure-and-reopening",
+      "char_count": 306,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0.1053,
+      "nearest_prior_item": "M2_FRAG_dev:M1S-F06"
+    },
+    {
+      "doc_id": "V10",
+      "source_origin": "constructed://moc1/v10-multichunk-capstone-schedule",
+      "char_count": 5440,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0.0034,
+      "nearest_prior_item": "M2_FRAG_test_final:M2F-TEST-21"
+    },
+    {
+      "doc_id": "V11",
+      "source_origin": "constructed://moc1/v11-negative-recurring-office-hours",
+      "char_count": 459,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0.037,
+      "nearest_prior_item": "M2_FRAG_dev:M1S-F05"
+    },
+    {
+      "doc_id": "V12",
+      "source_origin": "constructed://moc1/v12-negative-wifi-guide-with-sla-hours",
+      "char_count": 523,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0.0139,
+      "nearest_prior_item": "M2_FRAG_dev:M1S-F05"
+    },
+    {
+      "doc_id": "V13",
+      "source_origin": "constructed://moc1/v13-negative-past-conference-recap-with-hhmm",
+      "char_count": 469,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0.0157,
+      "nearest_prior_item": "M2_DOC_dev:M1-D06"
+    },
+    {
+      "doc_id": "V14",
+      "source_origin": "constructed://moc1/v14-negative-lab-regulation-with-hhmm",
+      "char_count": 543,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0.0284,
+      "nearest_prior_item": "M2_FRAG_dev:M2F-DEV-14"
+    },
+    {
+      "doc_id": "V15",
+      "source_origin": "constructed://moc1/v15-negative-unscheduled-team-tasks",
+      "char_count": 451,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0.0081,
+      "nearest_prior_item": "M2_DOC_dev:M2D-DEV-17"
+    },
+    {
+      "doc_id": "V16",
+      "source_origin": "constructed://moc1/v16-negative-gpa-scholarship-criteria",
+      "char_count": 495,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0.0216,
+      "nearest_prior_item": "TS_FIXTURE:H19"
+    },
+    {
+      "doc_id": "V17",
+      "source_origin": "constructed://moc1/v17-negative-nlp-technical-overview",
+      "char_count": 607,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0.0118,
+      "nearest_prior_item": "M2_DOC_dev:M1-D03"
+    },
+    {
+      "doc_id": "V18",
+      "source_origin": "constructed://moc1/v18-negative-award-announcement",
+      "char_count": 560,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0.02,
+      "nearest_prior_item": "M2_FRAG_test_final:M2F-TEST-59"
+    },
+    {
+      "doc_id": "V19",
+      "source_origin": "constructed://moc1/v19-negative-shuttle-and-canteen-hours",
+      "char_count": 420,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0.0177,
+      "nearest_prior_item": "M2_FRAG_test_final:M2F-TEST-65"
+    },
+    {
+      "doc_id": "V20",
+      "source_origin": "constructed://moc1/v20-negative-multichunk-writing-manual",
+      "char_count": 5312,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0.0016,
+      "nearest_prior_item": "TS_FIXTURE:N15"
+    },
+    {
+      "doc_id": "V21",
+      "source_origin": "constructed://moc1/v21-nc-reschedule-missing-event",
+      "char_count": 225,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0.0185,
+      "nearest_prior_item": "M2_FRAG_test_final:M2F-TEST-68"
+    },
+    {
+      "doc_id": "V22",
+      "source_origin": "constructed://moc1/v22-nc-time-only-missing-event-and-date",
+      "char_count": 194,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0,
+      "nearest_prior_item": "null:null"
+    },
+    {
+      "doc_id": "V23",
+      "source_origin": "constructed://moc1/v23-nc-slots-missing-header-date-and-event",
+      "char_count": 271,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0.0067,
+      "nearest_prior_item": "TS_FIXTURE:H01"
+    },
+    {
+      "doc_id": "V24",
+      "source_origin": "constructed://moc1/v24-nc-relative-shift-no-anchor",
+      "char_count": 185,
+      "url_conflict": false,
+      "exact_text_match": false,
+      "max_4gram_jaccard": 0,
+      "nearest_prior_item": "null:null"
+    }
+  ]
+}

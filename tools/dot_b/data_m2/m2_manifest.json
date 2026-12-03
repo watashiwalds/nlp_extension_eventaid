@@ -1,0 +1,84 @@
+{
+  "milestone": "M2",
+  "generated_at": "2026-11-29T23:42:26.943735+07:00",
+  "guideline_version": "v1.1",
+  "test_final_lock_status": "PENDING_INDEPENDENT_HUMAN_REVIEW (chưa đủ lượt rà độc lập của con người; không gọi AI proposal là gold đã rà độc lập)",
+  "counts": {
+    "fragments_total": 120,
+    "fragments_dev": 40,
+    "fragments_test_final": 80,
+    "documents_total": 90,
+    "documents_dev": 30,
+    "documents_test_final": 60,
+    "blind_test_doc_inputs": 64,
+    "runs_rows_at_m2": 0
+  },
+  "proposed_distribution_for_balance_verification": {
+    "fragments_overall": {
+      "HAS_SCHEDULE_CONTENT": 50,
+      "NO_SCHEDULE_CONTENT": 50,
+      "NEEDS_CONTEXT": 20
+    },
+    "fragments_dev": {
+      "HAS_SCHEDULE_CONTENT": 17,
+      "NO_SCHEDULE_CONTENT": 16,
+      "NEEDS_CONTEXT": 7
+    },
+    "fragments_test_final": {
+      "HAS_SCHEDULE_CONTENT": 33,
+      "NO_SCHEDULE_CONTENT": 34,
+      "NEEDS_CONTEXT": 13
+    },
+    "fragments_has_without_hhmm": 27,
+    "fragments_no_with_hhmm": 19,
+    "documents_overall_ext": {
+      "HAS_SCHEDULE_CONTENT": 45,
+      "NO_SCHEDULE_CONTENT": 30,
+      "NEEDS_CONTEXT": 15
+    },
+    "documents_dev_ext": {
+      "HAS_SCHEDULE_CONTENT": 15,
+      "NO_SCHEDULE_CONTENT": 10,
+      "NEEDS_CONTEXT": 5
+    },
+    "documents_test_final_ext": {
+      "HAS_SCHEDULE_CONTENT": 30,
+      "NO_SCHEDULE_CONTENT": 20,
+      "NEEDS_CONTEXT": 10
+    }
+  },
+  "source_provenance": {
+    "real_public_fragments_count": 79,
+    "real_public_fragments_pct": 65.8,
+    "real_public_documents_count": 55,
+    "real_public_documents_pct": 61.1,
+    "combined_real_pct": 63.8,
+    "dev_real_urls_count": 18,
+    "test_final_real_urls_count": 32,
+    "url_overlap_dev_vs_test": 0
+  },
+  "group_split_isolation": {
+    "dev_groups": 40,
+    "test_final_groups": 66,
+    "group_overlap": 0
+  },
+  "dedup_summary": {
+    "external_exact_duplicates": 0,
+    "external_near_duplicates_ge_080": 0,
+    "max_external_similarity": 0.6298,
+    "cross_split_exact_duplicates": 0,
+    "cross_split_near_duplicates_ge_080": 0,
+    "max_cross_split_similarity": 0.7059
+  },
+  "checksums": {
+    "tools/dot_b/LABELING_GUIDELINE_v1.md": "5f6d0682458a485ca000dcd3437acc4b8b09fa88e8cca08075f03dcac5397949",
+    "tools/dot_b/data_m2/m2_fragments.csv": "36d32e078a40a41b1b886baadb4bb27caea5f80d830f17ceda53b0ad403d4a91",
+    "tools/dot_b/data_m2/m2_documents.csv": "f1126a49d7406bd0e20712342989233062162264523bd8a7b2a654581d2cde86",
+    "tools/dot_b/data_m2/m2_runs.csv": "60a3ca97601534d21c9855a767a603e890babe6bf4c90c896a9a2701cee21132",
+    "tools/dot_b/data_m2/m2_dedup_report.json": "14dc11f24e41a0659983c3e4bdc4a581b5e761b3dc17f49c7dc3c9e51940b8d5",
+    "tools/dot_b/data_m2/m2_ai_proposals_INTERNAL_ONLY.csv": "9d4db330a858451a473022d1fffc4df09720ab6abccaf2dddb03078f2fbbf1e4",
+    "tools/dot_b/data_m2/m2_blind_test_doc_key_INTERNAL_ONLY.csv": "a9594671b26dd35bd24345e7d4855c89aadff714bdc2da7ccc305711378e5950",
+    "tools/dot_b/review/m2_blind_test_final_fragments.csv": "32c4ce70c83a5c92c96feccfc58bb4e57e0f324150309043ae1b07088c73d704",
+    "tools/dot_b/review/m2_blind_test_final_documents_inputs.csv": "58e4ede1ff038f8d623849b084a6e4d750bd142be243feb9e17b8a477a4c9c11"
+  }
+}

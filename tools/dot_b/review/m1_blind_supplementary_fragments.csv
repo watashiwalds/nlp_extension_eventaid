@@ -1,0 +1,7 @@
+﻿fragment_id,split,exact_input,source,reviewer1_label,reviewer1_missing_detail,reviewer1_note,reviewer2_label,reviewer2_missing_detail,reviewer2_note,agreement,final_label,adjudication_reason
+M1S-F01,dev,Ban cán sự lớp xác nhận danh sách đăng ký thực tập qua biểu mẫu trước 20:00.,tự dựng | 2026-11-29 (mục đích: kiểm thử cặp hành động gắn hạn giờ thiếu ngày theo Q1 v1.1),,,,,,,,,
+M1S-F02,dev,Trước 20:00.,tự dựng | 2026-11-29 (mục đích: kiểm thử cặp mẩu chỉ có giờ đứng riêng theo Q1 v1.1),,,,,,,,,
+M1S-F03,dev,Phiên họp kiểm thử tích hợp của nhóm EventAid được dời sang chiều thứ Năm tuần tới tại phòng C2-304.,tự dựng | 2026-11-29 (mục đích: kiểm thử cặp đổi lịch xác định rõ sự kiện dù thiếu giờ cũ),,,,,,,,,
+M1S-F04,dev,Xin phép dời sang chiều thứ Năm tuần tới nhé mọi người.,tự dựng | 2026-11-29 (mục đích: kiểm thử cặp đổi lịch thiếu đối tượng sự kiện),,,,,,,,,
+M1S-F05,dev,"Phòng Đào tạo và Khảo thí tiếp nhận giải đáp thắc mắc sinh viên từ Thứ Hai đến Thứ Sáu hàng tuần trong khung giờ 08:00 - 11:30 và 13:30 - 17:00, Thứ Bảy và Chủ nhật nghỉ.",tự dựng theo mẫu giờ hành chính đại học công khai | 2026-11-29,,,,,,,,,
+M1S-F06,dev,Thông báo điều chỉnh lịch phục vụ: Trụ sở chính Thư viện Trung tâm tạm ngưng đón bạn đọc để nâng cấp hạ tầng và sẽ mở cửa phục vụ trở lại từ 08:00 Thứ Hai ngày 04/01/2027.,"vnulib.edu.vn (thông báo mở cửa trở lại ngày 04/01/2027, thu 2026-11-29)",,,,,,,,,

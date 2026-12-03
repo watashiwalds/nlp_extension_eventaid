@@ -1,0 +1,99 @@
+{
+  "fragments": {
+    "n": 80,
+    "agreed": 72,
+    "kappa": 0.8429833169774288,
+    "pairs": {
+      "HAS_SCHEDULE_CONTENT": {
+        "HAS_SCHEDULE_CONTENT": 32,
+        "NO_SCHEDULE_CONTENT": 0,
+        "NEEDS_CONTEXT": 0
+      },
+      "NO_SCHEDULE_CONTENT": {
+        "HAS_SCHEDULE_CONTENT": 6,
+        "NO_SCHEDULE_CONTENT": 26,
+        "NEEDS_CONTEXT": 2
+      },
+      "NEEDS_CONTEXT": {
+        "HAS_SCHEDULE_CONTENT": 0,
+        "NO_SCHEDULE_CONTENT": 0,
+        "NEEDS_CONTEXT": 14
+      }
+    },
+    "final": {
+      "HAS_SCHEDULE_CONTENT": 33,
+      "NEEDS_CONTEXT": 14,
+      "NO_SCHEDULE_CONTENT": 33
+    }
+  },
+  "documents_inputs": {
+    "n": 64,
+    "agreed": 54,
+    "kappa": 0.7342192691029901,
+    "pairs": {
+      "HAS_SCHEDULE_CONTENT": {
+        "HAS_SCHEDULE_CONTENT": 32,
+        "NO_SCHEDULE_CONTENT": 0,
+        "NEEDS_CONTEXT": 0
+      },
+      "NO_SCHEDULE_CONTENT": {
+        "HAS_SCHEDULE_CONTENT": 10,
+        "NO_SCHEDULE_CONTENT": 10,
+        "NEEDS_CONTEXT": 0
+      },
+      "NEEDS_CONTEXT": {
+        "HAS_SCHEDULE_CONTENT": 0,
+        "NO_SCHEDULE_CONTENT": 0,
+        "NEEDS_CONTEXT": 12
+      }
+    },
+    "final": {
+      "HAS_SCHEDULE_CONTENT": 33,
+      "NO_SCHEDULE_CONTENT": 19,
+      "NEEDS_CONTEXT": 12
+    }
+  },
+  "source_fragments": {
+    "rut_gon": {
+      "count": 56,
+      "with_edu_vn_url": 53
+    },
+    "tu_dung": {
+      "count": 41,
+      "with_edu_vn_url": 0
+    },
+    "trich_nguyen_van": {
+      "count": 23,
+      "with_edu_vn_url": 22
+    }
+  },
+  "source_documents": {
+    "tu_dung": {
+      "count": 35,
+      "with_edu_vn_url": 0
+    },
+    "phai_sinh": {
+      "count": 2,
+      "with_edu_vn_url": 0
+    },
+    "rut_gon": {
+      "count": 36,
+      "with_edu_vn_url": 35
+    },
+    "trich_nguyen_van": {
+      "count": 17,
+      "with_edu_vn_url": 17
+    }
+  },
+  "groups_by_split": {
+    "dev": 40,
+    "test_final": 58
+  },
+  "merged_url_count": 6,
+  "changed_rows": 10,
+  "model_documents_test": {
+    "HAS_SCHEDULE_CONTENT": 29,
+    "NEEDS_CONTEXT": 12,
+    "NO_SCHEDULE_CONTENT": 19
+  }
+}
