@@ -1,17 +1,20 @@
 import type { AppState } from './store';
 import { countByStatus } from '../core/events';
-import { icon, toastHtml } from './components';
+import { confirmModalHtml, icon, toastHtml } from './components';
 import { overviewView } from './views/overview';
 import { captureView } from './views/capture';
 import { eventsView } from './views/events';
 import { profilesView } from './views/profiles';
 import { settingsView } from './views/settings';
+import { exportDialogView } from './views/export-dialog';
+import { eventFormView } from './views/event-form';
+import { profileFormView } from './views/profiles';
 
 function tabs(state: AppState): string {
   const counts = countByStatus(state.events);
   const items: { tab: AppState['tab']; label: string; short?: string; count?: number }[] = [
     { tab: 'overview', label: 'Tổng quan', short: 'Tổng quan' },
-    { tab: 'capture', label: 'Quét nội dung', short: 'Quét' },
+    { tab: 'capture', label: 'Tìm lịch trình', short: 'Tìm lịch' },
     { tab: 'events', label: 'Sự kiện', short: 'Sự kiện', count: counts.nhap + counts.dang_theo_doi },
     { tab: 'profiles', label: 'Hồ sơ', short: 'Hồ sơ', count: state.profiles.length },
   ];
@@ -29,6 +32,9 @@ function tabs(state: AppState): string {
         )
         .join('')}
     </div>
+    <button type="button" class="tab tab--icon" data-action="toggle-theme" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">${
+      typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark' ? '☀️' : '🌙'
+    }</button>
     <button type="button" role="tab" aria-selected="${state.tab === 'settings'}" class="tab tab--icon tabs__settings ${
       state.tab === 'settings' ? 'tab--active' : ''
     }" data-action="tab" data-tab="settings" title="Cài đặt" aria-label="Cài đặt">${icon('settings')}</button>
@@ -70,6 +76,10 @@ export function renderApp(state: AppState): string {
         ? `${tabs(state)}<main class="view" id="view">${body}</main>`
         : `<main class="view">${body}</main>`
     }
+    ${state.eventForm.open ? eventFormView(state) : ''}
+    ${state.profileForm.open ? profileFormView(state) : ''}
+    ${state.exportDialog ? exportDialogView(state.exportDialog) : ''}
+    ${state.confirmModal ? confirmModalHtml(state.confirmModal) : ''}
     ${state.toast ? toastHtml(state.toast) : ''}
     ${
       state.busy

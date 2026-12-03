@@ -1,4 +1,4 @@
-import { escapeHtml, icon } from './components';
+import { escapeHtml } from './components';
 
 /**
  * Modal xin đồng ý gửi nội dung tới một origin ngoài (KS-14).
@@ -17,27 +17,26 @@ export function askConsent(origin: string): Promise<boolean> {
     const previousFocus =
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const overlay = document.createElement('div');
-    overlay.className = 'modal-backdrop';
-    overlay.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="consent-title">
-      <div class="modal__head">
-        ${icon('alert')}
-        <h2 id="consent-title">Cho phép gửi nội dung tới dịch vụ ngoài?</h2>
+    overlay.className = 'modal-backdrop open';
+    overlay.innerHTML = `<div class="modal-dialog active" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+      <div class="modal-head">
+        <div class="modal-title" id="consent-title">Xác nhận gửi dữ liệu ra ngoài</div>
+        <button type="button" class="toast-close" data-consent="cancel" aria-label="Đóng">×</button>
       </div>
-      <p class="modal__lead">Nội dung bạn chọn trích sẽ được gửi tới:</p>
-      <p class="modal__origin"><code>${escapeHtml(origin)}</code></p>
-      <ul class="bullets small">
-        <li>Dữ liệu rời trình duyệt và có thể đi qua nhà cung cấp (Gemini, Cloudflare…).</li>
-        <li>API key chỉ lưu trên máy này và không có trong tệp xuất JSON.</li>
-        <li>Có thể thu hồi đồng ý bất cứ lúc nào trong <strong>Cài đặt → Nơi chạy suy luận</strong>.</li>
-      </ul>
-      <p class="small muted">Nếu Huỷ, không có nội dung nào được gửi và cấu hình mới không được lưu.</p>
-      <div class="modal__actions">
-        <button type="button" class="btn btn--secondary" data-consent="cancel">Huỷ</button>
-        <button type="button" class="btn btn--primary" data-consent="accept">Đồng ý</button>
+      <div class="alert-box">
+        Bạn đang chọn xử lý AI qua máy chủ ngoài:<br>
+        <strong>${escapeHtml(origin)}</strong>
+      </div>
+      <div class="modal-desc">
+        Nội dung trang web hoặc văn bản bạn chọn quét sẽ được gửi tới địa chỉ trên để trích xuất lịch trình. API key chỉ lưu cục bộ trên máy này, không có trong tệp xuất JSON và bạn có thể thu hồi quyền bất cứ lúc nào.
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-consent="cancel">Từ chối</button>
+        <button type="button" class="btn btn--primary" data-consent="accept">Đồng ý &amp; Tiếp tục</button>
       </div>
     </div>`;
 
-    const dialog = overlay.querySelector<HTMLElement>('.modal');
+    const dialog = overlay.querySelector<HTMLElement>('.modal-dialog');
     if (!dialog) {
       resolve(false);
       return;

@@ -1,9 +1,8 @@
-import { LABEL_TEXT, STATUS_TEXT } from '../../shared/constants';
-import { LABELS } from '../../shared/contracts';
-import { allEventTags, filterEvents } from '../../core/events';
+import { filterEvents, isOverdue } from '../../core/events';
 import { countDrafts, sortDraftsForReview } from '../../core/event-review';
 import { duplicateSuggestionKey, suggestDuplicates } from '../../core/extraction/similar';
 import type { DuplicateSuggestion } from '../../core/extraction/similar';
+import { toCoreEventFilter } from '../store';
 import type { AppState } from '../store';
 import {
   emptyState,
@@ -15,50 +14,53 @@ import {
 } from '../components';
 import { eventCard } from './event-card';
 import { reviewBar } from './event-review';
-import { eventFormView } from './event-form';
 
 function filterBar(state: AppState): string {
   const filter = state.eventFilter;
-  const tags = allEventTags(state.events);
+  const draftCount = countDrafts(state.events);
+  const statusChips = [
+    { key: 'all', label: 'Tất cả' },
+    { key: 'nhap', label: draftCount > 0 ? `Chưa lưu (${draftCount})` : 'Chưa lưu' },
+    { key: 'dang_theo_doi', label: 'Chưa hoàn thành' },
+    { key: 'overdue', label: 'Đã quá hạn' },
+    { key: 'hoan_thanh', label: 'Đã hoàn thành' },
+  ] as const;
+
   return `<form id="filter-form" class="filters">
-    <div class="search">
-      ${icon('search')}
-      <input class="input input--search" type="search" name="query" value="${escapeAttr(
-        filter.query,
-      )}" placeholder="Tìm theo tiêu đề, tóm tắt, nguồn…">
+    <div class="search-toolbar">
+      <div class="search-box">
+        ${icon('search')}
+        <input class="input input--search" type="search" name="query" value="${escapeAttr(
+          filter.query,
+        )}" placeholder="Tìm sự kiện, địa điểm…">
+      </div>
+      ${
+        state.profiles.length > 0
+          ? `<select class="profile-select" name="profileId" aria-label="Lọc theo người liên quan">
+              <option value="all" ${!filter.profileId || filter.profileId === 'all' ? 'selected' : ''}>Tất cả hồ sơ</option>
+              <option value="unassigned" ${filter.profileId === 'unassigned' ? 'selected' : ''}>Chưa gán</option>
+              ${state.profiles
+                .map(
+                  (p) => `<option value="${escapeAttr(p.id)}" ${filter.profileId === p.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>`,
+                )
+                .join('')}
+            </select>`
+          : ''
+      }
     </div>
-    <div class="filters__row">
-      <select class="select" name="status" aria-label="Lọc theo trạng thái" ${
-        state.reviewMode ? 'disabled' : ''
-      }>
-        ${
-          state.reviewMode
-            ? `<option value="nhap" selected>${STATUS_TEXT.nhap}</option>`
-            : `<option value="all" ${filter.status === 'all' ? 'selected' : ''}>Mọi trạng thái</option>
-        ${(['nhap', 'dang_theo_doi', 'hoan_thanh', 'huy'] as const)
-          .map(
-            (status) =>
-              `<option value="${status}" ${filter.status === status ? 'selected' : ''}>${STATUS_TEXT[status]}</option>`,
-          )
-          .join('')}`
-        }
-      </select>
-      <select class="select" name="label" aria-label="Lọc theo nhãn">
-        <option value="all" ${filter.label === 'all' ? 'selected' : ''}>Mọi nhãn</option>
-        ${LABELS.map(
-          (label) => `<option value="${label}" ${filter.label === label ? 'selected' : ''}>${LABEL_TEXT[label]}</option>`,
-        ).join('')}
-      </select>
-      <select class="select" name="tag" aria-label="Lọc theo nhãn tuỳ chỉnh">
-        <option value="all" ${filter.tag === 'all' ? 'selected' : ''}>Mọi nhãn tuỳ chỉnh</option>
-        ${tags
-          .map(
-            (tag) =>
-              `<option value="${escapeAttr(tag)}" ${filter.tag === tag ? 'selected' : ''}>${escapeHtml(tag)}</option>`,
-          )
-          .join('')}
-      </select>
-    </div>
+    ${
+      state.reviewMode
+        ? ''
+        : `<div class="filter-row" role="group" aria-label="Lọc theo trạng thái">
+            ${statusChips
+              .map(
+                (chipItem) => `<button type="button" class="filter-chip ${
+                  filter.status === chipItem.key ? 'active filter-chip--active' : ''
+                }" data-action="set-status-filter" data-status="${chipItem.key}">${chipItem.label}</button>`,
+              )
+              .join('')}
+          </div>`
+    }
   </form>`;
 }
 
@@ -82,10 +84,14 @@ function reviewEmpty(): string {
 }
 
 export function eventsView(state: AppState): string {
-  if (state.eventForm.open) return eventFormView(state);
-
   const draftCount = countDrafts(state.events);
-  const filtered = filterEvents(state.events, state.eventFilter);
+  const rawFiltered = filterEvents(state.events, toCoreEventFilter(state.eventFilter));
+  const filtered =
+    state.eventFilter.status === 'overdue'
+      ? rawFiltered.filter((e) => isOverdue(e))
+      : state.eventFilter.status === 'dang_theo_doi'
+        ? rawFiltered.filter((e) => !isOverdue(e))
+        : rawFiltered;
   const visible = state.reviewMode ? sortDraftsForReview(filtered) : filtered;
   const suggestions = suggestDuplicates(state.events);
   const selectedVisible = state.reviewMode
@@ -95,6 +101,7 @@ export function eventsView(state: AppState): string {
     state.eventFilter.status !== 'all' ||
     state.eventFilter.label !== 'all' ||
     state.eventFilter.tag !== 'all' ||
+    Boolean(state.eventFilter.profileId && state.eventFilter.profileId !== 'all') ||
     state.eventFilter.query.trim() !== '';
 
   return `<div class="stack">
@@ -109,16 +116,19 @@ export function eventsView(state: AppState): string {
       </div>
       <div class="view-head__actions">
         ${
-          !state.reviewMode && draftCount > 0
-            ? secondaryButton('enter-review', `Duyệt nháp (${draftCount})`, 'check')
-            : ''
+          !state.reviewMode && state.eventFilter.status === 'nhap' && visible.length > 0
+            ? `<button type="button" class="btn btn--small btn--primary" data-action="save-all-unsaved">${icon('check')}<span>Lưu tất cả</span></button>
+               <button type="button" class="btn btn--small btn--danger-ghost" data-action="delete-all-unsaved">${icon('trash')}<span>Xoá tất cả</span></button>`
+            : !state.reviewMode && draftCount > 0
+              ? secondaryButton('enter-review', `Chưa lưu (${draftCount})`, 'check')
+              : ''
         }
-        ${state.reviewMode ? '' : primaryButton('new-event', 'Tạo sự kiện', 'plus')}
+        ${state.reviewMode || state.events.length === 0 ? '' : primaryButton('new-event', 'Tạo sự kiện', 'plus')}
       </div>
     </div>
-    ${state.events.length > 0 ? filterBar(state) : ''}
+    ${state.events.length > 0 && !(state.reviewMode && draftCount === 0) ? filterBar(state) : ''}
     ${
-      state.reviewMode
+      state.reviewMode && visible.length > 0
         ? reviewBar(visible.length, selectedVisible.length)
         : ''
     }

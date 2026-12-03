@@ -1,22 +1,36 @@
 export {
   captureCurrentPage,
   deleteActiveDocumentAction,
+  deleteDocumentByIdAction,
   deleteUnlinkedDocumentsAction,
   savePastedText,
   selectDocument,
 } from './documents';
 export {
+  cancelExportDialog,
   changeStatusAction,
   closeEventForm,
   deleteEventAction,
+  executeCalendarExport,
+  filterByProfileAction,
   openEventForm,
+  openGoogleCalendarAction,
+  saveAllUnsavedAction,
   saveEventFromForm,
+  deleteAllUnsavedAction,
+  dismissUnsavedEventAction,
+  setQuickStartDateTimeAction,
+  setQuickStartTimeAction,
+  undoDeleteEventAction,
+  updateEventTitleInlineAction,
   toggleEventAction,
 } from './events';
 export {
   applyJob,
   cancelExtractionAction,
   extractEventsAction,
+  saveAndExtractPasteAction,
+  scanAndExtractAction,
   syncExtractionJob,
 } from './extract';
 export {

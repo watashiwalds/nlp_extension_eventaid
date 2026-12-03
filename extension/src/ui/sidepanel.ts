@@ -1,51 +1,22 @@
 import { EXTRACTION_JOB_KEY, PENDING_CAPTURE_KEY, PENDING_OPEN_KEY } from '../shared/constants';
 import type { EventStatus } from '../shared/contracts';
 import { parseStoredJob } from '../platform/background/jobs';
-import { hideToast, loadAll, store } from './store';
+import { refreshTabReadState, requestWebReadPermissionIfNeeded } from '../platform/permissions';
+import { activeDocument, hideToast, loadAll, store } from './store';
+import { acceptConfirm, closeConfirm, secondaryConfirm } from './actions/confirm';
 import type { Tab } from './store';
 import { renderApp } from './render';
 import { handleProviderChange, syncProviderPanels } from './provider-panels';
+import { applyGeminiPreset } from './actions/settings';
+import { clearFilterHealth } from './actions/filter-settings';
 import { checkSettingsHealth, submitSettingsForm } from './settings-wiring';
-import { activeDocument } from './store';
-import {
-  applyFilterFromForm,
-  applyJob,
-  bulkApproveDrafts,
-  captureCurrentPage,
-  cancelExtractionAction,
-  changeStatusAction,
-  clearAllData,
-  clearFilter,
-  closeEventForm,
-  closeProfileForm,
-  consumePendingCapture,
-  consumePendingOpen,
-  deleteActiveDocumentAction,
-  deleteEventAction,
-  deleteLlmApiKeyAction,
-  deleteProfileAction,
-  deleteSelectedDrafts,
-  deleteUnlinkedDocumentsAction,
-  enterReviewMode,
-  exitReviewMode,
-  exportData,
-  extractEventsAction,
-  importData,
-  keepBothDuplicates,
-  openDuplicateEvent,
-  openEventForm,
-  openProfileForm,
-  revokeLlmConsentAction,
-  saveEventFromForm,
-  savePastedText,
-  saveProfileFromForm,
-  selectAllVisibleDrafts,
-  selectDocument,
-  syncExtractionJob,
-  syncReviewSelectionUi,
-  toggleDraftSelection,
-  toggleEventAction,
-} from './actions';
+import * as actions from './actions';
+
+const THEME_KEY = 'eventaid_theme';
+const savedTheme = typeof localStorage !== 'undefined' ? localStorage.getItem(THEME_KEY) : null;
+if (savedTheme === 'light' || savedTheme === 'dark') {
+  document.documentElement.dataset.theme = savedTheme;
+}
 
 const rootElement = document.getElementById('app');
 if (!rootElement) throw new Error('Thiếu phần tử #app');
@@ -60,13 +31,17 @@ function render(): void {
   if (currentView instanceof HTMLElement) scrollTop = currentView.scrollTop;
   root.innerHTML = renderApp(store.get());
   syncProviderPanels(root);
-  syncReviewSelectionUi(root);
+  actions.syncReviewSelectionUi(root);
   const nextView = root.querySelector('#view');
   if (nextView instanceof HTMLElement) nextView.scrollTop = scrollTop;
 }
 
 function isStatus(value: string | undefined): value is EventStatus {
   return value !== undefined && (STATUSES as string[]).includes(value);
+}
+
+function isFilterStatus(value: string | undefined): value is EventStatus | 'overdue' | 'all' {
+  return value === 'all' || value === 'overdue' || isStatus(value);
 }
 
 function handleClick(event: MouseEvent): void {
@@ -80,141 +55,272 @@ function handleClick(event: MouseEvent): void {
 
   switch (action) {
     case 'tab':
-      if (trigger.dataset.tab) store.set({ tab: trigger.dataset.tab as Tab });
+      if (trigger.dataset.tab) store.set({ tab: trigger.dataset.tab as Tab, pasteOpen: false });
       break;
     case 'goto-events':
     case 'goto-profiles': {
       const tab: Tab = action === 'goto-events' ? 'events' : 'profiles';
       const status = trigger.dataset.status;
       const eventId = trigger.dataset.eventId;
+      const profileId = trigger.dataset.profileId ?? (action === 'goto-events' && store.get().overviewProfileId ? store.get().overviewProfileId : 'all');
       store.set((state) => ({
         ...state,
         tab,
+        pasteOpen: false,
         eventForm: { ...state.eventForm, open: false },
         profileForm: { ...state.profileForm, open: false },
-        eventFilter: isStatus(status) ? { ...state.eventFilter, status } : state.eventFilter,
+        eventFilter: {
+          ...state.eventFilter,
+          ...(isFilterStatus(status) ? { status } : {}),
+          profileId: profileId ?? state.eventFilter.profileId ?? 'all',
+        },
         expandedEventId: eventId ?? state.expandedEventId,
       }));
       break;
     }
     case 'goto-capture':
-      store.set({ tab: 'capture' });
+      store.set({ tab: 'capture', pasteOpen: false });
       break;
+    case 'toggle-theme': {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem(THEME_KEY, next); } catch { /* ignore */ }
+      render();
+      break;
+    }
+    case 'toggle-quick-time':
+      if (id) {
+        const pop = root.querySelector(`#quick-time-${CSS.escape(id)}`);
+        if (pop) {
+          const wasOpen = pop.classList.contains('open');
+          root.querySelectorAll('.popover.open, .popover.is-open').forEach((el) => {
+            el.classList.remove('open', 'is-open');
+          });
+          if (!wasOpen) pop.classList.add('open');
+        }
+      }
+      break;
+    case 'pick-quick-time': {
+      const time = trigger.dataset.time;
+      if (id && time) void actions.setQuickStartTimeAction(id, time);
+      break;
+    }
+    case 'save-all-unsaved':
+      void actions.saveAllUnsavedAction(trigger.dataset.docId);
+      break;
+    case 'delete-all-unsaved':
+      void actions.deleteAllUnsavedAction();
+      break;
+    case 'dismiss-unsaved':
+      if (id) void actions.dismissUnsavedEventAction(id);
+      break;
+    case 'undo-delete':
+      void actions.undoDeleteEventAction();
+      break;
+    case 'pick-quick-datetime': {
+      const date = trigger.dataset.date;
+      const time = trigger.dataset.time ?? null;
+      if (id && date) void actions.setQuickStartDateTimeAction(id, date, time);
+      break;
+    }
+    case 'apply-custom-datetime': {
+      if (!id) break;
+      const pop = root.querySelector(`#quick-time-${CSS.escape(id)}`);
+      const dateInput = pop?.querySelector<HTMLInputElement>('input[name="quickDate"]')?.value ?? '';
+      const timeInput = pop?.querySelector<HTMLInputElement>('input[name="quickTime"]')?.value ?? '';
+      if (dateInput) void actions.setQuickStartDateTimeAction(id, dateInput, timeInput || null);
+      break;
+    }
+    case 'edit-title-inline': {
+      if (!id) break;
+      const card = root.querySelector(`#event-${CSS.escape(id)}`);
+      const titleEl = card?.querySelector<HTMLElement>('.evt-title, .event-card__title');
+      if (!titleEl || titleEl.querySelector('input')) break;
+      const currentTitle = titleEl.textContent?.trim() ?? '';
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'inline-title-input';
+      input.value = currentTitle;
+      input.maxLength = 120;
+      titleEl.textContent = '';
+      titleEl.appendChild(input);
+      input.focus();
+      input.select();
+      const commit = () => {
+        const next = input.value.trim();
+        if (next && next !== currentTitle) void actions.updateEventTitleInlineAction(id, next);
+        else render();
+      };
+      input.addEventListener('blur', commit, { once: true });
+      input.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter') { ev.preventDefault(); input.blur(); }
+        if (ev.key === 'Escape') { input.value = currentTitle; input.blur(); }
+      });
+      break;
+    }
     case 'capture-page':
-      void captureCurrentPage();
+      void requestWebReadPermissionIfNeeded().then(() => actions.captureCurrentPage());
+      break;
+    case 'scan-and-extract':
+      void requestWebReadPermissionIfNeeded().then(() => actions.scanAndExtractAction());
       break;
     case 'capture-raw':
-      void captureCurrentPage({ forceRaw: true });
+      void requestWebReadPermissionIfNeeded().then(() => actions.captureCurrentPage({ forceRaw: true }));
       break;
     case 'extract-events':
     case 'extract-events-all':
-      void extractEventsAction(action === 'extract-events-all' ? 'off' : undefined);
+      void actions.extractEventsAction(action === 'extract-events-all' ? 'off' : undefined);
       break;
     case 'cancel-extraction':
-      cancelExtractionAction();
+      actions.cancelExtractionAction();
       break;
     case 'check-llm':
     case 'check-filter':
       checkSettingsHealth(action, trigger);
       break;
+    case 'preset-gemini':
+      applyGeminiPreset(root);
+      break;
+    case 'preset-filter-phobert':
+    case 'preset-filter-nb': {
+      const form = root.querySelector<HTMLFormElement>('#filter-settings-form');
+      const input = root.querySelector<HTMLInputElement>('#filter-endpoint');
+      if (input) {
+        input.value =
+          action === 'preset-filter-nb' ? 'http://127.0.0.1:8082' : 'http://127.0.0.1:8081';
+        clearFilterHealth();
+      }
+      if (form) {
+        const checked = form.querySelector<HTMLInputElement>('input[name="filterMode"]:checked');
+        if (!checked || checked.value === 'off') {
+          const screenRadio = form.querySelector<HTMLInputElement>('input[name="filterMode"][value="screen"]');
+          if (screenRadio) screenRadio.checked = true;
+        }
+        void actions.saveFilterSettingsFromForm(form);
+      }
+      break;
+    }
     case 'revoke-consent':
-      void revokeLlmConsentAction(trigger.dataset.origin ?? '');
+      void actions.revokeLlmConsentAction(trigger.dataset.origin ?? '');
       break;
     case 'delete-llm-key':
-      void deleteLlmApiKeyAction();
+      void actions.deleteLlmApiKeyAction();
       break;
-    case 'open-paste':
-      store.set({ tab: 'capture', pasteOpen: true });
+    case 'open-paste': {
+      const willOpen = !store.get().pasteOpen;
+      store.set({ tab: 'capture', pasteOpen: willOpen });
+      if (willOpen) {
+        root.querySelector<HTMLElement>('#paste-form')?.scrollIntoView({ block: 'nearest' });
+        root.querySelector<HTMLTextAreaElement>('#paste-text')?.focus();
+      }
+      break;
+    }
+    case 'select-document-item':
+      if (id) {
+        actions.selectDocument(id);
+        if (store.get().captureSourceMode === 'paste') {
+          root.querySelector<HTMLTextAreaElement>('#paste-text')?.focus();
+        }
+        root.querySelector('#view')?.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      break;
+    case 'delete-document-item':
+      if (id) actions.deleteDocumentByIdAction(id);
       break;
     case 'close-paste':
       store.set({ pasteOpen: false });
       break;
+    case 'save-paste-only': {
+      const pasteForm = root.querySelector<HTMLFormElement>('#paste-form');
+      if (pasteForm) void actions.savePastedText(pasteForm);
+      break;
+    }
     case 'toggle-document':
       store.set((state) => ({ ...state, expandedDocument: !state.expandedDocument }));
       break;
     case 'delete-document':
-      deleteActiveDocumentAction();
+      actions.deleteActiveDocumentAction();
       break;
     case 'delete-unlinked-documents':
-      deleteUnlinkedDocumentsAction();
+      actions.deleteUnlinkedDocumentsAction();
       break;
     case 'new-event':
-      openEventForm({
+      actions.openEventForm({
         sourceDocumentId: trigger.dataset.docId ?? activeDocument(store.get())?.documentId ?? null,
       });
       break;
     case 'edit-event':
-      if (id) openEventForm({ eventId: id });
+      if (id) actions.openEventForm({ eventId: id });
       break;
     case 'cancel-event-form':
-      closeEventForm();
+      if (trigger.dataset.backdrop === 'true' && target !== trigger) break;
+      actions.closeEventForm();
       break;
     case 'delete-event':
-      if (id) deleteEventAction(id);
+      if (id) actions.deleteEventAction(id);
       break;
     case 'toggle-event':
-      if (id) toggleEventAction(id);
+      if (id) actions.toggleEventAction(id);
       break;
-    case 'enter-review':
-      enterReviewMode();
-      break;
-    case 'exit-review':
-      exitReviewMode();
-      break;
-    case 'approve-selected-drafts':
-      void bulkApproveDrafts();
-      break;
-    case 'delete-selected-drafts':
-      void deleteSelectedDrafts();
-      break;
-    case 'keep-both-duplicates':
-      keepBothDuplicates(id, trigger.dataset.otherId ?? '');
-      break;
-    case 'open-duplicate':
-      if (id) openDuplicateEvent(id);
-      break;
+    case 'enter-review': actions.enterReviewMode(); break;
+    case 'exit-review': actions.exitReviewMode(); break;
+    case 'approve-selected-drafts': void actions.bulkApproveDrafts(); break;
+    case 'delete-selected-drafts': void actions.deleteSelectedDrafts(); break;
+    case 'keep-both-duplicates': actions.keepBothDuplicates(id, trigger.dataset.otherId ?? ''); break;
+    case 'open-duplicate': if (id) actions.openDuplicateEvent(id); break;
     case 'set-status': {
       const status = trigger.dataset.status;
-      if (id && isStatus(status)) changeStatusAction(id, status);
+      if (id && isStatus(status)) actions.changeStatusAction(id, status);
       break;
     }
-    case 'new-profile':
-      openProfileForm();
+    case 'set-status-filter': {
+      const status = trigger.dataset.status;
+      if (isFilterStatus(status)) {
+        store.set((state) => ({ ...state, eventFilter: { ...state.eventFilter, status } }));
+      }
       break;
-    case 'edit-profile':
-      if (id) openProfileForm(id);
+    }
+    case 'set-capture-source': {
+      const src = trigger.dataset.source;
+      if (src === 'active_tab' || src === 'paste') store.set({ captureSourceMode: src });
       break;
+    }
+    case 'toggle-advanced-options':
+      store.set((state) => ({ ...state, advancedOptionsOpen: !state.advancedOptionsOpen }));
+      break;
+    case 'open-gcal': if (id) actions.openGoogleCalendarAction(id); break;
+    case 'cancel-export-dialog':
+      if (trigger.dataset.backdrop === 'true' && target !== trigger) break;
+      actions.cancelExportDialog();
+      break;
+    case 'confirm-export-all-day': if (id) actions.executeCalendarExport(id, { forceAllDay: true }); break;
+    case 'confirm-export-with-duration': if (id) actions.executeCalendarExport(id); break;
+    case 'edit-event-from-export':
+      actions.cancelExportDialog();
+      if (id) actions.openEventForm({ eventId: id });
+      break;
+    case 'goto-events-profile': actions.filterByProfileAction(trigger.dataset.profileId ?? 'all'); break;
+    case 'new-profile': actions.openProfileForm(); break;
+    case 'edit-profile': if (id) actions.openProfileForm(id); break;
     case 'cancel-profile-form':
-      closeProfileForm();
+      if (trigger.dataset.backdrop === 'true' && target !== trigger) break;
+      actions.closeProfileForm();
       break;
-    case 'delete-profile':
-      if (id) deleteProfileAction(id);
+    case 'delete-profile': if (id) actions.deleteProfileAction(id); break;
+    case 'select-overview-profile': store.set({ overviewProfileId: trigger.dataset.profileId || null }); break;
+    case 'clear-filter': actions.clearFilter(); break;
+    case 'export-data': void actions.exportData(); break;
+    case 'import-data': root.querySelector<HTMLInputElement>('#import-file')?.click(); break;
+    case 'clear-all': actions.clearAllData(); break;
+    case 'hide-toast': hideToast(); break;
+    case 'confirm-close':
+      // Backdrop chỉ đóng khi bấm đúng nền mờ, không phải nội dung hộp thoại.
+      if (trigger.dataset.backdrop === 'true' && target !== trigger) break;
+      closeConfirm();
       break;
-    case 'select-overview-profile': {
-      const profileId = trigger.dataset.profileId ?? '';
-      store.set({ overviewProfileId: profileId || null });
-      break;
-    }
-    case 'clear-filter':
-      clearFilter();
-      break;
-    case 'export-data':
-      void exportData();
-      break;
-    case 'import-data': {
-      const input = root.querySelector<HTMLInputElement>('#import-file');
-      input?.click();
-      break;
-    }
-    case 'clear-all':
-      clearAllData();
-      break;
-    case 'hide-toast':
-      hideToast();
-      break;
-    case 'reload':
-      void loadAll();
-      break;
+    case 'confirm-accept': void acceptConfirm(); break;
+    case 'confirm-secondary': void secondaryConfirm(); break;
+    case 'reload': void loadAll(); break;
     default:
       break;
   }
@@ -226,15 +332,15 @@ function handleSubmit(event: SubmitEvent): void {
   event.preventDefault();
 
   if (form.id === 'paste-form') {
-    void savePastedText(form);
+    void actions.saveAndExtractPasteAction(form);
     return;
   }
   if (form.id === 'event-form') {
-    void saveEventFromForm(form);
+    void actions.saveEventFromForm(form);
     return;
   }
   if (form.id === 'profile-form') {
-    void saveProfileFromForm(form);
+    void actions.saveProfileFromForm(form);
     return;
   }
   if (form.id === 'llm-settings-form' || form.id === 'filter-settings-form') {
@@ -242,7 +348,7 @@ function handleSubmit(event: SubmitEvent): void {
     return;
   }
   if (form.id === 'filter-form') {
-    applyFilterFromForm(form);
+    actions.applyFilterFromForm(form);
   }
 }
 
@@ -253,12 +359,12 @@ function handleChange(event: Event): void {
   if (target instanceof HTMLInputElement && target.id === 'import-file') {
     const file = target.files?.[0];
     target.value = '';
-    if (file) void importData(file);
+    if (file) void actions.importData(file);
     return;
   }
 
   if (target.dataset.action === 'select-document') {
-    selectDocument(target.value);
+    actions.selectDocument(target.value);
     return;
   }
 
@@ -269,48 +375,94 @@ function handleChange(event: Event): void {
 
   if (handleProviderChange(root, target)) return;
 
+  if (target instanceof HTMLInputElement && target.name === 'filterMode') {
+    const filterSettingsForm = target.closest<HTMLFormElement>('#filter-settings-form');
+    if (filterSettingsForm) void actions.saveFilterSettingsFromForm(filterSettingsForm);
+    return;
+  }
+
   if (target.dataset.action === 'toggle-draft') {
-    toggleDraftSelection(target.dataset.id ?? '');
+    actions.toggleDraftSelection(target.dataset.id ?? '');
     return;
   }
 
   if (target.dataset.action === 'select-all-drafts') {
-    selectAllVisibleDrafts(target instanceof HTMLInputElement && target.checked);
+    actions.selectAllVisibleDrafts(target instanceof HTMLInputElement && target.checked);
     return;
   }
 
   const filterForm = target.closest<HTMLFormElement>('#filter-form');
-  if (filterForm) applyFilterFromForm(filterForm);
+  if (filterForm) actions.applyFilterFromForm(filterForm);
+}
+
+function closeAllPopovers(): void {
+  document.querySelectorAll('.popover.open, .popover.is-open').forEach((el) => {
+    el.classList.remove('open', 'is-open');
+  });
 }
 
 function handleKeydown(event: KeyboardEvent): void {
   if (event.key !== 'Escape') return;
+  if (store.get().confirmModal) {
+    closeConfirm();
+    return;
+  }
+  if (store.get().exportDialog) {
+    actions.cancelExportDialog();
+    return;
+  }
+  if (document.querySelectorAll('.popover.open, .popover.is-open').length > 0) {
+    closeAllPopovers();
+    return;
+  }
   const state = store.get();
   if (state.eventForm.open) {
-    closeEventForm();
+    actions.closeEventForm();
   } else if (state.profileForm.open) {
-    closeProfileForm();
+    actions.closeProfileForm();
   } else if (state.pasteOpen) {
     store.set({ pasteOpen: false });
   } else if (state.reviewMode) {
-    exitReviewMode();
+    actions.exitReviewMode();
   }
+}
+
+function handleOutsidePopoverClick(event: MouseEvent): void {
+  const target = event.target;
+  if (!(target instanceof Element)) {
+    closeAllPopovers();
+    return;
+  }
+  if (!target.closest('.popover') && !target.closest('[data-action="toggle-quick-time"]')) {
+    closeAllPopovers();
+  }
+}
+
+function handleInput(event: Event): void {
+  const target = event.target;
+  if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) return;
+  if (target.id !== 'paste-title' && target.id !== 'paste-text') return;
+  const title = root.querySelector<HTMLInputElement>('#paste-title')?.value ?? '';
+  const text = root.querySelector<HTMLTextAreaElement>('#paste-text')?.value ?? '';
+  store.setSilent({ pasteDraft: { title, text } });
 }
 
 root.addEventListener('click', handleClick);
 root.addEventListener('submit', handleSubmit);
 root.addEventListener('change', handleChange);
-root.addEventListener('keydown', handleKeydown);
+root.addEventListener('input', handleInput);
+document.addEventListener('click', handleOutsidePopoverClick);
+document.addEventListener('keydown', handleKeydown);
 
 chrome.storage.onChanged.addListener((changes, areaName) => {
   if (areaName !== 'session') return;
-  if (changes[PENDING_CAPTURE_KEY]?.newValue) void consumePendingCapture();
-  if (changes[PENDING_OPEN_KEY]?.newValue) void consumePendingOpen();
+  if (changes[PENDING_CAPTURE_KEY]?.newValue) void actions.consumePendingCapture();
+  if (changes[PENDING_OPEN_KEY]?.newValue) void actions.consumePendingOpen();
 
   const jobChange = changes[EXTRACTION_JOB_KEY];
   if (jobChange) {
     const job = parseStoredJob(jobChange.newValue);
-    if (job) applyJob(job);
+    if (job) actions.applyJob(job);
     else store.set({ extraction: null });
   }
 });
@@ -318,9 +470,17 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
 store.subscribe(render);
 render();
 void loadAll();
-void consumePendingCapture();
-void consumePendingOpen();
-void syncExtractionJob();
+void actions.consumePendingCapture();
+void actions.consumePendingOpen();
+void actions.syncExtractionJob();
+void refreshTabReadState();
+
+chrome.tabs?.onActivated?.addListener(() => {
+  void refreshTabReadState();
+});
+chrome.tabs?.onUpdated?.addListener((_tabId, info) => {
+  if (info.status === 'complete' || info.url) void refreshTabReadState();
+});
 
 /**
  * Nhãn thời gian ("đang diễn ra", "còn N ngày"…) được tính tại thời điểm render,

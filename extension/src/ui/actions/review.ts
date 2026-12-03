@@ -3,12 +3,12 @@ import { filterEvents, setEventStatus } from '../../core/events';
 import { draftTimeWarning, sortDraftsForReview } from '../../core/event-review';
 import { duplicateSuggestionKey } from '../../core/extraction/similar';
 import { deleteEvent, saveEvent } from '../../platform/storage/db';
-import { showToast, store } from '../store';
+import { showToast, store, toCoreEventFilter } from '../store';
 import type { AppState } from '../store';
 
 /** Nháp đang hiển thị theo bộ lọc hiện tại, xếp theo thứ tự duyệt. */
 export function visibleDrafts(state: AppState = store.get()): Event[] {
-  return sortDraftsForReview(filterEvents(state.events, state.eventFilter)).filter(
+  return sortDraftsForReview(filterEvents(state.events, toCoreEventFilter(state.eventFilter))).filter(
     (event) => event.status === 'nhap',
   );
 }
@@ -163,7 +163,7 @@ export function openDuplicateEvent(id: string): void {
   const target = state.events.find((event) => event.id === id);
   if (!target) return;
 
-  const visible = filterEvents(state.events, state.eventFilter).some(
+  const visible = filterEvents(state.events, toCoreEventFilter(state.eventFilter)).some(
     (event) => event.id === id && (!state.reviewMode || event.status === 'nhap'),
   );
 

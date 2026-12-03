@@ -17,6 +17,7 @@ import { saveLlmSettings } from '../../platform/storage/settings';
 import { escapeHtml, icon } from '../components';
 import { askConsent } from '../consent-dialog';
 import { showToast, store } from '../store';
+import { openConfirm, registerConfirmHandler } from './confirm';
 import { messageOf, valueOf } from './shared';
 
 type HealthTone = 'checking' | 'ok' | 'error' | 'warning';
@@ -60,6 +61,17 @@ export function clearLlmHealth(): void {
   if (!box) return;
   box.className = 'llm-health';
   box.innerHTML = '';
+}
+
+export function applyGeminiPreset(root: HTMLElement): void {
+  const endpointInput = root.querySelector<HTMLInputElement>('#llm-endpoint');
+  const modelInput = root.querySelector<HTMLInputElement>('#llm-model');
+  const keyInput = root.querySelector<HTMLInputElement>('#llm-api-key');
+  if (endpointInput) endpointInput.value = 'https://generativelanguage.googleapis.com/v1beta/openai';
+  if (modelInput && (!modelInput.value.trim() || modelInput.value.trim() === 'gemini-2.5-flash')) {
+    modelInput.value = 'gemini-3.8-flash';
+  }
+  keyInput?.focus();
 }
 
 export interface ParsedSettingsForm {
@@ -239,7 +251,6 @@ export async function saveLlmSettingsFromForm(form: HTMLFormElement): Promise<vo
   const read = readSettingsForm(form, store.get().llm);
   if (!read.ok) {
     setLlmHealth('error', read.message);
-    showToast('error', read.message);
     return;
   }
 
@@ -260,8 +271,7 @@ export async function saveLlmSettingsFromForm(form: HTMLFormElement): Promise<vo
     return;
   }
 
-  setLlmHealth('error', outcome.message);
-  showToast(outcome.cancelled ? 'info' : 'error', outcome.message);
+  setLlmHealth(outcome.cancelled ? 'warning' : 'error', outcome.message);
 }
 
 /** Kiểm tra kết nối với đúng giá trị đang nhập trên form (chưa lưu). */
@@ -299,9 +309,21 @@ export async function checkLlmHealthAction(form?: HTMLFormElement): Promise<void
 }
 
 /** Thu hồi consent theo origin; lần chạy remote sau sẽ bị chặn tới khi đồng ý lại. */
-export async function revokeLlmConsentAction(origin: string): Promise<void> {
+export function revokeLlmConsentAction(origin: string): void {
   if (!origin) return;
-  if (!window.confirm(`Thu hồi đồng ý gửi nội dung tới ${origin}?`)) return;
+  openConfirm({
+    title: 'Thu hồi đồng ý gửi dữ liệu',
+    message: `Thu hồi đồng ý gửi nội dung tới ${origin}? Lần chạy AI ngoài sau sẽ yêu cầu đồng ý lại.`,
+    alertText: 'Nội dung trang/email sẽ không còn được gửi tới endpoint này.',
+    confirmLabel: 'Thu hồi',
+    tone: 'danger',
+    onConfirmAction: 'revoke-llm-consent',
+    payload: { origin },
+  });
+}
+
+async function performRevokeLlmConsent(origin: string): Promise<void> {
+  if (!origin) return;
 
   const current = store.get().llm;
   const consentByOrigin = { ...current.consentByOrigin };
@@ -350,3 +372,5 @@ export async function deleteLlmApiKeyAction(): Promise<void> {
     );
   }
 }
+
+registerConfirmHandler('revoke-llm-consent', (payload) => performRevokeLlmConsent(payload.origin ?? ''));

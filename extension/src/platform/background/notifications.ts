@@ -1,6 +1,7 @@
 import { ACTION_TITLE, EXTRACTION_NOTIFICATION_ID, PENDING_OPEN_KEY } from '../../shared/constants';
 import type { ExtractionJob } from '../../shared/contracts';
 import type { PendingOpen } from '../../shared/messages';
+import { handleOverdueNotificationAction } from './overdue';
 
 /** Bước sàng lọc kết luận chắc chắn không có việc nên job dừng trước LLM. */
 function skippedByFilter(job: ExtractionJob): boolean {
@@ -85,15 +86,21 @@ export async function showFailureNotification(job: ExtractionJob): Promise<void>
 
 export function registerNotificationHandlers(): void {
   chrome.notifications.onClicked.addListener((notificationId) => {
-    if (notificationId !== EXTRACTION_NOTIFICATION_ID) return;
-    void chrome.notifications.clear(notificationId);
-    void openEventsTab();
+    if (notificationId === EXTRACTION_NOTIFICATION_ID) {
+      void chrome.notifications.clear(notificationId);
+      void openEventsTab();
+      return;
+    }
+    void handleOverdueNotificationAction(notificationId);
   });
 
-  chrome.notifications.onButtonClicked.addListener((notificationId) => {
-    if (notificationId !== EXTRACTION_NOTIFICATION_ID) return;
-    void chrome.notifications.clear(notificationId);
-    void openEventsTab();
+  chrome.notifications.onButtonClicked.addListener((notificationId, buttonIndex) => {
+    if (notificationId === EXTRACTION_NOTIFICATION_ID) {
+      void chrome.notifications.clear(notificationId);
+      void openEventsTab();
+      return;
+    }
+    void handleOverdueNotificationAction(notificationId, buttonIndex);
   });
 
   chrome.notifications.onClosed.addListener((notificationId) => {

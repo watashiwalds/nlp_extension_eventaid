@@ -76,7 +76,7 @@ describe('cải thiện sau nghiệm thu phiên 2', () => {
 
     const html = renderApp(store.get());
     expect(html).toContain('data-action="delete-unlinked-documents"');
-    expect(html).toContain('Nội dung không liên kết');
+    expect(html).toContain('Nội dung đã quét chưa dùng (1)');
 
     const event = makeEvent(
       {
@@ -113,8 +113,8 @@ describe('cải thiện sau nghiệm thu phiên 2', () => {
     store.set({ tab: 'events', events: [event] });
 
     const html = renderApp(store.get());
-    expect(html).toContain('TH11');
-    expect(html).toContain('20');
+    expect(html).toContain('20/11/2026');
+    expect(html).toContain('Chưa rõ giờ');
     expect(html).not.toContain('CHƯA RÕ');
   });
 });

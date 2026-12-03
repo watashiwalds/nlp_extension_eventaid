@@ -8,76 +8,85 @@ import {
   escapeHtml,
   icon,
   primaryButton,
-  secondaryButton,
   sectionHeader,
 } from '../components';
 
-function profileFormView(state: AppState): string {
+export function profileFormView(state: AppState): string {
   const form = state.profileForm;
   const values = form.values;
   const errors = form.errors;
   const editing = editingProfile(state);
   const errorList = [...new Set(Object.values(errors))];
+  const openExtra = Boolean(
+    errors.email || errors.nicknames || errors.notes || values.email || values.nicknames || values.notes,
+  );
 
-  return `<div class="stack">
-    <div class="view-head">
-      <div>
-        <h2>${editing ? 'Sửa hồ sơ' : 'Hồ sơ mới'}</h2>
-        <p class="muted small">Hồ sơ mô tả một người để gắn vào sự kiện.</p>
+  return `<div class="modal-backdrop open" data-action="cancel-profile-form" data-backdrop="true">
+    <div class="modal-dialog active" role="dialog" aria-modal="true" aria-labelledby="profile-form-title">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="profile-form-title">${editing ? 'Sửa hồ sơ' : 'Thêm hồ sơ liên quan'}</div>
+          <div class="muted small">Hồ sơ mô tả một người để tự động gắn vào sự kiện.</div>
+        </div>
+        <button type="button" class="toast-close" data-action="cancel-profile-form" aria-label="Đóng">×</button>
       </div>
-      ${secondaryButton('cancel-profile-form', 'Quay lại')}
+      ${
+        errorList.length > 0
+          ? `<div class="alert alert--danger" role="alert">${icon('alert')}<div><strong>Chưa lưu được hồ sơ.</strong><ul>${errorList
+              .map((message) => `<li>${escapeHtml(message)}</li>`)
+              .join('')}</ul></div></div>`
+          : ''
+      }
+      <form id="profile-form" class="form" novalidate>
+        <div class="form-field ${errors.name ? 'field--error' : ''}">
+          <label class="form-label" for="profile-name">Tên hồ sơ <span class="required">*</span></label>
+          <input class="form-input" id="profile-name" name="name" value="${escapeAttr(values.name)}" maxlength="80" placeholder="Ví dụ: Nguyễn Minh An">
+          ${errors.name ? `<p class="field__error">${escapeHtml(errors.name)}</p>` : ''}
+        </div>
+        <div class="form-grid-2">
+          <div class="form-field ${errors.role ? 'field--error' : ''}">
+            <label class="form-label" for="profile-role">Vai trò</label>
+            <input class="form-input" id="profile-role" name="role" value="${escapeAttr(values.role)}" maxlength="80" placeholder="Sinh viên">
+            ${errors.role ? `<p class="field__error">${escapeHtml(errors.role)}</p>` : ''}
+          </div>
+          <div class="form-field ${errors.org ? 'field--error' : ''}">
+            <label class="form-label" for="profile-org">Đơn vị / Lớp</label>
+            <input class="form-input" id="profile-org" name="org" value="${escapeAttr(values.org)}" maxlength="120" placeholder="Trường / công ty">
+            ${errors.org ? `<p class="field__error">${escapeHtml(errors.org)}</p>` : ''}
+          </div>
+        </div>
+        <div class="form-field ${errors.keywords ? 'field--error' : ''}">
+          <label class="form-label" for="profile-keywords">Từ khoá tự động gắn hồ sơ</label>
+          <input class="form-input" id="profile-keywords" name="keywords" value="${escapeAttr(values.keywords)}" placeholder="đồ án, lớp CNTT, câu lạc bộ…">
+          ${errors.keywords ? `<p class="field__error">${escapeHtml(errors.keywords)}</p>` : ''}
+        </div>
+
+        <details class="about" ${openExtra ? 'open' : ''}>
+          <summary>Tuỳ chọn thêm (email, biệt danh, ghi chú)</summary>
+          <div class="form-field ${errors.email ? 'field--error' : ''}">
+            <label class="form-label" for="profile-email">Email</label>
+            <input class="form-input" id="profile-email" name="email" type="email" value="${escapeAttr(values.email)}" placeholder="ban@example.com">
+            ${errors.email ? `<p class="field__error">${escapeHtml(errors.email)}</p>` : ''}
+          </div>
+          <div class="form-field ${errors.nicknames ? 'field--error' : ''}">
+            <label class="form-label" for="profile-nicknames">Biệt danh</label>
+            <input class="form-input" id="profile-nicknames" name="nicknames" value="${escapeAttr(values.nicknames)}" placeholder="Cách nhau bằng dấu phẩy">
+            <p class="field__hint">Dùng để nhận ra hồ sơ khi tên xuất hiện khác đi trong văn bản.</p>
+            ${errors.nicknames ? `<p class="field__error">${escapeHtml(errors.nicknames)}</p>` : ''}
+          </div>
+          <div class="form-field ${errors.notes ? 'field--error' : ''}">
+            <label class="form-label" for="profile-notes">Ghi chú</label>
+            <textarea class="form-input" id="profile-notes" name="notes" rows="2" maxlength="500">${escapeHtml(values.notes)}</textarea>
+            ${errors.notes ? `<p class="field__error">${escapeHtml(errors.notes)}</p>` : ''}
+          </div>
+        </details>
+
+        <div class="modal-actions">
+          <button type="button" class="btn" data-action="cancel-profile-form">Huỷ</button>
+          <button type="submit" class="btn btn--primary">${editing ? 'Lưu thay đổi' : 'Lưu hồ sơ'}</button>
+        </div>
+      </form>
     </div>
-    ${
-      errorList.length > 0
-        ? `<div class="alert alert--danger" role="alert">${icon('alert')}<div><strong>Chưa lưu được hồ sơ.</strong><ul>${errorList
-            .map((message) => `<li>${escapeHtml(message)}</li>`)
-            .join('')}</ul></div></div>`
-        : ''
-    }
-    <form id="profile-form" class="card form" novalidate>
-      <div class="field ${errors.name ? 'field--error' : ''}">
-        <label class="field__label" for="profile-name">Tên <span class="required">*</span></label>
-        <input class="input" id="profile-name" name="name" value="${escapeAttr(values.name)}" maxlength="80" placeholder="Ví dụ: Nguyễn Minh An">
-        ${errors.name ? `<p class="field__error">${escapeHtml(errors.name)}</p>` : ''}
-      </div>
-      <div class="grid-2">
-        <div class="field ${errors.role ? 'field--error' : ''}">
-          <label class="field__label" for="profile-role">Chức vị</label>
-          <input class="input" id="profile-role" name="role" value="${escapeAttr(values.role)}" maxlength="80" placeholder="Sinh viên">
-          ${errors.role ? `<p class="field__error">${escapeHtml(errors.role)}</p>` : ''}
-        </div>
-        <div class="field ${errors.org ? 'field--error' : ''}">
-          <label class="field__label" for="profile-org">Đơn vị</label>
-          <input class="input" id="profile-org" name="org" value="${escapeAttr(values.org)}" maxlength="120" placeholder="Trường / công ty">
-          ${errors.org ? `<p class="field__error">${escapeHtml(errors.org)}</p>` : ''}
-        </div>
-      </div>
-      <div class="field ${errors.email ? 'field--error' : ''}">
-        <label class="field__label" for="profile-email">Email</label>
-        <input class="input" id="profile-email" name="email" type="email" value="${escapeAttr(values.email)}" placeholder="ban@example.com">
-        ${errors.email ? `<p class="field__error">${escapeHtml(errors.email)}</p>` : ''}
-      </div>
-      <div class="field ${errors.nicknames ? 'field--error' : ''}">
-        <label class="field__label" for="profile-nicknames">Biệt danh</label>
-        <input class="input" id="profile-nicknames" name="nicknames" value="${escapeAttr(values.nicknames)}" placeholder="Cách nhau bằng dấu phẩy">
-        <p class="field__hint">Dùng để nhận ra hồ sơ khi tên xuất hiện khác đi trong văn bản.</p>
-        ${errors.nicknames ? `<p class="field__error">${escapeHtml(errors.nicknames)}</p>` : ''}
-      </div>
-      <div class="field ${errors.keywords ? 'field--error' : ''}">
-        <label class="field__label" for="profile-keywords">Từ khoá</label>
-        <input class="input" id="profile-keywords" name="keywords" value="${escapeAttr(values.keywords)}" placeholder="đồ án, lớp CNTT, câu lạc bộ…">
-        ${errors.keywords ? `<p class="field__error">${escapeHtml(errors.keywords)}</p>` : ''}
-      </div>
-      <div class="field ${errors.notes ? 'field--error' : ''}">
-        <label class="field__label" for="profile-notes">Ghi chú</label>
-        <textarea class="input input--textarea" id="profile-notes" name="notes" rows="3" maxlength="500">${escapeHtml(values.notes)}</textarea>
-        ${errors.notes ? `<p class="field__error">${escapeHtml(errors.notes)}</p>` : ''}
-      </div>
-      <div class="form__actions">
-        <button type="submit" class="btn btn--primary">${icon('check')}<span>${editing ? 'Lưu thay đổi' : 'Tạo hồ sơ'}</span></button>
-        <button type="button" class="btn btn--ghost" data-action="cancel-profile-form">Huỷ</button>
-      </div>
-    </form>
   </div>`;
 }
 
@@ -88,7 +97,11 @@ function profileCard(profile: AppState['profiles'][number], state: AppState): st
     <div class="profile-card__body">
       <div class="profile-card__head">
         <h3>${escapeHtml(profile.name)}</h3>
-        ${badge(`${eventCount} sự kiện`, eventCount > 0 ? 'primary' : 'muted')}
+        ${
+          eventCount > 0
+            ? `<button type="button" class="link-btn" data-action="goto-events-profile" data-profile-id="${escapeAttr(profile.id)}" title="Xem sự kiện của hồ sơ này">${badge(`${eventCount} sự kiện`, 'primary')}</button>`
+            : badge(`${eventCount} sự kiện`, 'muted')
+        }
       </div>
       ${profileSubtitle(profile) ? `<p class="muted small">${escapeHtml(profileSubtitle(profile))}</p>` : ''}
       ${profile.email ? `<p class="muted small">${escapeHtml(profile.email)}</p>` : ''}
@@ -109,8 +122,6 @@ function profileCard(profile: AppState['profiles'][number], state: AppState): st
 }
 
 export function profilesView(state: AppState): string {
-  if (state.profileForm.open) return profileFormView(state);
-
   const profiles = sortProfiles(state.profiles);
   return `<div class="stack">
     <div class="view-head">
@@ -118,23 +129,23 @@ export function profilesView(state: AppState): string {
         <h2>Hồ sơ</h2>
         <p class="muted small">${profiles.length} hồ sơ · dùng để gắn sự kiện với người liên quan</p>
       </div>
-      ${primaryButton('new-profile', 'Tạo hồ sơ', 'plus')}
+      ${profiles.length === 0 ? '' : primaryButton('new-profile', 'Tạo hồ sơ', 'plus')}
     </div>
     ${
       profiles.length === 0
-        ? emptyState({
+        ? `${emptyState({
             iconName: 'user',
             title: 'Chưa có hồ sơ',
             description:
               'Tạo hồ sơ cho bản thân (và người thân, đồng nghiệp) để mỗi sự kiện biết liên quan đến ai.',
             actions: primaryButton('new-profile', 'Tạo hồ sơ đầu tiên', 'plus'),
-          })
+          })}
+          <section class="card card--muted">
+            ${sectionHeader('Vì sao cần hồ sơ?')}
+            <p class="small muted">Hồ sơ là danh sách tên, biệt danh và từ khoá của những người liên quan —
+            giúp gắn sự kiện đúng người và tránh nhầm lẫn khi có nhiều kế hoạch.</p>
+          </section>`
         : `<div class="profile-list">${profiles.map((profile) => profileCard(profile, state)).join('')}</div>`
     }
-    <section class="card card--muted">
-      ${sectionHeader('Vì sao cần hồ sơ?')}
-      <p class="small muted">Hồ sơ là danh sách tên, biệt danh và từ khoá của những người liên quan —
-      giúp gắn sự kiện đúng người và tránh nhầm lẫn khi có nhiều kế hoạch.</p>
-    </section>
   </div>`;
 }

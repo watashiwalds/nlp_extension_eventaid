@@ -55,6 +55,11 @@ async function startCapture(): Promise<void> {
     return;
   }
 
+  if (scanButton instanceof HTMLButtonElement) {
+    scanButton.disabled = true;
+    scanButton.textContent = 'Đang mở bảng điều khiển…';
+  }
+
   // Ghi cờ trước (không await) để side panel nhận việc ngay khi mở, rồi mới mở panel
   // để không làm mất "user gesture" mà chrome.sidePanel.open yêu cầu.
   void chrome.storage.session.set({ [PENDING_CAPTURE_KEY]: { requestedAt: Date.now() } });
@@ -62,6 +67,10 @@ async function startCapture(): Promise<void> {
     await openSidePanel(tabId);
     window.close();
   } catch {
+    if (scanButton instanceof HTMLButtonElement) {
+      scanButton.disabled = false;
+      scanButton.textContent = 'Đọc & Tìm lịch trình';
+    }
     setStatus('Không mở được side panel. Hãy bấm biểu tượng extension rồi chọn “Mở bảng điều khiển”.', 'warning');
   }
 }
@@ -74,9 +83,17 @@ panelButton?.addEventListener('click', () => {
   void (async () => {
     try {
       const tabId = currentTab?.id ?? (await activeTab())?.id;
+      if (panelButton instanceof HTMLButtonElement) {
+        panelButton.disabled = true;
+        panelButton.textContent = 'Đang mở…';
+      }
       await openSidePanel(tabId);
       window.close();
     } catch {
+      if (panelButton instanceof HTMLButtonElement) {
+        panelButton.disabled = false;
+        panelButton.textContent = 'Mở bảng điều khiển';
+      }
       setStatus('Không mở được side panel cho tab này.', 'warning');
     }
   })();

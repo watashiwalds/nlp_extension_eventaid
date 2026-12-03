@@ -88,10 +88,12 @@ export function applyFilterFromForm(form: HTMLFormElement): void {
   const statusValue = valueOf(form, 'status');
   const labelValue = valueOf(form, 'label');
   const tagValue = valueOf(form, 'tag').trim();
+  const profileIdValue = valueOf(form, 'profileId');
   const status = state.reviewMode ? 'nhap' : (STATUS_VALUES.find((item) => item === statusValue) ?? 'all');
   const label = LABEL_VALUES.find((item) => item === labelValue) ?? 'all';
+  const profileId = profileIdValue && profileIdValue !== 'all' ? profileIdValue : 'all';
   store.set({
-    eventFilter: { status, label, tag: tagValue || 'all', query: valueOf(form, 'query') },
+    eventFilter: { status, label, tag: tagValue || 'all', profileId, query: valueOf(form, 'query') },
     selectedDraftIds: [],
   });
 }
@@ -103,6 +105,7 @@ export function clearFilter(): void {
       status: state.reviewMode ? 'nhap' : 'all',
       label: 'all',
       tag: 'all',
+      profileId: 'all',
       query: '',
     },
     selectedDraftIds: [],

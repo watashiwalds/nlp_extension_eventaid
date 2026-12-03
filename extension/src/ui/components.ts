@@ -99,10 +99,33 @@ export function emptyState(options: {
   </div>`;
 }
 
-export function toastHtml(toast: { tone: ToastTone; message: string }): string {
-  return `<div class="toast toast--${toast.tone}" role="status">
-    <span>${escapeHtml(toast.message)}</span>
-    <button type="button" class="toast__close" data-action="hide-toast" aria-label="Đóng">×</button>
+export function toastHtml(toast: { tone: ToastTone; message: string; undoEvent?: unknown }): string {
+  return `<div class="toast toast--${toast.tone} show" role="status" aria-live="polite"><div class="toast-body"><span class="toast-dot"></span><span>${escapeHtml(toast.message)}</span></div><div class="toast-actions">${toast.undoEvent ? '<button type="button" class="toast-undo" data-action="undo-delete">Hoàn tác</button>' : ''}<button type="button" class="toast-close" data-action="hide-toast" aria-label="Đóng">×</button></div></div>`;
+}
+
+export function confirmModalHtml(modal: {
+  title: string;
+  message: string;
+  alertText?: string;
+  confirmLabel: string;
+  secondaryLabel?: string;
+  tone?: 'primary' | 'danger';
+}): string {
+  const tone = modal.tone === 'danger' ? 'btn--danger' : 'btn--primary';
+  return `<div class="modal-backdrop open" data-action="confirm-close" data-backdrop="true">
+    <div class="modal-dialog active" role="dialog" aria-modal="true" aria-label="${escapeAttr(modal.title)}">
+      <div class="modal-head">
+        <div class="modal-title">${escapeHtml(modal.title)}</div>
+        <button type="button" class="toast-close" data-action="confirm-close" aria-label="Đóng">×</button>
+      </div>
+      ${modal.alertText ? `<div class="alert-box">${escapeHtml(modal.alertText)}</div>` : ''}
+      <div class="modal-desc">${escapeHtml(modal.message)}</div>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-action="confirm-close">Huỷ bỏ</button>
+        ${modal.secondaryLabel ? `<button type="button" class="btn" data-action="confirm-secondary">${escapeHtml(modal.secondaryLabel)}</button>` : ''}
+        <button type="button" class="btn ${tone}" data-action="confirm-accept">${escapeHtml(modal.confirmLabel)}</button>
+      </div>
+    </div>
   </div>`;
 }
 

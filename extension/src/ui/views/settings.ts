@@ -55,8 +55,8 @@ function providerChoices(llm: LlmSettings): string {
   const consentCount = Object.keys(llm.consentByOrigin).length;
 
   return `<section class="card">
-    ${sectionHeader('Nơi chạy suy luận')}
-    <p class="muted small">Mặc định chạy trên máy này. Nội dung chỉ rời trình duyệt khi bạn chọn endpoint ngoài và đồng ý cho đúng origin.</p>
+    ${sectionHeader('Trợ lý AI xử lý lịch trình')}
+    <p class="muted small">Chọn nơi xử lý AI. Dữ liệu chỉ rời trình duyệt khi bạn chọn dùng dịch vụ đám mây.</p>
     <form id="llm-settings-form" class="form" novalidate>
       <fieldset class="provider-choices">
         <legend class="provider-choices__legend">Nơi chạy suy luận</legend>
@@ -65,10 +65,8 @@ function providerChoices(llm: LlmSettings): string {
             remote ? '' : 'checked'
           }>
           <span class="provider-option__body">
-            <span class="provider-option__title">Máy này ${badge('Mặc định', 'success')}</span>
-            <span class="muted small">llama-server tại <code>${escapeHtml(localEndpoint)}</code> · ${
-              localModel ? `model ${escapeHtml(localModel)}` : 'model đang nạp'
-            }</span>
+            <span class="provider-option__title">Máy này ${badge('Riêng tư', 'success')}</span>
+            <span class="muted small">Chạy trực tiếp trên máy cá nhân (<code>${escapeHtml(localEndpoint)}</code>)</span>
           </span>
         </label>
         <label class="provider-option">
@@ -76,8 +74,8 @@ function providerChoices(llm: LlmSettings): string {
             remote ? 'checked' : ''
           }>
           <span class="provider-option__body">
-            <span class="provider-option__title">Endpoint khác ${badge('OpenAI-compatible', 'info')}</span>
-            <span class="muted small">Gemini, dịch vụ OpenAI-compatible hoặc máy trạm qua Cloudflared.</span>
+            <span class="provider-option__title">Google Gemini / API ngoài ${badge('Nhanh', 'info')}</span>
+            <span class="muted small">Chỉ cần dán API Key Gemini (hoặc endpoint tương thích OpenAI).</span>
           </span>
         </label>
       </fieldset>
@@ -91,35 +89,42 @@ function providerChoices(llm: LlmSettings): string {
       </div>
 
       <div class="provider-config" data-provider-panel="openai-compatible" ${remote ? '' : 'hidden'}>
-        ${field({
-          id: 'llm-endpoint',
-          label: 'Base URL',
-          control: textInput('llm-endpoint', 'endpoint', remoteEndpoint, {
-            placeholder: 'https://api.example.com/v1',
-          }),
-          hint: 'Phần trước /chat/completions, thường kết thúc bằng /v1. Endpoint ngoài bắt buộc HTTPS.',
-        })}
-        ${field({
-          id: 'llm-model',
-          label: 'Tên model (không bắt buộc)',
-          control: textInput('llm-model', 'model', llm.model, {
-            placeholder: 'Để trống = tự dò model chat từ /models',
-          }),
-          hint: 'Để trống để extension tự dò model chat đầu tiên (bỏ qua model embedding); chỉ nhập khi muốn ghi đè. Với Gemini, nhập tên như gemini-3.8-flash (có thể kèm tiền tố models/).',
-        })}
+        <div class="preset-row">
+          <span class="muted small">Chọn nhanh dịch vụ:</span>
+          <button type="button" class="btn btn--small btn--secondary" data-action="preset-gemini">${icon('link')}<span>Điền sẵn Gemini</span></button>
+        </div>
         <div class="field">
-          <label class="field__label" for="llm-api-key">API key (nếu endpoint yêu cầu)</label>
+          <label class="field__label" for="llm-api-key">API key</label>
           ${textInput('llm-api-key', 'apiKey', llm.apiKey, {
             type: 'password',
-            placeholder: 'Chỉ lưu trên máy này',
+            placeholder: 'Dán API key vào đây (chỉ lưu trên máy này)',
           })}
-          <p class="field__hint">Gửi trong header Authorization, không đưa vào URL hay tệp xuất JSON.</p>
+          <p class="field__hint">Không đưa vào URL hay tệp xuất JSON.</p>
           <div class="form__actions">
             <button type="button" class="btn btn--small btn--danger-ghost" data-action="delete-llm-key" ${
               llm.apiKey ? '' : 'disabled'
             }>${icon('trash')}<span>Xoá key đã lưu</span></button>
           </div>
         </div>
+        <details class="about" ${remoteEndpoint ? '' : 'open'}>
+          <summary>Địa chỉ máy chủ (Base URL) &amp; Tên model</summary>
+          ${field({
+            id: 'llm-endpoint',
+            label: 'Base URL',
+            control: textInput('llm-endpoint', 'endpoint', remoteEndpoint, {
+              placeholder: 'https://api.example.com/v1',
+            }),
+            hint: 'Endpoint ngoài bắt buộc HTTPS. Bấm “Điền sẵn Gemini” ở trên để tự điền.',
+          })}
+          ${field({
+            id: 'llm-model',
+            label: 'Tên model (không bắt buộc)',
+            control: textInput('llm-model', 'model', llm.model, {
+              placeholder: 'Để trống = tự động chọn model mới nhất',
+            }),
+            hint: 'Để trống để extension tự chọn model chat mới nhất.',
+          })}
+        </details>
 
         <div class="consent-box">
           <p class="consent-box__title">${icon('alert')} Quyền gửi dữ liệu</p>

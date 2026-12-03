@@ -9,7 +9,7 @@ import { messageOf, valueOf } from './shared';
 type FilterHealthTone = 'checking' | 'ok' | 'error' | 'warning';
 
 /** Cổng đã khai báo trong `host_permissions` và `connect-src` của manifest. */
-const ALLOWED_FILTER_PORTS = new Set(['8000', '8081']);
+const ALLOWED_FILTER_PORTS = new Set(['8000', '8081', '8082']);
 const ALLOWED_FILTER_HOSTS = new Set(['127.0.0.1', 'localhost']);
 
 export type FilterEndpointCheck = { ok: true } | { ok: false; message: string };
@@ -42,7 +42,7 @@ export function validateFilterEndpoint(raw: string): FilterEndpointCheck {
     : {
         ok: false,
         message:
-          'Chỉ hỗ trợ dịch vụ sàng lọc cục bộ tại 127.0.0.1 hoặc localhost, cổng 8000/8081.',
+          'Chỉ hỗ trợ dịch vụ sàng lọc cục bộ tại 127.0.0.1 hoặc localhost, cổng 8000/8081/8082.',
       };
 }
 

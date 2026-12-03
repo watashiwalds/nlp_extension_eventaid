@@ -55,6 +55,7 @@ beforeEach(() => {
     filterScreenEnabled: true,
     extraction: null,
     lastExtraction: null,
+    advancedOptionsOpen: true,
     toast: null,
     busy: null,
   });
@@ -65,11 +66,11 @@ afterEach(() => {
 });
 
 describe('checkbox và kết luận sàng lọc ở tab Quét nội dung', () => {
-  it('hiện checkbox khi chế độ sàng lọc đang bật', () => {
+  it('hiện checkbox khi chế độ sàng lọc đang bật và không hiện chip trạng thái thừa', () => {
+    store.set({ contentFilter: { ...DEFAULT_FILTER_SETTINGS, mode: 'screen' } });
     const html = renderApp(store.get());
     expect(html).toContain('data-action="toggle-filter-screen"');
-    expect(html).toContain('Sàng lọc nội dung trước khi trích xuất');
-    expect(html).toContain('Chế độ chỉ báo cáo');
+    expect(html).not.toContain('class="filter-status-chip"');
   });
 
   it('ẩn checkbox khi chế độ là off', () => {
@@ -88,7 +89,7 @@ describe('checkbox và kết luận sàng lọc ở tab Quét nội dung', () =>
     const html = renderApp(store.get());
 
     expect(html).toContain('Sàng lọc:');
-    expect(html).toContain('không thấy nội dung công việc');
+    expect(html).toContain('không thấy nội dung lịch trình');
     expect(html).toContain('chắc chắn 91%');
     expect(html).toContain('đã bỏ qua lần gọi LLM');
     expect(html).toContain('1,8 s');
@@ -134,7 +135,8 @@ describe('checkbox và kết luận sàng lọc ở tab Quét nội dung', () =>
   it('không hiện kết luận của tài liệu khác', () => {
     store.set({ lastExtraction: summary({ documentId: 'doc_khac' }) });
     const html = renderApp(store.get());
-    expect(html).not.toContain('Sàng lọc:');
+    expect(html).not.toContain('class="screening-result"');
+    expect(html).not.toContain('không thấy nội dung lịch trình');
   });
 });
 

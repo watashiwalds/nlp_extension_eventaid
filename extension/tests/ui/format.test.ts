@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatCharCount, truncationText } from '../../src/ui/format';
+import { formatCharCount, truncationText, weekdayShort } from '../../src/ui/format';
 
 describe('format UI', () => {
   it('định dạng số ký tự theo vi-VN', () => {
@@ -12,5 +12,13 @@ describe('format UI', () => {
     expect(text).toContain('Số đoạn tối đa');
     expect(text).toContain('Ký tự mỗi đoạn');
     expect(text).toContain('Cài đặt');
+  });
+
+  it('trả về thứ viết tắt trong tuần', () => {
+    // 2026-10-21 là Thứ Tư (T4)
+    expect(weekdayShort('2026-10-21T09:00')).toBe('T4');
+    // 2026-10-25 là Chủ Nhật (CN)
+    expect(weekdayShort('2026-10-25')).toBe('CN');
+    expect(weekdayShort('')).toBe('');
   });
 });

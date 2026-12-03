@@ -1,4 +1,5 @@
-import { activeTabId, captureTab } from '../../platform/capture/tab';
+import { activeTab, captureTab } from '../../platform/capture/tab';
+import { ensureHostPermission, needsHostPermission } from '../../platform/permissions';
 import { parseCapture, parsePastedText } from '../../platform/capture/parse';
 import { deleteDocument } from '../../platform/storage/db';
 import { unlinkedDocuments } from '../../core/documents';
@@ -17,15 +18,28 @@ export interface CaptureOptions {
   ignoreSelection?: boolean;
 }
 
-export async function captureCurrentPage(options: CaptureOptions = {}): Promise<void> {
-  if (capturing) return;
+export async function captureCurrentPage(options: CaptureOptions = {}): Promise<boolean> {
+  if (capturing) return false;
   capturing = true;
   store.set({ busy: 'Đang đọc trang…' });
   const started = performance.now();
   try {
-    const tabId = await activeTabId();
-    if (tabId === null) throw new Error('Không tìm thấy tab đang hoạt động.');
-    const captured = await captureTab(tabId);
+    const tab = await activeTab();
+    if (!tab?.id) throw new Error('Không tìm thấy tab đang hoạt động.');
+    let captured;
+    try {
+      captured = await captureTab(tab.id);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '';
+      const isPerm = /cannot access|permission/i.test(msg);
+      if (isPerm && tab.url && needsHostPermission(tab.url)) {
+        const perm = await ensureHostPermission(tab.url);
+        if (perm.granted) captured = await captureTab(tab.id);
+        else throw err;
+      } else {
+        throw err;
+      }
+    }
     const fallbackSelection = options.ignoreSelection
       ? ''
       : options.selectionFallback?.trim() ?? '';
@@ -57,40 +71,50 @@ export async function captureCurrentPage(options: CaptureOptions = {}): Promise<
       document,
       `Đã đọc ${formatCharCount(document.charCount)} trong ${elapsed} ms${methodNote}.${sizeNote}${dynamicNote}`,
     );
+    return true;
   } catch (error) {
     showToast('error', messageOf(error));
+    return false;
   } finally {
     capturing = false;
     store.set({ busy: null });
   }
 }
 
-export async function savePastedText(form: HTMLFormElement): Promise<void> {
+export async function savePastedText(form: HTMLFormElement): Promise<boolean> {
   const text = valueOf(form, 'text');
   if (!text.trim()) {
     showToast('error', 'Nội dung dán vào đang trống.');
-    return;
+    return false;
   }
   store.set({ busy: 'Đang lưu nội dung…' });
   try {
     const document = parsePastedText(valueOf(form, 'title'), text);
+    store.set({ pasteDraft: { title: '', text: '' } });
     await persistDocument(document, `Đã lưu ${documentSummary(document)} từ văn bản dán.`);
+    return true;
   } catch (error) {
     showToast('error', messageOf(error));
+    return false;
   } finally {
     store.set({ busy: null });
   }
 }
 
-export function deleteActiveDocumentAction(): void {
-  const doc = activeDocument(store.get());
+function confirmDeleteDocument(documentId: string): void {
+  const doc = store.get().documents.find((item) => item.documentId === documentId);
   if (!doc) return;
   if (!window.confirm(`Xoá nội dung “${doc.title}”? Các sự kiện đã tạo vẫn được giữ.`)) return;
   void (async () => {
     try {
       await deleteDocument(doc.documentId);
+      const currentActive = store.get().activeDocumentId;
       const documents = store.get().documents.filter((item) => item.documentId !== doc.documentId);
-      store.set({ documents, activeDocumentId: documents[0]?.documentId ?? null });
+      const nextActive =
+        currentActive && currentActive !== doc.documentId && documents.some((item) => item.documentId === currentActive)
+          ? currentActive
+          : documents[0]?.documentId ?? null;
+      store.set({ documents, activeDocumentId: nextActive });
       showToast('success', 'Đã xoá nội dung đã đọc.');
     } catch (error) {
       showToast('error', messageOf(error));
@@ -98,9 +122,35 @@ export function deleteActiveDocumentAction(): void {
   })();
 }
 
+export function deleteActiveDocumentAction(): void {
+  const doc = activeDocument(store.get());
+  if (doc) confirmDeleteDocument(doc.documentId);
+}
+
+export function deleteDocumentByIdAction(documentId: string): void {
+  confirmDeleteDocument(documentId);
+}
+
 export function selectDocument(documentId: string): void {
-  if (!store.get().documents.some((doc) => doc.documentId === documentId)) return;
-  store.set({ activeDocumentId: documentId, expandedDocument: false });
+  const doc = store.get().documents.find((item) => item.documentId === documentId);
+  if (!doc) return;
+  if (doc.source === 'paste' || doc.source === 'selection') {
+    store.set({
+      activeDocumentId: documentId,
+      captureSourceMode: 'paste',
+      pasteDraft: { title: doc.title ?? '', text: doc.text ?? '' },
+      expandedDocument: false,
+      pasteOpen: true,
+    });
+    showToast('info', 'Đã nạp văn bản vào khung soạn thảo');
+    return;
+  }
+  store.set({
+    activeDocumentId: documentId,
+    captureSourceMode: 'active_tab',
+    expandedDocument: false,
+    pasteOpen: false,
+  });
 }
 
 /** Xoá các nội dung không còn được sự kiện nào tham chiếu; giữ nguyên sự kiện. */

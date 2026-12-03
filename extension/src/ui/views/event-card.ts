@@ -1,23 +1,18 @@
 import {
-  CONFIDENCE_HINT,
-  CONFIDENCE_TEXT,
   LABEL_TEXT,
-  ORIGIN_TEXT,
-  SOURCE_TEXT,
   STATUS_TEXT,
-  STATUS_TONE,
   UNCERTAIN_TEXT,
 } from '../../shared/constants';
 import type { DateTimeRef, Event } from '../../shared/contracts';
 import {
-  eventTiming,
+  classifyEventDisplayKind,
   isOngoing,
   isOverdue,
   nextStatusOptions,
 } from '../../core/events';
-import { formatDate, formatDateTimeLong, formatDuration, relativeLabel } from '../../core/dates';
-import { eventConfidenceLevel } from '../../core/extraction/confidence';
-import { DUPLICATE_REASON_TEXT } from '../../core/extraction/similar';
+import type { EventDisplayKind } from '../../core/events';
+import { formatDate, formatDateTimeLong, formatDuration, relativeDayLabel } from '../../core/dates';
+import { DUPLICATE_REASON_TEXT, isSummaryRedundant } from '../../core/extraction/similar';
 import type { DuplicateSuggestion } from '../../core/extraction/similar';
 import type { AppState } from '../store';
 import {
@@ -27,20 +22,12 @@ import {
   escapeHtml,
   icon,
 } from '../components';
-import { dayOfMonth, hostnameOf, monthShort, shorten } from '../format';
+import { shorten } from '../format';
 
 const STATUS_ACTION_LABEL: Record<string, string> = {
-  dang_theo_doi: 'Theo dõi',
+  dang_theo_doi: 'Chưa hoàn thành',
   hoan_thanh: '✓ Đã xong',
-  huy: 'Huỷ',
-  nhap: 'Về nháp',
-};
-
-const TIMING_TEXT: Record<string, string> = {
-  ongoing: 'Đang diễn ra',
-  upcoming: 'Sắp diễn ra',
-  past: 'Đã qua',
-  unknown: 'Chưa xác định',
+  nhap: 'Chuyển về chưa lưu',
 };
 
 export interface EventCardOptions {
@@ -68,14 +55,6 @@ function dateRefHtml(ref: DateTimeRef | null, fallback = ''): string {
     return `<span class="warn-text">Chưa xác định</span> <span class="muted small">(nguồn: ${escapeHtml(ref.raw)})</span>`;
   }
   return escapeHtml(fallback) || '<span class="warn-text">Chưa xác định</span>';
-}
-
-function confidenceBadge(event: Event): string {
-  const level = eventConfidenceLevel(event);
-  if (!level) return '';
-  return `<span class="badge badge--info" title="${escapeAttr(CONFIDENCE_HINT)}" aria-label="Máy tự báo: ${escapeAttr(
-    CONFIDENCE_TEXT[level],
-  )}. ${escapeAttr(CONFIDENCE_HINT)}">Máy tự báo: ${escapeHtml(CONFIDENCE_TEXT[level])}</span>`;
 }
 
 function suggestionDate(event: Event): string {
@@ -122,106 +101,78 @@ function duplicateBlock(event: Event, suggestions: DuplicateSuggestion[]): strin
   </div>`;
 }
 
-function sourceBlock(event: Event): string {
-  if (event.sources.length === 0) {
-    return '<p class="muted small">Sự kiện tạo thủ công, không có nguồn trích.</p>';
-  }
-  return event.sources
+function quoteSection(event: Event): string {
+  const withQuote = event.sources.filter((s) => Boolean(s.quote?.trim()));
+  const withUrl = event.sources.filter((s) => Boolean(s.url));
+  if (withQuote.length === 0 && withUrl.length === 0) return '';
+
+  const quotes = withQuote
     .map((source) => {
-      const quote = source.quote ?? '';
-      const quoteHtml =
+      const quote = source.quote!.trim();
+      const body =
         quote.length > 220
           ? `<details class="source-quote">
               <summary>Xem trích dẫn đầy đủ (${quote.length} ký tự)</summary>
               <blockquote>${escapeHtml(quote)}</blockquote>
             </details>`
-          : quote
-            ? `<blockquote>${escapeHtml(quote)}</blockquote>`
-            : '';
-      return `<div class="source-ref">
-        <div class="source-ref__head">${icon('link')}
-          ${
-            source.url
-              ? `<a href="${escapeAttr(source.url)}" target="_blank" rel="noreferrer noopener">${escapeHtml(
-                  shorten(source.title, 60),
-                )}</a>`
-              : `<span>${escapeHtml(shorten(source.title, 60))}</span>`
-          }
-          ${source.url ? `<span class="muted small">${escapeHtml(hostnameOf(source.url))}</span>` : ''}
-        </div>
-        ${source.url ? '' : `<p class="muted small">Loại nguồn: ${escapeHtml(SOURCE_TEXT[source.kind])}</p>`}
-        ${quoteHtml}
-        ${
-          source.url
-            ? `<a class="btn btn--small btn--secondary source-ref__open" href="${escapeAttr(
-                source.url,
-              )}" target="_blank" rel="noreferrer noopener">Mở nguồn</a>`
-            : ''
-        }
-      </div>`;
+          : `<blockquote class="event-quote">${escapeHtml(quote)}</blockquote>`;
+      const link = source.url
+        ? `<div class="source-ref__head">${icon('link')}<a href="${escapeAttr(source.url)}" target="_blank" rel="noreferrer noopener">${escapeHtml(shorten(source.title, 60))}</a></div>`
+        : '';
+      return `${link}${body}`;
     })
+    .join('');
+
+  if (quotes) return quotes;
+  return withUrl
+    .map(
+      (source) =>
+        `<div class="source-ref__head">${icon('link')}<a href="${escapeAttr(source.url!)}" target="_blank" rel="noreferrer noopener">${escapeHtml(shorten(source.title, 60))}</a></div>`,
+    )
     .join('');
 }
 
 function eventDetail(event: Event, state: AppState, suggestions: DuplicateSuggestion[]): string {
   const names = profileNames(event, state);
-  const ongoing = isOngoing(event);
+  const hasEnd = Boolean(
+    event.end?.value || event.end?.date || event.end?.raw || event.durationMinutes,
+  );
   const endText =
     event.end?.value || event.end?.date || event.end?.raw
       ? dateRefHtml(event.end)
       : event.durationMinutes
         ? escapeHtml(`Kéo dài ${formatDuration(event.durationMinutes)}`)
-        : '<span class="warn-text">Chưa xác định</span>';
-  const uncertain = event.validation.uncertain;
+        : '';
+  const isClosed = event.status === 'hoan_thanh' || event.status === 'huy';
+  const uncertain = isClosed ? [] : event.validation.uncertain;
+  const visibleSummary = event.summary.filter((line) => !isSummaryRedundant(event.title, line));
+  const quotesHtml = quoteSection(event);
+  const kindInfo = KIND_BADGE[classifyEventDisplayKind(event)];
+  const metaChips = [
+    `<span class="badge badge--sub ${kindInfo.cls}">${kindInfo.label}</span>`,
+    chip(LABEL_TEXT[event.label], 'label'),
+    ...event.tags.map((tag) => chip(tag, 'label')),
+    ...names.map((name) => chip(name)),
+  ].join('');
 
   return `<div class="event-detail">
     <dl class="detail-grid">
       <div><dt>Bắt đầu</dt><dd>${dateRefHtml(event.start)}</dd></div>
-      <div><dt>Kết thúc</dt><dd>${endText}</dd></div>
-      <div><dt>Diễn biến</dt><dd class="${ongoing ? 'ongoing-text' : ''}">${escapeHtml(
-        TIMING_TEXT[eventTiming(event)] ?? 'Chưa xác định',
-      )}</dd></div>
-      <div><dt>Nhãn</dt><dd>${escapeHtml(LABEL_TEXT[event.label])}</dd></div>
-      <div><dt>Nguồn tạo</dt><dd>${escapeHtml(ORIGIN_TEXT[event.origin])}${
-        event.origin === 'llm' ? '' : ' <span class="muted small">· bạn tự nhập</span>'
-      }</dd></div>
-      <div><dt>Độ tin cậy</dt><dd>${
-        event.origin === 'llm' ? confidenceBadge(event) : '<span class="muted small">—</span>'
-      }</dd></div>
-      <div><dt>Cập nhật</dt><dd>${escapeHtml(formatDateTimeLong(event.updatedAt))}</dd></div>
+      ${hasEnd ? `<div><dt>Kết thúc</dt><dd>${endText}</dd></div>` : ''}
     </dl>
 
-    <div class="detail-block">
-      <h4>Tóm tắt</h4>
-      ${
-        event.summary.length > 0
-          ? `<ul class="bullets">${event.summary.map((line) => `<li>${escapeHtml(line)}</li>`).join('')}</ul>`
-          : `<p class="muted small">Chưa có tóm tắt.</p>`
-      }
-    </div>
+    ${quotesHtml ? `<div class="detail-block">${quotesHtml}</div>` : ''}
 
-    <div class="detail-block">
-      <h4>Nhãn tuỳ chỉnh</h4>
-      ${
-        event.tags.length > 0
-          ? `<div class="chips">${event.tags.map((tag) => chip(tag, 'label')).join('')}</div>`
-          : `<p class="muted small">Chưa có nhãn tuỳ chỉnh.</p>`
-      }
-    </div>
+    ${metaChips ? `<div class="detail-block"><div class="chips">${metaChips}</div></div>` : ''}
 
-    <div class="detail-block">
-      <h4>Hồ sơ liên quan</h4>
-      ${
-        names.length > 0
-          ? `<div class="chips">${names.map((name) => chip(name, 'label')).join('')}</div>`
-          : `<p class="muted small">Chưa gắn hồ sơ.</p>`
-      }
-    </div>
-
-    <div class="detail-block">
-      <h4>Nguồn trích</h4>
-      ${sourceBlock(event)}
-    </div>
+    ${
+      visibleSummary.length > 0
+        ? `<div class="detail-block">
+            <h4>Tóm tắt</h4>
+            <ul class="bullets">${visibleSummary.map((line) => `<li>${escapeHtml(line)}</li>`).join('')}</ul>
+          </div>`
+        : ''
+    }
 
     ${
       uncertain.length > 0
@@ -238,15 +189,19 @@ function eventDetail(event: Event, state: AppState, suggestions: DuplicateSugges
 
     <div class="event-detail__actions">
       ${nextStatusOptions(event)
+        .filter((status) => (event.status === 'hoan_thanh' || event.status === 'huy') && status === 'dang_theo_doi')
         .map(
           (status) =>
-            `<button type="button" class="btn btn--small btn--${
-              status === 'huy' ? 'danger-ghost' : 'secondary'
-            }" data-action="set-status" data-status="${status}" data-id="${escapeAttr(event.id)}">${escapeHtml(
+            `<button type="button" class="btn btn--small btn--secondary" data-action="set-status" data-status="${status}" data-id="${escapeAttr(event.id)}">Mở lại (${escapeHtml(
               STATUS_ACTION_LABEL[status] ?? STATUS_TEXT[status],
-            )}</button>`,
+            )})</button>`,
         )
         .join('')}
+      <button type="button" class="btn btn--small btn--secondary" data-action="open-gcal" data-id="${escapeAttr(event.id)}" ${
+        event.start.value || event.start.date
+          ? 'title="Mở biểu mẫu tạo sự kiện trên Google Calendar (cần xác nhận lưu trên Google)"'
+          : 'disabled title="Cần bổ sung ngày trước khi mở Google Calendar"'
+      }>${icon('link')}<span>Mở trong Google Calendar</span></button>
       <span class="spacer"></span>
       <button type="button" class="icon-btn" data-action="edit-event" data-id="${escapeAttr(
         event.id,
@@ -258,79 +213,147 @@ function eventDetail(event: Event, state: AppState, suggestions: DuplicateSugges
   </div>`;
 }
 
+const KIND_BADGE: Record<EventDisplayKind, { label: string; cls: string }> = {
+  event: { label: 'Sự kiện', cls: 'badge--info' },
+  deadline: { label: 'Hạn chót', cls: 'badge--deadline' },
+  task: { label: 'Công việc', cls: 'badge--task' },
+};
+
+function isoForOffset(days: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function statusBadgeInfo(event: Event): { label: string; cls: string } {
+  if (event.status === 'nhap') return { label: 'Chưa lưu', cls: 'badge--draft' };
+  if (event.status === 'dang_theo_doi') return { label: 'Chưa hoàn thành', cls: 'badge--tracked' };
+  if (event.status === 'hoan_thanh') return { label: '✓ Đã hoàn thành', cls: 'badge--done' };
+  return { label: 'Chưa hoàn thành', cls: 'badge--tracked' };
+}
+
+const PROTOTYPE_LABEL: Record<string, string> = {
+  công_vụ: 'work',
+  cá_nhân: 'personal',
+  giải_trí: 'fun',
+  kỷ_niệm: 'anniv',
+};
+
+function quickTimePopover(event: Event): string {
+  if (event.start.value) return '';
+  const hasDate = Boolean(event.start.date);
+  const todayIso = isoForOffset(0);
+  const tomorrowIso = isoForOffset(1);
+  const idAttr = escapeAttr(event.id);
+
+  const presets = hasDate
+    ? ['08:00', '09:00', '13:30', '14:00', '19:00']
+        .map(
+          (t) =>
+            `<button type="button" class="time-chip" data-action="pick-quick-time" data-id="${idAttr}" data-time="${t}">${t}</button>`,
+        )
+        .join('')
+    : `<button type="button" class="time-chip" data-action="pick-quick-datetime" data-id="${idAttr}" data-date="${todayIso}" data-time="17:00">Hôm nay 17:00</button>
+       <button type="button" class="time-chip" data-action="pick-quick-datetime" data-id="${idAttr}" data-date="${tomorrowIso}" data-time="09:00">Sáng mai 09:00</button>
+       <button type="button" class="time-chip" data-action="pick-quick-datetime" data-id="${idAttr}" data-date="${tomorrowIso}" data-time="14:00">Chiều mai 14:00</button>`;
+
+  return `<div class="popover" id="quick-time-${idAttr}">
+    <div class="time-chips">${presets}</div>
+    <div class="quick-custom-row">
+      <input type="date" name="quickDate" class="input input--sm" value="${escapeAttr(event.start.date ?? todayIso)}" ${hasDate ? 'hidden' : ''}>
+      <input type="time" name="quickTime" class="input input--sm" value="09:00">
+      <button type="button" class="btn btn--small btn--primary" data-action="apply-custom-datetime" data-id="${idAttr}">Áp dụng</button>
+    </div>
+  </div>`;
+}
+
+function formatEvtTimeLine(event: Event, ongoing: boolean): string {
+  if (event.start.value) {
+    const d = event.start.value;
+    const dateShort = `${d.slice(8, 10)}/${d.slice(5, 7)}`;
+    const startTime = d.slice(11, 16);
+    const endTime =
+      event.end?.value && event.end.value.slice(0, 10) === d.slice(0, 10)
+        ? event.end.value.slice(11, 16)
+        : '';
+    const range = endTime ? `${startTime} – ${endTime}` : startTime;
+    const rel = relativeDayLabel(d.slice(0, 10));
+    return [`${dateShort} · ${range}`, rel, ongoing ? 'Đang diễn ra' : ''].filter(Boolean).join(' · ');
+  }
+  if (event.start.date) {
+    return `${formatDate(event.start.date)} · Chưa rõ giờ · ${relativeDayLabel(event.start.date)}`;
+  }
+  return 'Chưa có ngày giờ';
+}
+
 export function eventCard(event: Event, state: AppState, options: EventCardOptions): string {
   const expanded = state.expandedEventId === event.id;
   const ongoing = isOngoing(event);
   const overdue = isOverdue(event);
+  const isClosed = event.status === 'hoan_thanh' || event.status === 'huy';
   const names = profileNames(event, state);
-  const start = event.start.value ?? event.start.date;
   const firstSummary = event.summary[0];
-  const missingTime = !event.start.value;
-  const missingProfile = event.validation.uncertain.includes('chua_ro_ho_so');
-  const certaintyChip = confidenceBadge(event);
-  const hasDuplicate = options.suggestions.length > 0;
-  const hasChips =
-    event.tags.length > 0 ||
-    names.length > 0 ||
-    missingTime ||
-    missingProfile ||
-    Boolean(certaintyChip) ||
-    hasDuplicate;
+  const visibleSummary =
+    firstSummary && !isSummaryRedundant(event.title, firstSummary) ? firstSummary : '';
+  const hasDuplicate = !isClosed && options.suggestions.length > 0;
+  const statusInfo = statusBadgeInfo(event);
+  const timeDisplay = formatEvtTimeLine(event, ongoing);
+  const protoLabel = PROTOTYPE_LABEL[event.label] ?? 'other';
+  const idAttr = escapeAttr(event.id);
+  const hasDate = Boolean(event.start.value || event.start.date);
 
-  return `<article id="event-${escapeAttr(event.id)}" class="event-card ${
+  const quickAction = options.selectable
+    ? ''
+    : event.status === 'nhap'
+      ? `<button type="button" class="qa-btn qa-btn--approve" data-action="set-status" data-status="dang_theo_doi" data-id="${idAttr}" title="Lưu vào lịch">✓ Lưu</button>
+         <button type="button" class="qa-btn" data-action="dismiss-unsaved" data-id="${idAttr}" title="Bỏ qua">✕</button>`
+      : event.status === 'dang_theo_doi'
+        ? `<button type="button" class="qa-btn" data-action="open-gcal" data-id="${idAttr}" ${
+            hasDate
+              ? 'title="Mở Google Calendar"'
+              : 'disabled title="Cần bổ sung ngày trước khi mở Google Calendar"'
+          }>📅</button>
+           <button type="button" class="qa-btn" data-action="set-status" data-status="hoan_thanh" data-id="${idAttr}" title="Đánh dấu hoàn thành">✓ Xong</button>`
+        : '';
+
+  const showQuickTimeWarn = !isClosed && !event.start.value;
+
+  return `<article id="event-${idAttr}" data-label="${protoLabel}" class="evt-card ${
     expanded ? 'event-card--expanded' : ''
-  } ${overdue ? 'event-card--overdue' : ''} ${ongoing ? 'event-card--ongoing' : ''}">
-    <div class="event-card__row">
-      ${
-        options.selectable
-          ? `<label class="draft-check"><input type="checkbox" class="checkbox" data-action="toggle-draft" data-id="${escapeAttr(
-              event.id,
-            )}" ${options.selected ? 'checked' : ''} aria-label="Chọn nháp ${escapeAttr(
-              event.title,
-            )}"></label>`
-          : ''
-      }
-      <button type="button" class="event-card__main" data-action="toggle-event" data-id="${escapeAttr(
-        event.id,
-      )}" aria-expanded="${expanded}">
-        <span class="date-block">
-          <span class="date-block__day">${start ? dayOfMonth(start) : '—'}</span>
-          <span class="date-block__month">${start ? monthShort(start) : 'CHƯA RÕ'}</span>
-        </span>
-        <span class="event-card__body">
-          <span class="event-card__title-row">
-            <span class="event-card__title">${escapeHtml(event.title)}</span>
-            <span class="event-card__badges">
-              ${event.origin === 'llm' ? badge(ORIGIN_TEXT.llm, 'info') : ''}
-              ${badge(STATUS_TEXT[event.status], STATUS_TONE[event.status])}
-            </span>
-          </span>
-          <span class="event-card__meta">
-            ${
-              ongoing
-                ? '<span class="ongoing-text">Đang diễn ra</span>'
-                : start
-                  ? escapeHtml(relativeLabel(start))
-                  : '<span class="warn-text">Chưa có thời điểm</span>'
-            }
-            · ${escapeHtml(LABEL_TEXT[event.label])}
-            ${overdue ? ' · <span class="danger-text">đã qua</span>' : ''}
-          </span>
-          ${firstSummary ? `<span class="event-card__summary">${escapeHtml(shorten(firstSummary, 96))}</span>` : ''}
-          ${
-            hasChips
-              ? `<span class="chips">${event.tags
-                  .map((tag) => chip(tag, 'label'))
-                  .join('')}${names.map((name) => chip(name)).join('')}${
-                  missingTime ? chip('thiếu thời điểm') : ''
-                }${missingProfile ? chip('chưa gắn hồ sơ') : ''}${
-                  hasDuplicate ? '<span class="chip chip--warning">Có thể trùng</span>' : ''
-                }${certaintyChip}</span>`
-              : ''
-          }
-        </span>
-        <span class="chevron ${expanded ? 'chevron--open' : ''}">${icon('chevron')}</span>
-      </button>
+  } ${overdue ? 'evt-card--overdue' : ''} ${event.status === 'hoan_thanh' ? 'evt-card--done' : ''} ${ongoing ? 'event-card--ongoing' : ''}">
+    <div class="evt-top">
+      <div class="evt-top__left">
+        ${options.selectable ? `<label class="draft-check"><input type="checkbox" class="checkbox" data-action="toggle-draft" data-id="${idAttr}" ${options.selected ? 'checked' : ''} aria-label="Chọn ${escapeAttr(event.title)}"></label>` : ''}
+        <div class="evt-top__main">
+          <div class="evt-time"${overdue ? ' style="color:var(--danger);"' : ''}>${escapeHtml(timeDisplay)}</div>
+          <div class="evt-title" data-action="edit-title-inline" data-id="${idAttr}" title="Bấm để sửa nhanh tiêu đề">${escapeHtml(event.title)}</div>
+        </div>
+      </div>
+      <div class="quick-actions">
+        ${quickAction}
+        <button type="button" class="icon-btn chevron ${expanded ? 'chevron--open' : ''}" data-action="toggle-event" data-id="${idAttr}" aria-expanded="${expanded}" title="Xem chi tiết & trích dẫn">${icon('chevron')}</button>
+      </div>
+    </div>
+    ${visibleSummary ? `<div class="evt-sub">${escapeHtml(shorten(visibleSummary, 96))}</div>` : ''}
+    <div class="evt-footer">
+      <div class="evt-footer__left">
+        <span class="badge ${statusInfo.cls}">${statusInfo.label}</span>
+        ${overdue ? '<span class="badge badge--overdue">Đã quá hạn</span>' : ''}
+        ${hasDuplicate ? '<span class="chip chip--warning">Có thể trùng</span>' : ''}
+      </div>
+      <div class="evt-footer__right">
+        ${names.length > 0 ? `<span class="muted small">${escapeHtml(names.join(', '))}</span>` : ''}
+        ${
+          showQuickTimeWarn
+            ? `<div class="quick-time-wrap">
+                <button type="button" class="badge badge--warn" data-action="toggle-quick-time" data-id="${idAttr}">${
+                  event.start.date ? '⚠ Bổ sung giờ nhanh' : '⚠ + Thêm ngày giờ'
+                }</button>
+                ${quickTimePopover(event)}
+              </div>`
+            : ''
+        }
+      </div>
     </div>
     ${expanded ? eventDetail(event, state, options.suggestions) : ''}
   </article>`;

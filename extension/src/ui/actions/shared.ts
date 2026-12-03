@@ -1,7 +1,9 @@
 import type { NormalizedDocument, SourceRef } from '../../shared/contracts';
-import { saveDocument } from '../../platform/storage/db';
+import { deleteDocument, saveDocument } from '../../platform/storage/db';
 import { showToast, store } from '../store';
 import { formatCharCount } from '../format';
+
+const MAX_SAVED_DOCUMENTS = 10;
 
 export function messageOf(error: unknown): string {
   if (!(error instanceof Error)) return 'Đã xảy ra lỗi không xác định.';
@@ -31,10 +33,26 @@ export async function persistDocument(
   document: NormalizedDocument,
   successMessage: string,
 ): Promise<void> {
-  await saveDocument(document);
+  const existing = store.get().documents.find(
+    (item) =>
+      item.text === document.text &&
+      ((item.sourceUrl && item.sourceUrl === document.sourceUrl) ||
+        (!item.sourceUrl && item.title === document.title)),
+  );
+  const target: NormalizedDocument = existing
+    ? { ...document, documentId: existing.documentId }
+    : document;
+  await saveDocument(target);
+  const others = store.get().documents.filter((item) => item.documentId !== target.documentId);
+  const merged = [target, ...others];
+  const kept = merged.slice(0, MAX_SAVED_DOCUMENTS);
+  const overflow = merged.slice(MAX_SAVED_DOCUMENTS);
+  for (const old of overflow) {
+    await deleteDocument(old.documentId).catch(() => undefined);
+  }
   store.set({
-    documents: [document, ...store.get().documents],
-    activeDocumentId: document.documentId,
+    documents: kept,
+    activeDocumentId: target.documentId,
     tab: 'capture',
     pasteOpen: false,
     expandedDocument: false,

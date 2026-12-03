@@ -8,6 +8,7 @@ import type {
   NormalizedDocument,
   Profile,
 } from '../shared/contracts';
+import type { EventFilter } from '../core/events';
 import type { FormErrors } from '../core/forms';
 import { pruneDraftSelectionIds } from '../core/event-review';
 import { listDocuments, listEvents, listProfiles } from '../platform/storage/db';
@@ -30,6 +31,10 @@ export function createStore<T>(initial: T) {
       state = typeof patch === 'function' ? patch(state) : { ...state, ...patch };
       for (const listener of listeners) listener(state);
     },
+    /** Cập nhật state âm thầm (không kích hoạt re-render) để giữ nguyên con trỏ đang gõ. */
+    setSilent(patch: Partial<T> | ((current: T) => T)): void {
+      state = typeof patch === 'function' ? patch(state) : { ...state, ...patch };
+    },
     subscribe(listener: (state: T) => void): () => void {
       listeners.add(listener);
       return () => listeners.delete(listener);
@@ -38,18 +43,38 @@ export function createStore<T>(initial: T) {
 }
 
 export type Tab = 'overview' | 'capture' | 'events' | 'profiles' | 'settings';
-export type ToastTone = 'success' | 'error' | 'info';
+export type ToastTone = 'success' | 'error' | 'warning' | 'info';
+
+/** Hộp thoại xác nhận tuỳ biến thay cho `window.confirm` (theo prototype_redesign.html). */
+export interface ConfirmModalState {
+  title: string;
+  message: string;
+  alertText?: string;
+  confirmLabel: string;
+  secondaryLabel?: string;
+  tone?: 'primary' | 'danger';
+  onConfirmAction: string;
+  onSecondaryAction?: string;
+  payload?: Record<string, string>;
+}
 
 export interface Toast {
   tone: ToastTone;
   message: string;
+  undoEvent?: Event;
+}
+
+export function toCoreEventFilter(filter: EventFilterState): EventFilter {
+  return { ...filter, status: filter.status === 'overdue' ? 'dang_theo_doi' : filter.status };
 }
 
 export interface EventFilterState {
-  status: EventStatus | 'all';
+  status: EventStatus | 'overdue' | 'all';
   label: Label | 'all';
   /** Nhãn tuỳ chỉnh đang lọc; `'all'` = mọi nhãn. */
   tag: string | 'all';
+  /** Hồ sơ đang lọc; `'all'` = mọi hồ sơ, `'unassigned'` = chưa gán hồ sơ. */
+  profileId?: string | 'all' | 'unassigned';
   query: string;
 }
 
@@ -111,6 +136,8 @@ export interface ExtractionState {
 export interface ExtractionSummary {
   documentId: string;
   savedCount: number;
+  duplicateCount?: number;
+  eventIds?: string[];
   filterApplied: boolean;
   filterDecision: FilterDecision | null;
   filterEvidenceCount: number;
@@ -118,6 +145,15 @@ export interface ExtractionSummary {
   filterConfidence: number | null;
   filterLatencyMs: number;
   filterNote: string | null;
+}
+
+export interface ExportDialogState {
+  eventId: string;
+  kind: 'uncertain_time' | 'suggested_duration';
+  title: string;
+  startDate: string;
+  startTime?: string;
+  suggestedEndTime?: string;
 }
 
 export interface AppState {
@@ -132,7 +168,7 @@ export interface AppState {
   /** Chế độ Duyệt nháp — chỉ UI state, không lưu DB. */
   reviewMode: boolean;
   /** Trạng thái cần khôi phục khi thoát chế độ duyệt. */
-  reviewReturnStatus: EventStatus | 'all';
+  reviewReturnStatus: EventStatus | 'overdue' | 'all';
   /** Id nháp đang được chọn để duyệt/xoá hàng loạt (chỉ UI state). */
   selectedDraftIds: string[];
   /** Cặp gợi ý trùng người dùng đã chọn “Giữ cả hai” (chỉ UI state). */
@@ -144,6 +180,12 @@ export interface AppState {
   expandedEventId: string | null;
   expandedDocument: boolean;
   pasteOpen: boolean;
+  /** Nguồn chọn trên tab Quét: 'active_tab' (trang hiện tại) hoặc 'paste' (dán văn bản). */
+  captureSourceMode: 'active_tab' | 'paste';
+  /** Bản nháp tiêu đề & nội dung khi chọn lại tài liệu dán tay từ lịch sử. */
+  pasteDraft?: { title: string; text: string };
+  /** Khối Tuỳ chọn nâng cao ở tab Quét: mặc định đóng theo chỉ đạo BA. */
+  advancedOptionsOpen: boolean;
   llm: LlmSettings;
   /** Cấu hình bước sàng lọc nội dung (Slice F). */
   contentFilter: FilterSettings;
@@ -152,6 +194,9 @@ export interface AppState {
   extraction: ExtractionState | null;
   /** Kết quả lần trích gần nhất, dùng cho dòng kết luận sàng lọc. */
   lastExtraction: ExtractionSummary | null;
+  /** Dialog xác nhận trước khi mở Google Calendar khi thiếu giờ / thiếu giờ kết thúc. */
+  exportDialog: ExportDialogState | null;
+  confirmModal: ConfirmModalState | null;
   toast: Toast | null;
   busy: string | null;
 }
@@ -188,7 +233,7 @@ export const store = createStore<AppState>({
   activeDocumentId: null,
   profiles: [],
   events: [],
-  eventFilter: { status: 'all', label: 'all', tag: 'all', query: '' },
+  eventFilter: { status: 'all', label: 'all', tag: 'all', profileId: 'all', query: '' },
   reviewMode: false,
   reviewReturnStatus: 'all',
   selectedDraftIds: [],
@@ -205,11 +250,15 @@ export const store = createStore<AppState>({
   expandedEventId: null,
   expandedDocument: false,
   pasteOpen: false,
+  captureSourceMode: 'active_tab',
+  advancedOptionsOpen: false,
   llm: DEFAULT_LLM_SETTINGS,
   contentFilter: DEFAULT_FILTER_SETTINGS,
   filterScreenEnabled: true,
   extraction: null,
   lastExtraction: null,
+  exportDialog: null,
+  confirmModal: null,
   toast: null,
   busy: null,
 });
@@ -284,12 +333,17 @@ function mergeById<T>(persisted: T[], current: T[], keyOf: (item: T) => string):
 
 let toastTimer: ReturnType<typeof setTimeout> | null = null;
 
-export function showToast(tone: ToastTone, message: string): void {
+export function showToast(
+  tone: ToastTone,
+  message: string,
+  options?: { undoEvent?: Event; durationMs?: number },
+): void {
   if (toastTimer) clearTimeout(toastTimer);
-  store.set({ toast: { tone, message } });
+  store.set({ toast: { tone, message, undoEvent: options?.undoEvent } });
+  const duration = options?.durationMs ?? (options?.undoEvent ? 5_000 : tone === 'error' ? 12_000 : 8_000);
   toastTimer = setTimeout(() => {
     store.set({ toast: null });
-  }, 4200);
+  }, duration);
 }
 
 export function hideToast(): void {

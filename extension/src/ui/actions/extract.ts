@@ -8,6 +8,7 @@ import { readJob } from '../../platform/background/jobs';
 import { ensureHostPermission, needsHostPermission } from '../../platform/permissions';
 import { activeDocument, loadAll, showToast, store } from '../store';
 import type { ExtractionSummary } from '../store';
+import { captureCurrentPage, savePastedText } from './documents';
 import { messageOf } from './shared';
 
 /**
@@ -33,6 +34,8 @@ function summaryOf(job: ExtractionJob): ExtractionSummary {
   return {
     documentId: job.documentId,
     savedCount: job.savedCount,
+    duplicateCount: job.duplicateCount,
+    eventIds: job.eventIds ?? [],
     filterApplied: job.filterApplied,
     filterDecision: job.filterDecision,
     filterEvidenceCount: job.filterEvidenceCount,
@@ -45,12 +48,12 @@ function summaryOf(job: ExtractionJob): ExtractionSummary {
 
 function doneMessage(job: ExtractionJob): string {
   if (skippedByFilter(job)) {
-    return 'Bước sàng lọc cho thấy không có nội dung công việc. Bạn có thể trích xuất toàn bộ nếu cần.';
+    return 'Bước sàng lọc cho thấy không có nội dung lịch trình. Bạn có thể trích xuất toàn bộ nếu cần.';
   }
   const parts =
     job.savedCount > 0
-      ? [`Đã lưu ${job.savedCount} sự kiện nháp.`]
-      : ['Không có sự kiện mới để lưu.'];
+      ? [`Tìm thấy ${job.savedCount} sự kiện mới. Bấm ✓ Lưu để đưa vào lịch.`]
+      : ['Không tìm thấy sự kiện lịch trình mới nào.'];
   if (job.duplicateCount > 0) parts.push(`Bỏ qua ${job.duplicateCount} sự kiện trùng.`);
   if (job.truncated) parts.push('Tài liệu dài nên chỉ xử lý phần đầu.');
   return parts.join(' ');
@@ -79,30 +82,31 @@ export function applyJob(job: ExtractionJob, notify = true): void {
 
   if (!notify) return;
   if (job.status === 'done') {
-    showToast(job.savedCount > 0 ? 'success' : 'info', doneMessage(job));
-    if (skippedByFilter(job)) {
-      // Giữ người dùng ở tab Quét nội dung để thấy kết luận + nút "Trích xuất toàn bộ".
-      void loadAll().then(() => store.set({ tab: 'capture' }));
-      return;
-    }
-    void loadAll().then(() =>
+    showToast(job.savedCount > 0 ? 'success' : 'warning', doneMessage(job));
+    // Phase 2 TO-BE (AC-01): Tuyệt đối KHÔNG ép chuyển tab. Người dùng ở nguyên tab hiện tại,
+    // dữ liệu sự kiện vừa trích xuất hiển thị inline ngay trên màn hình Quét.
+    void loadAll().then(() => {
+      // Đảm bảo activeDocumentId trỏ đúng vào document của job vừa chạy
       store.set((state) => ({
         ...state,
-        tab: 'events',
-        eventFilter: { ...state.eventFilter, status: 'nhap' },
-        // Kết quả trích xuất là nháp: mở thẳng chế độ duyệt để người dùng chọn và duyệt.
-        reviewMode: true,
-        reviewReturnStatus: 'all',
-        selectedDraftIds: [],
-      })),
-    );
+        activeDocumentId: job.documentId,
+      }));
+      if (job.savedCount > 0) {
+        queueMicrotask(() => {
+          document.getElementById('inline-extraction-results')?.scrollIntoView?.({
+            behavior: 'smooth',
+            block: 'nearest',
+          });
+        });
+      }
+    });
   } else if (job.status === 'failed') {
     store.set({ lastExtraction: null });
     showToast('error', job.error ?? 'Trích xuất thất bại.');
     void loadAll();
   } else if (job.status === 'cancelled') {
     store.set({ lastExtraction: null });
-    showToast('info', 'Đã huỷ trích xuất. Sự kiện đã lưu trước đó vẫn còn trong Nháp.');
+    showToast('info', 'Đã huỷ trích xuất. Dữ liệu cũ vẫn giữ nguyên.');
     void loadAll();
   }
 }
@@ -125,6 +129,11 @@ export async function extractEventsAction(filterRunMode?: FilterRunMode): Promis
   if (!document) {
     showToast('error', 'Chưa có nội dung để trích xuất. Hãy quét trang hoặc dán văn bản trước.');
     return;
+  }
+
+  // Người dùng chọn trích xuất nội dung đang xem -> tự động đóng form dán văn bản
+  if (store.get().pasteOpen) {
+    store.set({ pasteOpen: false });
   }
 
   sending = true;
@@ -195,4 +204,16 @@ export async function cancelExtractionAction(): Promise<void> {
   } catch (error) {
     showToast('error', messageOf(error));
   }
+}
+
+export async function scanAndExtractAction(): Promise<void> {
+  if (store.get().extraction) return;
+  const ok = await captureCurrentPage();
+  if (ok) await extractEventsAction();
+}
+
+export async function saveAndExtractPasteAction(form: HTMLFormElement): Promise<void> {
+  if (store.get().extraction) return;
+  const ok = await savePastedText(form);
+  if (ok) await extractEventsAction();
 }

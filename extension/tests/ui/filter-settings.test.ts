@@ -71,10 +71,10 @@ afterEach(() => {
 });
 
 describe('card sàng lọc trong Cài đặt', () => {
-  it('mặc định report (an toàn), endpoint 8081 và đủ trường theo kế hoạch', () => {
+  it('mặc định off (C0), endpoint 8081 và đủ trường theo kế hoạch', () => {
     const html = renderApp(store.get());
-    expect(html).toContain('Sàng lọc nội dung (PhoBERT)');
-    expect(html).toContain('name="filterMode" value="report" checked');
+    expect(html).toContain('Sàng lọc nội dung');
+    expect(html).toContain('name="filterMode" value="screen" checked');
     expect(html).toContain('http://127.0.0.1:8081');
     expect(html).toContain('name="filterSkipConfidence"');
     expect(html).toContain('name="filterMinSentences"');
@@ -144,7 +144,7 @@ describe('kiểm tra kết nối dịch vụ sàng lọc', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock.mock.calls[0]?.[0]).toBe('http://127.0.0.1:8081/health');
     expect(document.querySelector('#filter-health')?.textContent).toContain('cuda');
-    expect((await loadFilterSettings()).mode).toBe('report');
+    expect((await loadFilterSettings()).mode).toBe('screen');
   });
 
   it('lỗi kết nối hiện thông điệp rõ, không lưu cài đặt', async () => {
@@ -168,12 +168,14 @@ describe('kiểm tra kết nối dịch vụ sàng lọc', () => {
 });
 
 describe('validateFilterEndpoint', () => {
-  it('chấp nhận 127.0.0.1/localhost ở cổng 8000 và 8081', () => {
+  it('chấp nhận 127.0.0.1/localhost ở cổng 8000, 8081 và 8082', () => {
     for (const endpoint of [
       'http://127.0.0.1:8081',
       'http://127.0.0.1:8000',
+      'http://127.0.0.1:8082',
       'http://localhost:8081',
       'http://localhost:8000/',
+      'http://localhost:8082',
     ]) {
       expect(validateFilterEndpoint(endpoint).ok).toBe(true);
     }

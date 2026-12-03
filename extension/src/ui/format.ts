@@ -45,3 +45,11 @@ export function dayOfMonth(value: string): string {
   if (!date) return '?';
   return date.getDate().toString().padStart(2, '0');
 }
+
+const WEEKDAYS = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+
+export function weekdayShort(value: string): string {
+  const date = parseEventDate(value);
+  if (!date) return '';
+  return WEEKDAYS[date.getDay()] ?? '';
+}

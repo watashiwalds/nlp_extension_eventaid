@@ -80,14 +80,21 @@ beforeEach(async () => {
 });
 
 describe('badge nguồn và độ tin cậy', () => {
-  it('nháp llm có badge Máy đề xuất + mức tin cậy, có nút Duyệt nháp', () => {
-    reset([llmDraft('Họp nhóm đồ án', 0.42)]);
-    const html = renderApp(store.get());
+  it('nháp llm có status badge Chưa lưu + nút Lưu + Cần kiểm tra lại khi tin cậy thấp', () => {
+    const draft = llmDraft('Họp nhóm đồ án', 0.42);
+    reset([draft]);
+    const collapsed = renderApp(store.get());
 
-    expect(html).toContain('Máy đề xuất');
-    expect(html).toContain('Máy tự báo: Thấp');
-    expect(html).toContain('Duyệt nháp (1)');
-    expect(html).not.toContain('%');
+    expect(collapsed).toContain('badge--draft');
+    expect(collapsed).toContain('Chưa lưu');
+    expect(collapsed).toContain('✓ Lưu');
+    expect(collapsed).toContain('⚠ Cần kiểm tra');
+    expect(collapsed).not.toContain('%');
+
+    reset([draft], { expandedEventId: draft.id });
+    const expanded = renderApp(store.get());
+    expect(expanded).not.toContain('Máy đề xuất');
+    expect(expanded).not.toContain('Máy tự báo');
   });
 
   it('sự kiện nhập tay không có badge/độ tin cậy', () => {
@@ -110,16 +117,15 @@ describe('badge nguồn và độ tin cậy', () => {
     expect(html).not.toContain('Máy tự báo');
   });
 
-  it('chi tiết hiện Nguồn tạo và quote dài không bị cắt im lặng', () => {
+  it('chi tiết hiện trích dẫn nguồn và quote dài không bị cắt im lặng', () => {
     const quote = 'Nội dung rất dài '.repeat(30);
     const draft = llmDraft('Họp nhóm', 0.9, {
       sources: [{ documentId: 'doc-1', kind: 'web_page', title: 'Nguồn', url: 'https://example.com/a', quote }],
     });
     reset([draft], { expandedEventId: draft.id });
     const html = renderApp(store.get());
-    expect(html).toContain('Nguồn tạo');
     expect(html).toContain('Xem trích dẫn đầy đủ');
-    expect(html).toContain('Mở nguồn');
+    expect(html).toContain('https://example.com/a');
   });
 });
 
@@ -135,8 +141,8 @@ describe('chế độ duyệt nháp', () => {
     expect(html).toContain('Duyệt đã chọn (0)');
     expect(html).toContain('Xoá nháp đã chọn');
     expect(html).toContain('Quay lại danh sách');
-    expect(html).toContain('value="nhap" selected');
-    expect(html).toContain('disabled');
+    expect(html).toContain('Duyệt nháp');
+    expect(html).not.toContain('data-action="set-status-filter"');
   });
 
   it('chọn một phần → checkbox tổng indeterminate', () => {

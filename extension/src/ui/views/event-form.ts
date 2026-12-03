@@ -2,7 +2,7 @@ import { LABEL_TEXT } from '../../shared/constants';
 import { LABELS } from '../../shared/contracts';
 import { editingEvent } from '../store';
 import type { AppState } from '../store';
-import { escapeAttr, escapeHtml, icon, secondaryButton } from '../components';
+import { escapeAttr, escapeHtml, icon } from '../components';
 import { formatCharCount, shorten } from '../format';
 
 function errorSummary(errors: Record<string, string>): string {
@@ -24,6 +24,15 @@ export function eventFormView(state: AppState): string {
   const source = form.sourceDocumentId
     ? state.documents.find((doc) => doc.documentId === form.sourceDocumentId) ?? null
     : null;
+  const openExtra = Boolean(
+    errors.end ||
+      errors.duration ||
+      errors.tags ||
+      values.endDate ||
+      values.endTime ||
+      values.duration ||
+      values.tags,
+  );
 
   const profileOptions =
     state.profiles.length === 0
@@ -45,103 +54,115 @@ export function eventFormView(state: AppState): string {
             .join('')}
         </div>`;
 
-  return `<div class="stack">
-    <div class="view-head">
-      <div>
-        <h2>${editing ? 'Sửa sự kiện' : 'Sự kiện mới'}</h2>
-        <p class="muted small">Sự kiện được lưu ở trạng thái Nháp để bạn kiểm tra lại.</p>
-      </div>
-      ${secondaryButton('cancel-event-form', 'Quay lại')}
-    </div>
-    ${errorSummary(errors)}
-    <form id="event-form" class="card form" novalidate>
-      <div class="field ${errors.title ? 'field--error' : ''}">
-        <label class="field__label" for="event-title">Tiêu đề <span class="required">*</span></label>
-        <input class="input" id="event-title" name="title" value="${escapeAttr(values.title)}" maxlength="120" placeholder="Ví dụ: Họp nhóm đồ án tại thư viện">
-        ${errors.title ? `<p class="field__error">${escapeHtml(errors.title)}</p>` : ''}
-      </div>
-
-      <div class="field">
-        <label class="field__label" for="event-label">Nhãn</label>
-        <select class="select" id="event-label" name="label">
-          ${LABELS.map(
-            (label) =>
-              `<option value="${label}" ${values.label === label ? 'selected' : ''}>${LABEL_TEXT[label]}</option>`,
-          ).join('')}
-        </select>
-        ${errors.label ? `<p class="field__error">${escapeHtml(errors.label)}</p>` : ''}
-      </div>
-
-      <div class="field ${errors.tags ? 'field--error' : ''}">
-        <label class="field__label" for="event-tags">Nhãn tuỳ chỉnh</label>
-        <input class="input" id="event-tags" name="tags" value="${escapeAttr(values.tags)}" placeholder="Ví dụ: đồ án, họp nhóm">
-        <p class="field__hint">Tối đa 5 nhãn, cách nhau bằng dấu phẩy; mỗi nhãn tối đa 24 ký tự.</p>
-        ${errors.tags ? `<p class="field__error">${escapeHtml(errors.tags)}</p>` : ''}
-      </div>
-
-      <div class="datetime-grid">
-        <div class="field ${errors.start ? 'field--error' : ''}">
-          <span class="field__label">Bắt đầu</span>
-          <div class="datetime-row">
-            <input class="input" id="event-start-date" name="startDate" type="date" value="${escapeAttr(values.startDate)}" aria-label="Ngày bắt đầu">
-            <input class="input" id="event-start-time" name="startTime" type="time" value="${escapeAttr(values.startTime)}" aria-label="Giờ bắt đầu">
-          </div>
-          ${errors.start ? `<p class="field__error">${escapeHtml(errors.start)}</p>` : ''}
+  return `<div class="modal-backdrop open" data-action="cancel-event-form" data-backdrop="true">
+    <div class="modal-dialog active" role="dialog" aria-modal="true" aria-labelledby="event-form-title">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="event-form-title">${editing ? 'Chỉnh sửa sự kiện' : 'Thêm sự kiện mới'}</div>
+          <div class="muted small">${
+            editing
+              ? 'Cập nhật thông tin sự kiện.'
+              : 'Sự kiện mới được lưu ở trạng thái Chưa lưu để bạn kiểm tra lại.'
+          }</div>
         </div>
-        <div class="field ${errors.end ? 'field--error' : ''}">
-          <span class="field__label">Kết thúc</span>
-          <div class="datetime-row">
-            <input class="input" id="event-end-date" name="endDate" type="date" value="${escapeAttr(values.endDate)}" aria-label="Ngày kết thúc">
-            <input class="input" id="event-end-time" name="endTime" type="time" value="${escapeAttr(values.endTime)}" aria-label="Giờ kết thúc">
+        <button type="button" class="toast-close" data-action="cancel-event-form" aria-label="Đóng">×</button>
+      </div>
+      ${errorSummary(errors)}
+      <form id="event-form" class="form" novalidate>
+        <div class="form-field ${errors.title ? 'field--error' : ''}">
+          <label class="form-label" for="event-title">Tiêu đề <span class="required">*</span></label>
+          <input class="form-input" id="event-title" name="title" value="${escapeAttr(values.title)}" maxlength="120" placeholder="Ví dụ: Họp nhóm đồ án tại thư viện">
+          ${errors.title ? `<p class="field__error">${escapeHtml(errors.title)}</p>` : ''}
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field ${errors.start ? 'field--error' : ''}">
+            <label class="form-label" for="event-start-date">Ngày bắt đầu</label>
+            <input class="form-input" id="event-start-date" name="startDate" type="date" value="${escapeAttr(values.startDate)}">
+          </div>
+          <div class="form-field ${errors.start ? 'field--error' : ''}">
+            <label class="form-label" for="event-start-time">Giờ bắt đầu</label>
+            <input class="form-input" id="event-start-time" name="startTime" type="time" value="${escapeAttr(values.startTime)}">
+          </div>
+        </div>
+        ${errors.start ? `<p class="field__error">${escapeHtml(errors.start)}</p>` : ''}
+
+        <div class="form-field">
+          <label class="form-label" for="event-label">Nhãn</label>
+          <select class="form-input" id="event-label" name="label">
+            ${LABELS.map(
+              (label) =>
+                `<option value="${label}" ${values.label === label ? 'selected' : ''}>${LABEL_TEXT[label]}</option>`,
+            ).join('')}
+          </select>
+          ${errors.label ? `<p class="field__error">${escapeHtml(errors.label)}</p>` : ''}
+        </div>
+
+        <div class="form-field ${errors.summary ? 'field--error' : ''}">
+          <label class="form-label" for="event-summary">Tóm tắt / Địa điểm</label>
+          <textarea class="form-input" id="event-summary" name="summary" rows="2" placeholder="Mỗi dòng một ý: chủ đề, yêu cầu, địa điểm…">${escapeHtml(values.summary)}</textarea>
+          ${errors.summary ? `<p class="field__error">${escapeHtml(errors.summary)}</p>` : ''}
+        </div>
+
+        <div class="form-field">
+          <span class="form-label">Hồ sơ liên quan</span>
+          ${profileOptions}
+        </div>
+
+        <details class="about" ${openExtra ? 'open' : ''}>
+          <summary>Tuỳ chọn thêm (kết thúc, thời lượng, nhãn tuỳ chỉnh)</summary>
+          <div class="form-grid-2">
+            <div class="form-field ${errors.end ? 'field--error' : ''}">
+              <label class="form-label" for="event-end-date">Ngày kết thúc</label>
+              <input class="form-input" id="event-end-date" name="endDate" type="date" value="${escapeAttr(values.endDate)}">
+            </div>
+            <div class="form-field ${errors.end ? 'field--error' : ''}">
+              <label class="form-label" for="event-end-time">Giờ kết thúc</label>
+              <input class="form-input" id="event-end-time" name="endTime" type="time" value="${escapeAttr(values.endTime)}">
+            </div>
           </div>
           ${errors.end ? `<p class="field__error">${escapeHtml(errors.end)}</p>` : ''}
+
+          <div class="form-field ${errors.duration ? 'field--error' : ''}">
+            <label class="form-label" for="event-duration">Thời lượng (phút)</label>
+            <input class="form-input" id="event-duration" name="duration" type="number" min="1" step="5" value="${escapeAttr(values.duration)}" placeholder="Ví dụ: 90">
+            ${errors.duration ? `<p class="field__error">${escapeHtml(errors.duration)}</p>` : ''}
+          </div>
+
+          <div class="form-field ${errors.tags ? 'field--error' : ''}">
+            <label class="form-label" for="event-tags">Nhãn tuỳ chỉnh</label>
+            <input class="form-input" id="event-tags" name="tags" value="${escapeAttr(values.tags)}" placeholder="Ví dụ: đồ án, họp nhóm">
+            <p class="field__hint">Tối đa 5 nhãn, cách nhau bằng dấu phẩy; mỗi nhãn tối đa 24 ký tự.</p>
+            ${errors.tags ? `<p class="field__error">${escapeHtml(errors.tags)}</p>` : ''}
+          </div>
+        </details>
+
+        ${
+          source
+            ? `<div class="form-field">
+                <span class="form-label">Nguồn trích</span>
+                <label class="check check--source">
+                  <input type="checkbox" name="attachSource" ${values.attachSource ? 'checked' : ''}>
+                  <span>
+                    <strong>${escapeHtml(shorten(source.title, 70))}</strong>
+                    <span class="muted"> · ${escapeHtml(formatCharCount(source.charCount))}</span>
+                  </span>
+                </label>
+              </div>`
+            : ''
+        }
+
+        ${
+          editing && editing.sources.length > 0
+            ? `<p class="muted small">${icon('link')} Sự kiện này đang giữ ${editing.sources.length} nguồn trích đã lưu.</p>`
+            : ''
+        }
+
+        <div class="modal-actions">
+          <button type="button" class="btn" data-action="cancel-event-form">Huỷ</button>
+          <button type="submit" class="btn btn--primary">${editing ? 'Lưu thay đổi' : 'Tạo sự kiện'}</button>
         </div>
-      </div>
-      <p class="field__hint">Có thể chỉ nhập ngày nếu chưa rõ giờ; bỏ trống nếu chưa rõ — ứng dụng không tự suy đoán.</p>
-
-      <div class="field ${errors.duration ? 'field--error' : ''}">
-        <label class="field__label" for="event-duration">Thời lượng (phút)</label>
-        <input class="input" id="event-duration" name="duration" type="number" min="1" step="5" value="${escapeAttr(values.duration)}" placeholder="Ví dụ: 90">
-        ${errors.duration ? `<p class="field__error">${escapeHtml(errors.duration)}</p>` : ''}
-      </div>
-
-      <div class="field ${errors.summary ? 'field--error' : ''}">
-        <label class="field__label" for="event-summary">Tóm tắt</label>
-        <textarea class="input input--textarea" id="event-summary" name="summary" rows="4" placeholder="Mỗi dòng một ý: chủ đề, yêu cầu, địa điểm, kết quả sau sự kiện…">${escapeHtml(values.summary)}</textarea>
-        <p class="field__hint">Mỗi dòng một ý, tối đa 50 ý khi nhập tay.</p>
-        ${errors.summary ? `<p class="field__error">${escapeHtml(errors.summary)}</p>` : ''}
-      </div>
-
-      <div class="field">
-        <span class="field__label">Hồ sơ liên quan</span>
-        ${profileOptions}
-      </div>
-
-      ${
-        source
-          ? `<div class="field">
-              <span class="field__label">Nguồn trích</span>
-              <label class="check check--source">
-                <input type="checkbox" name="attachSource" ${values.attachSource ? 'checked' : ''}>
-                <span>
-                  <strong>${escapeHtml(shorten(source.title, 70))}</strong>
-                  <span class="muted"> · ${escapeHtml(formatCharCount(source.charCount))}</span>
-                </span>
-              </label>
-            </div>`
-          : ''
-      }
-
-      ${
-        editing && editing.sources.length > 0
-          ? `<p class="muted small">${icon('link')} Sự kiện này đang giữ ${editing.sources.length} nguồn trích đã lưu.</p>`
-          : ''
-      }
-
-      <div class="form__actions">
-        <button type="submit" class="btn btn--primary">${icon('check')}<span>${editing ? 'Lưu thay đổi' : 'Tạo sự kiện'}</span></button>
-        <button type="button" class="btn btn--ghost" data-action="cancel-event-form">Huỷ</button>
-      </div>
-    </form>
+      </form>
+    </div>
   </div>`;
 }

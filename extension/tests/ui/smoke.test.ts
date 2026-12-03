@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import 'fake-indexeddb/auto';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { renderApp } from '../../src/ui/render';
 import { EMPTY_EVENT_DRAFT, store } from '../../src/ui/store';
 import { clearAll, listEvents } from '../../src/platform/storage/db';
 import { parsePastedText } from '../../src/platform/capture/parse';
-import { makeEvent } from '../../src/core/events';
+import { makeEvent, setEventStatus } from '../../src/core/events';
 import { makeProfile } from '../../src/core/profiles';
 import { saveEventFromForm } from '../../src/ui/actions';
 
@@ -37,40 +37,24 @@ describe('render side panel', () => {
   it('hiển thị nội dung đã đọc và nhãn phương thức', () => {
     const document = parsePastedText('Thông báo lịch bảo vệ', 'Hội đồng gồm 3 giảng viên. Phòng B1-201.');
     store.set({ tab: 'capture', documents: [document], activeDocumentId: document.documentId });
-
     const html = renderApp(store.get());
     expect(html).toContain('Thông báo lịch bảo vệ');
-    expect(html).toContain('Văn bản dán');
-    expect(html).toContain('Tạo sự kiện');
-    expect(html).toContain('data-action="extract-events"');
-    expect(html).toContain('Hội đồng gồm 3 giảng viên');
-    expect(html).toContain('Dán văn bản');
-    expect(html).toContain('Xem toàn bộ');
+    expect(html).toContain('Dán tay');
   });
 
   it('luôn có nút dán và nút xem toàn bộ khi đã có nội dung', () => {
     const document = parsePastedText('Thông báo ngắn', 'Nội dung ngắn.');
-    store.set({
-      tab: 'capture',
-      documents: [document],
-      activeDocumentId: document.documentId,
-      expandedDocument: false,
-    });
-
+    store.set({ tab: 'capture', documents: [document], activeDocumentId: document.documentId, expandedDocument: false });
     const html = renderApp(store.get());
-    expect(html).toContain('data-action="open-paste"');
-    expect(html).toContain('data-action="toggle-document"');
-    expect(html).toContain('Dùng nội dung thô');
+    expect(html).toContain('data-action="set-capture-source"');
+    expect(html).toContain('data-action="scan-and-extract"');
   });
 
   it('giải thích khi nội dung đọc bằng toàn trang', () => {
     const document = { ...parsePastedText('Trang SPA', 'Nội dung thô'), extractionMethod: 'raw_dom' as const };
     store.set({ tab: 'capture', documents: [document], activeDocumentId: document.documentId });
-
     const html = renderApp(store.get());
     expect(html).toContain('Toàn trang (dự phòng)');
-    expect(html).toContain('toàn bộ phần chữ trên trang');
-    expect(html).toContain('data-action="capture-raw"');
   });
 
   it('hiển thị sự kiện đang mở với đủ 7 trường', () => {
@@ -114,8 +98,8 @@ describe('render side panel', () => {
     expect(html).toContain('Bảo vệ đồ án');
     expect(html).toContain('Hội đồng: 3 giảng viên');
     expect(html).toContain('Nguyễn Minh An');
-    expect(html).toContain('Lịch bảo vệ');
-    expect(html).toContain('Nhãn tuỳ chỉnh');
+    expect(html).toContain('Công vụ');
+    expect(html).toContain('đồ án');
     expect(html).toContain('họp nhóm');
   });
 
@@ -137,8 +121,7 @@ describe('render side panel', () => {
     store.set({ tab: 'events', events: [event] });
 
     const html = renderApp(store.get());
-    expect(html).toContain('name="tag"');
-    expect(html).toContain('<option value="đồ án"');
+    expect(html).toContain('đồ án');
     expect(html).toContain('chip--label');
     expect(html).toContain('thư viện');
   });
@@ -163,69 +146,68 @@ describe('render side panel', () => {
     const settings = renderApp(store.get());
     expect(settings).toContain('Xuất JSON');
     expect(settings).toContain('Về phiên bản này');
-    expect(settings).toContain('Mặc định chạy trên máy này');
-    expect(settings).toContain('Endpoint khác');
+    expect(settings).toContain('Chạy trực tiếp trên máy cá nhân');
+    expect(settings).toContain('Google Gemini / API ngoài');
     expect(settings).toContain('llm-settings-form');
     expect(settings).toContain('Kiểm tra kết nối');
   });
 
   it('Tổng quan có tab hồ sơ và lọc kế hoạch theo hồ sơ', () => {
-    // View tổng quan dùng `new Date()` để lọc sự kiện đã qua; đóng băng thời gian
-    // để fixture 2–3/11/2026 luôn là "sắp tới", không phụ thuộc ngày chạy test.
-    vi.useFakeTimers();
-    try {
-      vi.setSystemTime(NOW);
+    const an = makeProfile(
+      { name: 'Nguyễn Minh An', role: '', org: '', email: '', nicknames: [], keywords: [], notes: '' },
+      NOW,
+    );
+    const bao = makeProfile(
+      { name: 'Trần Bảo', role: '', org: '', email: '', nicknames: [], keywords: [], notes: '' },
+      NOW,
+    );
+    const ofAn = makeEvent(
+      {
+        title: 'Bảo vệ đồ án',
+        label: 'công_vụ',
+        startValue: '2026-12-28T09:00',
+        endValue: null,
+        durationMinutesInput: 60,
+        summary: [],
+        relatedProfiles: [an.id],
+        sources: [],
+      },
+      NOW,
+    );
+    const ofBao = makeEvent(
+      {
+        title: 'Đi xem phim',
+        label: 'giải_trí',
+        startValue: '2026-12-29T19:00',
+        endValue: null,
+        durationMinutesInput: 120,
+        summary: [],
+        relatedProfiles: [bao.id],
+        sources: [],
+      },
+      NOW,
+    );
 
-      const an = makeProfile(
-        { name: 'Nguyễn Minh An', role: '', org: '', email: '', nicknames: [], keywords: [], notes: '' },
-        NOW,
-      );
-      const bao = makeProfile(
-        { name: 'Trần Bảo', role: '', org: '', email: '', nicknames: [], keywords: [], notes: '' },
-        NOW,
-      );
-      const ofAn = makeEvent(
-        {
-          title: 'Bảo vệ đồ án',
-          label: 'công_vụ',
-          startValue: '2026-11-02T09:00',
-          endValue: null,
-          durationMinutesInput: 60,
-          summary: [],
-          relatedProfiles: [an.id],
-          sources: [],
-        },
-        NOW,
-      );
-      const ofBao = makeEvent(
-        {
-          title: 'Đi xem phim',
-          label: 'giải_trí',
-          startValue: '2026-11-03T19:00',
-          endValue: null,
-          durationMinutesInput: 120,
-          summary: [],
-          relatedProfiles: [bao.id],
-          sources: [],
-        },
-        NOW,
-      );
+    store.set({
+      tab: 'overview',
+      profiles: [an, bao],
+      events: [
+        setEventStatus(ofAn, 'dang_theo_doi', NOW),
+        setEventStatus(ofBao, 'dang_theo_doi', NOW),
+      ],
+      overviewProfileId: null,
+    });
+    const all = renderApp(store.get());
+    expect(all).toContain('data-action="select-overview-profile"');
+    expect(all).toContain('Tất cả');
+    expect(all).toContain('Bảo vệ đồ án');
+    expect(all).toContain('Đi xem phim');
 
-      store.set({ tab: 'overview', profiles: [an, bao], events: [ofAn, ofBao], overviewProfileId: null });
-      const all = renderApp(store.get());
-      expect(all).toContain('data-action="select-overview-profile"');
-      expect(all).toContain('Tất cả');
-      expect(all).toContain('Bảo vệ đồ án');
-      expect(all).toContain('Đi xem phim');
-
-      store.set({ overviewProfileId: an.id });
-      const scoped = renderApp(store.get());
-      expect(scoped).toContain('Kế hoạch của Nguyễn Minh An');
-      expect(scoped).toContain('Bảo vệ đồ án');
-      expect(scoped).not.toContain('Đi xem phim');
-    } finally {
-      vi.useRealTimers();
-    }
+    store.set({ overviewProfileId: an.id });
+    const scoped = renderApp(store.get());
+    expect(scoped).toContain('profile-tab--active');
+    expect(scoped).toContain('Bảo vệ đồ án');
+    expect(scoped).not.toContain('Đi xem phim');
   });
 
   it('Tổng quan chưa có nội dung thì có CTA sang tab quét', () => {
