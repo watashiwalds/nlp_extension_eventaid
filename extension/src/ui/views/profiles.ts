@@ -26,7 +26,7 @@ export function profileFormView(state: AppState): string {
       <div class="modal-head">
         <div>
           <div class="modal-title" id="profile-form-title">${editing ? 'Sửa hồ sơ' : 'Thêm hồ sơ liên quan'}</div>
-          <div class="muted small">Hồ sơ mô tả một người để tự động gắn vào sự kiện.</div>
+          <div class="muted small">Hồ sơ mô tả một người để tự động gắn vào lịch trình.</div>
         </div>
         <button type="button" class="toast-close" data-action="cancel-profile-form" aria-label="Đóng">×</button>
       </div>
@@ -99,8 +99,8 @@ function profileCard(profile: AppState['profiles'][number], state: AppState): st
         <h3>${escapeHtml(profile.name)}</h3>
         ${
           eventCount > 0
-            ? `<button type="button" class="link-btn" data-action="goto-events-profile" data-profile-id="${escapeAttr(profile.id)}" title="Xem sự kiện của hồ sơ này">${badge(`${eventCount} sự kiện`, 'primary')}</button>`
-            : badge(`${eventCount} sự kiện`, 'muted')
+            ? `<button type="button" class="link-btn" data-action="goto-events-profile" data-profile-id="${escapeAttr(profile.id)}" title="Xem lịch trình của hồ sơ này">${badge(`${eventCount} lịch trình`, 'primary')}</button>`
+            : badge(`${eventCount} lịch trình`, 'muted')
         }
       </div>
       ${profileSubtitle(profile) ? `<p class="muted small">${escapeHtml(profileSubtitle(profile))}</p>` : ''}
@@ -127,7 +127,7 @@ export function profilesView(state: AppState): string {
     <div class="view-head">
       <div>
         <h2>Hồ sơ</h2>
-        <p class="muted small">${profiles.length} hồ sơ · dùng để gắn sự kiện với người liên quan</p>
+        <p class="muted small">${profiles.length} hồ sơ · dùng để gắn lịch trình với người liên quan</p>
       </div>
       ${profiles.length === 0 ? '' : primaryButton('new-profile', 'Tạo hồ sơ', 'plus')}
     </div>
@@ -137,13 +137,13 @@ export function profilesView(state: AppState): string {
             iconName: 'user',
             title: 'Chưa có hồ sơ',
             description:
-              'Tạo hồ sơ cho bản thân (và người thân, đồng nghiệp) để mỗi sự kiện biết liên quan đến ai.',
+              'Tạo hồ sơ cho bản thân (và người thân, đồng nghiệp) để mỗi lịch trình biết liên quan đến ai.',
             actions: primaryButton('new-profile', 'Tạo hồ sơ đầu tiên', 'plus'),
           })}
           <section class="card card--muted">
             ${sectionHeader('Vì sao cần hồ sơ?')}
             <p class="small muted">Hồ sơ là danh sách tên, biệt danh và từ khoá của những người liên quan —
-            giúp gắn sự kiện đúng người và tránh nhầm lẫn khi có nhiều kế hoạch.</p>
+            giúp gắn lịch trình đúng người và tránh nhầm lẫn khi có nhiều kế hoạch.</p>
           </section>`
         : `<div class="profile-list">${profiles.map((profile) => profileCard(profile, state)).join('')}</div>`
     }

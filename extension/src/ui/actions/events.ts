@@ -150,7 +150,7 @@ export async function saveEventFromForm(form: HTMLFormElement): Promise<void> {
   }
 
   const event = result.event;
-  store.set({ busy: editing ? 'Đang lưu thay đổi…' : 'Đang tạo sự kiện…' });
+  store.set({ busy: editing ? 'Đang lưu thay đổi…' : 'Đang tạo lịch trình…' });
   try {
     await saveEvent(event);
     void checkOverdueEvents();
@@ -169,7 +169,7 @@ export async function saveEventFromForm(form: HTMLFormElement): Promise<void> {
         errors: {},
       },
     }));
-    showToast('success', editing ? 'Đã lưu thay đổi.' : 'Đã tạo sự kiện ở trạng thái Nháp.');
+    showToast('success', editing ? 'Đã lưu thay đổi.' : 'Đã tạo lịch trình ở trạng thái Nháp.');
   } catch (error) {
     showToast('error', messageOf(error));
   } finally {
@@ -188,8 +188,8 @@ export function deleteEventAction(id: string): void {
   const event = store.get().events.find((item) => item.id === id);
   if (!event) return;
   openConfirm({
-    title: 'Xoá sự kiện',
-    message: `Xoá sự kiện “${event.title}”? Thao tác này không thể hoàn tác.`,
+    title: 'Xoá lịch trình',
+    message: `Xoá lịch trình “${event.title}”? Thao tác này không thể hoàn tác.`,
     confirmLabel: 'Xoá',
     tone: 'danger',
     onConfirmAction: 'delete-event',
@@ -213,7 +213,7 @@ function performDeleteEvent(id: string): void {
       });
       showToast(
         'info',
-        'Đã xoá sự kiện.',
+        'Đã xoá lịch trình.',
         deleted ? { undoEvent: deleted, durationMs: 5_000 } : undefined,
       );
     } catch (error) {
@@ -243,7 +243,7 @@ export function changeStatusAction(id: string, status: EventStatus): void {
       const statusMsg: Record<EventStatus, string> = {
         dang_theo_doi: 'Đã lưu vào lịch (Chưa hoàn thành)',
         hoan_thanh: 'Đã đánh dấu hoàn thành.',
-        huy: 'Đã huỷ sự kiện.',
+        huy: 'Đã huỷ lịch trình.',
         nhap: `Đã chuyển về ${STATUS_LABEL.nhap}.`,
       };
       showToast('success', statusMsg[next.status]);
@@ -414,7 +414,7 @@ export async function saveAllUnsavedAction(docId?: string): Promise<void> {
     }
     const events = await listEvents();
     store.set({ events });
-    showToast('success', `Đã lưu ${unsaved.length} sự kiện vào lịch.`);
+    showToast('success', `Đã lưu ${unsaved.length} lịch trình vào lịch.`);
   } catch (error) {
     showToast('error', `Không lưu được: ${messageOf(error)}`);
   }
@@ -506,8 +506,8 @@ export function deleteAllUnsavedAction(): void {
   const unsaved = store.get().events.filter((item) => item.status === 'nhap');
   if (unsaved.length === 0) return;
   openConfirm({
-    title: 'Xoá tất cả sự kiện chưa lưu',
-    message: `Xoá ${unsaved.length} sự kiện chưa lưu? Thao tác này không thể hoàn tác.`,
+    title: 'Xoá tất cả lịch trình chưa lưu',
+    message: `Xoá ${unsaved.length} lịch trình chưa lưu? Thao tác này không thể hoàn tác.`,
     confirmLabel: 'Xoá tất cả',
     tone: 'danger',
     onConfirmAction: 'delete-all-unsaved',
@@ -523,7 +523,7 @@ async function performDeleteAllUnsaved(): Promise<void> {
     }
     const events = await listEvents();
     store.set({ events });
-    showToast('info', `Đã xoá ${unsaved.length} sự kiện chưa lưu.`);
+    showToast('info', `Đã xoá ${unsaved.length} lịch trình chưa lưu.`);
   } catch (error) {
     showToast('error', `Không xoá được: ${messageOf(error)}`);
   }

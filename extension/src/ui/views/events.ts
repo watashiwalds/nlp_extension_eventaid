@@ -32,7 +32,7 @@ function filterBar(state: AppState): string {
         ${icon('search')}
         <input class="input input--search" type="search" name="query" value="${escapeAttr(
           filter.query,
-        )}" placeholder="Tìm sự kiện, địa điểm…">
+        )}" placeholder="Tìm lịch trình, địa điểm…">
       </div>
       ${
         state.profiles.length > 0
@@ -78,7 +78,7 @@ function reviewEmpty(): string {
   return emptyState({
     iconName: 'check',
     title: 'Đã duyệt hết nháp',
-    description: 'Không còn sự kiện nháp nào khớp bộ lọc hiện tại. Quay lại danh sách để xem toàn bộ lịch.',
+    description: 'Không còn lịch trình nháp nào khớp bộ lọc hiện tại. Quay lại danh sách để xem toàn bộ lịch.',
     actions: secondaryButton('exit-review', 'Quay lại danh sách', 'chevron'),
   });
 }
@@ -107,11 +107,11 @@ export function eventsView(state: AppState): string {
   return `<div class="stack">
     <div class="view-head">
       <div>
-        <h2>${state.reviewMode ? 'Duyệt nháp' : 'Sự kiện'}</h2>
+        <h2>${state.reviewMode ? 'Duyệt nháp' : 'Lịch trình'}</h2>
         <p class="muted small">${
           state.reviewMode
             ? `${visible.length} nháp đang hiển thị · ${selectedVisible.length} đã chọn`
-            : `${state.events.length} sự kiện · lưu trên thiết bị này`
+            : `${state.events.length} lịch trình · lưu trên thiết bị này`
         }</p>
       </div>
       <div class="view-head__actions">
@@ -123,7 +123,7 @@ export function eventsView(state: AppState): string {
               ? secondaryButton('enter-review', `Chưa lưu (${draftCount})`, 'check')
               : ''
         }
-        ${state.reviewMode || state.events.length === 0 ? '' : primaryButton('new-event', 'Tạo sự kiện', 'plus')}
+        ${state.reviewMode || state.events.length === 0 ? '' : primaryButton('new-event', 'Tạo lịch trình', 'plus')}
       </div>
     </div>
     ${state.events.length > 0 && !(state.reviewMode && draftCount === 0) ? filterBar(state) : ''}
@@ -138,13 +138,13 @@ export function eventsView(state: AppState): string {
           ? reviewEmpty()
           : emptyState({
               iconName: 'calendar',
-              title: filtering ? 'Không có sự kiện phù hợp' : 'Chưa có sự kiện',
+              title: filtering ? 'Không có lịch trình phù hợp' : 'Chưa có lịch trình',
               description: filtering
                 ? 'Thử bỏ bộ lọc hoặc đổi từ khoá tìm kiếm.'
-                : 'Tạo sự kiện thủ công từ nội dung đã đọc, hoặc nhập tay hoàn toàn.',
+                : 'Tạo lịch trình thủ công từ nội dung đã đọc, hoặc nhập tay hoàn toàn.',
               actions: filtering
                 ? secondaryButton('clear-filter', 'Xoá bộ lọc')
-                : primaryButton('new-event', 'Tạo sự kiện đầu tiên', 'plus'),
+                : primaryButton('new-event', 'Tạo lịch trình đầu tiên', 'plus'),
             })
         : `<div class="event-list">${visible
             .map((event) =>

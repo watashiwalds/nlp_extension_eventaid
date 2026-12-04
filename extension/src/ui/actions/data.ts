@@ -30,7 +30,7 @@ export async function importData(file: File): Promise<void> {
     await loadAll();
     showToast(
       'success',
-      `Đã nhập ${summary.profiles} hồ sơ, ${summary.events} sự kiện, ${summary.documents} nội dung${
+      `Đã nhập ${summary.profiles} hồ sơ, ${summary.events} lịch trình, ${summary.documents} nội dung${
         summary.skipped ? ` (bỏ qua ${summary.skipped} bản ghi lỗi)` : ''
       }.`,
     );
@@ -42,7 +42,7 @@ export async function importData(file: File): Promise<void> {
 }
 
 export function clearAllData(): void {
-  if (!window.confirm('Xoá toàn bộ nội dung, hồ sơ và sự kiện? Thao tác này không thể hoàn tác.')) {
+  if (!window.confirm('Xoá toàn bộ nội dung, hồ sơ và lịch trình? Thao tác này không thể hoàn tác.')) {
     return;
   }
   void (async () => {

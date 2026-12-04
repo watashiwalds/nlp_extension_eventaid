@@ -71,10 +71,10 @@ function timeWarningConfirm(targets: Event[]): boolean {
   const warning = draftTimeWarning(targets);
   if (warning.total === 0) return true;
   const parts: string[] = [];
-  if (warning.dateOnly > 0) parts.push(`${warning.dateOnly} sự kiện chỉ có ngày, chưa có giờ`);
-  if (warning.noTime > 0) parts.push(`${warning.noTime} sự kiện chưa có thời điểm`);
+  if (warning.dateOnly > 0) parts.push(`${warning.dateOnly} lịch trình chỉ có ngày, chưa có giờ`);
+  if (warning.noTime > 0) parts.push(`${warning.noTime} lịch trình chưa có thời điểm`);
   return window.confirm(
-    `${parts.join('; ')}. Những sự kiện này sẽ chưa xếp được nhắc việc cho tới khi bạn điền giờ bắt đầu. Vẫn duyệt?`,
+    `${parts.join('; ')}. Những lịch trình này sẽ chưa xếp được nhắc việc cho tới khi bạn điền giờ bắt đầu. Vẫn duyệt?`,
   );
 }
 
@@ -98,11 +98,11 @@ export async function bulkApproveDrafts(): Promise<void> {
   }));
 
   if (failedCount === 0) {
-    showToast('success', `Đã lưu ${saved.length} sự kiện vào lịch của bạn.`);
+    showToast('success', `Đã lưu ${saved.length} lịch trình vào lịch của bạn.`);
   } else {
     showToast(
       'error',
-      `Đã lưu ${saved.length}/${approved.length} sự kiện vào lịch của bạn. Chưa lưu được ${failedCount} mục; chúng vẫn ở Nháp và được giữ trong lựa chọn.`,
+      `Đã lưu ${saved.length}/${approved.length} lịch trình vào lịch của bạn. Chưa lưu được ${failedCount} mục; chúng vẫn ở Nháp và được giữ trong lựa chọn.`,
     );
   }
 }
@@ -116,7 +116,7 @@ export async function deleteSelectedDrafts(): Promise<void> {
   const more = targets.length > 3 ? ` và ${targets.length - 3} mục khác` : '';
   if (
     !window.confirm(
-      `Xoá ${targets.length} sự kiện nháp (${titles}${more})? Thao tác này không thể hoàn tác.`,
+      `Xoá ${targets.length} lịch trình nháp (${titles}${more})? Thao tác này không thể hoàn tác.`,
     )
   ) {
     return;

@@ -202,7 +202,7 @@ export function settingsView(state: AppState): string {
       <dl class="detail-grid">
         <div><dt>Nội dung đã đọc</dt><dd>${state.documents.length}</dd></div>
         <div><dt>Hồ sơ</dt><dd>${state.profiles.length}</dd></div>
-        <div><dt>Sự kiện</dt><dd>${state.events.length}</dd></div>
+        <div><dt>Lịch trình</dt><dd>${state.events.length}</dd></div>
       </dl>
       ${
         doc
@@ -219,7 +219,7 @@ export function settingsView(state: AppState): string {
       <div class="danger-zone">
         <div>
           <strong>Xoá toàn bộ dữ liệu</strong>
-          <p class="muted small">Xoá nội dung đã đọc, hồ sơ, sự kiện, cài đặt và consent. Không thể hoàn tác.</p>
+          <p class="muted small">Xoá nội dung đã đọc, hồ sơ, lịch trình, cài đặt và consent. Không thể hoàn tác.</p>
         </div>
         <button type="button" class="btn btn--danger" data-action="clear-all">${icon('trash')}<span>Xoá</span></button>
       </div>
@@ -246,7 +246,7 @@ export function settingsView(state: AppState): string {
         </dl>
         <p class="small"><strong>Giới hạn hiện tại</strong></p>
         <ul class="bullets small">
-          <li>Sự kiện do máy đề xuất vẫn ở trạng thái Nháp cho tới khi bạn duyệt.</li>
+          <li>Lịch trình do máy đề xuất vẫn ở trạng thái Nháp cho tới khi bạn duyệt.</li>
           <li>Chưa có nhắc việc theo mốc thời gian.</li>
           <li>Chưa đọc trực tiếp Gmail hay tệp PDF/DOCX — hãy dùng “Dán văn bản”.</li>
         </ul>

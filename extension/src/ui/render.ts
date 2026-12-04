@@ -15,7 +15,7 @@ function tabs(state: AppState): string {
   const items: { tab: AppState['tab']; label: string; short?: string; count?: number }[] = [
     { tab: 'overview', label: 'Tổng quan', short: 'Tổng quan' },
     { tab: 'capture', label: 'Tìm lịch trình', short: 'Tìm lịch' },
-    { tab: 'events', label: 'Sự kiện', short: 'Sự kiện', count: counts.nhap + counts.dang_theo_doi },
+    { tab: 'events', label: 'Lịch trình', short: 'Lịch trình', count: counts.nhap + counts.dang_theo_doi },
     { tab: 'profiles', label: 'Hồ sơ', short: 'Hồ sơ', count: state.profiles.length },
   ];
   return `<nav class="tabs" aria-label="Điều hướng">

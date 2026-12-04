@@ -41,7 +41,7 @@ async function refresh(): Promise<void> {
   try {
     const [documents, profiles, events] = await Promise.all([listDocuments(), listProfiles(), listEvents()]);
     if (countsEl) {
-      countsEl.textContent = `${events.length} sự kiện · ${profiles.length} hồ sơ · ${documents.length} nội dung đã đọc`;
+      countsEl.textContent = `${events.length} lịch trình · ${profiles.length} hồ sơ · ${documents.length} nội dung đã đọc`;
     }
   } catch {
     if (countsEl) countsEl.textContent = 'Chưa đọc được dữ liệu cục bộ';

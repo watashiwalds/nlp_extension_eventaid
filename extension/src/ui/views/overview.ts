@@ -36,7 +36,7 @@ function pendingReviewBlock(state: AppState): string {
   return `<section class="card card--accent">
     <div class="split">
       <div>
-        <h2 class="card__title">${draftsCount} sự kiện mới trích xuất</h2>
+        <h2 class="card__title">${draftsCount} lịch trình mới trích xuất</h2>
         <p class="card__sub">Kiểm tra và bấm Lưu để đưa vào danh sách lịch trình của bạn.</p>
       </div>
       <button type="button" class="btn btn--primary" data-action="goto-events" data-status="nhap">Xem & Lưu (${draftsCount})</button>
@@ -144,24 +144,24 @@ function upcoming(state: AppState): string {
 
   return `${profileTabs(state, todayIso, maxIso)}
     <div class="overview-group">
-      <div class="group-head"><span>Hôm nay · ${todayLabel}</span><span>${todayEvents.length} sự kiện</span></div>
+      <div class="group-head"><span>Hôm nay · ${todayLabel}</span><span>${todayEvents.length} lịch trình</span></div>
       ${
         todayEvents.length > 0
           ? `<div class="overview-list">${todayEvents.map((e) => overviewEventCard(e, state, true)).join('')}</div>`
           : `<section class="card card--compact-empty">${emptyState({
               iconName: 'calendar',
               title: 'Hôm nay chưa có lịch nào',
-              description: 'Tạo sự kiện mới hoặc quét trang web để thêm lịch cho hôm nay.',
-              actions: `${primaryButton('new-event', 'Tạo sự kiện', 'plus')} ${secondaryButton('goto-capture', 'Quét nội dung', 'scan')}`,
+              description: 'Tạo lịch trình mới hoặc quét trang web để thêm lịch cho hôm nay.',
+              actions: `${primaryButton('new-event', 'Tạo lịch trình', 'plus')} ${secondaryButton('goto-capture', 'Quét nội dung', 'scan')}`,
             })}</section>`
       }
     </div>
     <div class="overview-group">
-      <div class="group-head"><span>Sắp tới · 30 ngày tới</span><span>${laterEvents.length} sự kiện</span></div>
+      <div class="group-head"><span>Sắp tới · 30 ngày tới</span><span>${laterEvents.length} lịch trình</span></div>
       ${
         laterEvents.length > 0
           ? `<div class="overview-list overview-list--scroll">${laterEvents.map((e) => overviewEventCard(e, state, false)).join('')}</div>`
-          : `<section class="card card--compact-empty"><p class="muted small" style="margin:0; text-align:center;">Chưa có sự kiện nào trong 30 ngày tới.</p></section>`
+          : `<section class="card card--compact-empty"><p class="muted small" style="margin:0; text-align:center;">Chưa có lịch trình nào trong 30 ngày tới.</p></section>`
       }
     </div>`;
 }

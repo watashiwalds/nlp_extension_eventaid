@@ -52,9 +52,9 @@ function doneMessage(job: ExtractionJob): string {
   }
   const parts =
     job.savedCount > 0
-      ? [`Tìm thấy ${job.savedCount} sự kiện mới. Bấm ✓ Lưu để đưa vào lịch.`]
-      : ['Không tìm thấy sự kiện lịch trình mới nào.'];
-  if (job.duplicateCount > 0) parts.push(`Bỏ qua ${job.duplicateCount} sự kiện trùng.`);
+      ? [`Tìm thấy ${job.savedCount} lịch trình mới. Bấm ✓ Lưu để đưa vào lịch.`]
+      : ['Không tìm thấy lịch trình mới nào.'];
+  if (job.duplicateCount > 0) parts.push(`Bỏ qua ${job.duplicateCount} lịch trình trùng.`);
   if (job.truncated) parts.push('Tài liệu dài nên chỉ xử lý phần đầu.');
   return parts.join(' ');
 }
