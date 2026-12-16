@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "reviewed_by": "watashiWalds",
+  "reviewed_at": "2026-11-25T16:26:33Z",
+  "case_count": 10,
+  "confirmed_in_chat": true,
+  "hash_spec": "sha256 trên UTF-8 JSON (sort_keys=True, separators=(\",\",\":\")) của object {document_title, expected, profiles:[{email,id,keywords,name,nicknames}], quote, scoring, source, source_locator, summary, title} — quote/document_title rỗng được chuẩn hoá thành \"\".",
+  "verdict_note": "Người duyệt ghi 'accept' trên 10/10 dòng trong cases.csv; chuẩn hoá thành 'approved' khi đóng dấu (cùng nghĩa, giữ vết audit).",
+  "row_hashes": {
+    "PT01": "sha256:b595a06c13117f3eb62feb9346ea5fef733b1abf47714c4ad218098bf01590b4",
+    "PT02": "sha256:183e4cf5291fd9c388ef4769c2a31fde94378a5a63611ffedfbcecfe4de1f3a8",
+    "PT03": "sha256:4549629adba16c06d91dd27c286a75909c5a19a56558e478c633f69bc6d89cdd",
+    "PT04": "sha256:4b722736b75dc1fa35f662011052e2465bd843de119177a09517c16a02184f6f",
+    "PT05": "sha256:52ba516e58157719af17fc0f6e24cf8fe235a5cce564e37c38903bf03ca4f755",
+    "PT06": "sha256:a78cae4544cf971db654f85aed0d6d4a22d8ffa3e384a3eeea37ff77e3077db4",
+    "PT07": "sha256:4f682179f30781dd4b3447472e7b713c809e24ff2433240ecbb20426f241d722",
+    "PT08": "sha256:065e6481441f97eaeb355bef6d38eef40016d91ea3f1b84ff2acefc4c955b86c",
+    "PT09": "sha256:70f4ef5750db94838fdf71fccf3bc62ec39034c30077e9e4451d5fd88fa4353a",
+    "PT10": "sha256:a94ef0fe352a27cdd24190f534bcfd335c99ec8cad31534da678b95249c499ac"
+  }
+}
