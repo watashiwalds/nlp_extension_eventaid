@@ -1,4 +1,4 @@
-import { countByStatus, eventsForProfile, isOverdue } from '../../core/events';
+import { countByStatus, eventsForProfile, isOverdue, sortEvents } from '../../core/events';
 import { sortProfiles } from '../../core/profiles';
 import type { Event } from '../../shared/contracts';
 import type { AppState } from '../store';
@@ -6,6 +6,7 @@ import {
   emptyState,
   escapeAttr,
   escapeHtml,
+  icon,
   primaryButton,
   secondaryButton,
 } from '../components';
@@ -42,6 +43,20 @@ function pendingReviewBlock(state: AppState): string {
       <button type="button" class="btn btn--primary" data-action="goto-events" data-status="nhap">Xem & Lưu (${draftsCount})</button>
     </div>
   </section>`;
+}
+
+function missingTimeBlock(state: AppState): string {
+  const missingCount = state.events.filter(
+    (e) => (e.status === 'nhap' || e.status === 'dang_theo_doi') && !e.start.value && !e.start.date,
+  ).length;
+  if (missingCount === 0) return '';
+  return `<button type="button" class="notice-banner" data-action="goto-events" data-status="all" title="Bổ sung ngày/giờ để bật nhắc việc">
+    <span class="notice-banner__body">
+      ${icon('alert')}
+      <span><strong>${missingCount} lịch trình chưa có ngày/giờ</strong> · Bổ sung để bật nhắc việc</span>
+    </span>
+    <span class="notice-banner__arrow" aria-hidden="true">→</span>
+  </button>`;
 }
 
 function profileTabs(state: AppState, todayIso: string, maxIso: string): string {
@@ -137,7 +152,7 @@ function upcoming(state: AppState): string {
     : null;
   const scoped = eventsForProfile(state.events, profile?.id ?? null);
 
-  const todayEvents = scoped.filter((e) => isTodayEvent(e, todayIso));
+  const todayEvents = sortEvents(scoped.filter((e) => isTodayEvent(e, todayIso)), now);
   const laterEvents = scoped
     .filter((e) => isWithinNext30Days(e, todayIso, maxIso))
     .sort((a, b) => (a.start.value ?? a.start.date ?? '').localeCompare(b.start.value ?? b.start.date ?? ''));
@@ -170,6 +185,7 @@ export function overviewView(state: AppState): string {
   return `<div class="stack">
     ${statsRow(state)}
     ${pendingReviewBlock(state)}
+    ${missingTimeBlock(state)}
     ${upcoming(state)}
   </div>`;
 }

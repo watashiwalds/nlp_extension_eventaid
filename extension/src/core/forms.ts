@@ -124,6 +124,7 @@ export function buildEventFromForm(
     summary: parseSummaryInput(values.summary),
     relatedProfiles: values.profileIds,
     sources: values.sources,
+    status: 'dang_theo_doi',
   };
 
   try {

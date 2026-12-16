@@ -12,6 +12,7 @@ import {
   nextStatusOptions,
   setEventStatus,
   sortEvents,
+  sortEventsByMode,
   upcomingEvents,
 } from '../../src/core/events';
 import type { EventInput } from '../../src/core/events';
@@ -98,15 +99,24 @@ describe('events', () => {
     expect(result).toBe(draft);
   });
 
-  it('sắp xếp sự kiện chưa có thời điểm xuống cuối', () => {
+  it('đưa sự kiện chưa có thời điểm còn hiệu lực lên đầu, đã xong xuống cuối', () => {
     const later = makeEvent(input({ startValue: '2026-12-01T09:00' }), NOW);
     const sooner = makeEvent(input({ title: 'Sự kiện sớm', startValue: '2026-10-25T09:00' }), NOW);
     const unknown = makeEvent(input({ title: 'Chưa rõ', startValue: null, endValue: null }), NOW);
-    const sorted = sortEvents([unknown, later, sooner], NOW);
-    expect(sorted.map((event) => event.title)).toEqual(['Sự kiện sớm', 'Họp nhóm đồ án', 'Chưa rõ']);
+    const unknownDone = makeEvent(
+      input({ title: 'Đã xong chưa rõ', startValue: null, endValue: null, status: 'hoan_thanh' }),
+      NOW,
+    );
+    const sorted = sortEvents([unknownDone, later, unknown, sooner], NOW);
+    expect(sorted.map((event) => event.title)).toEqual([
+      'Chưa rõ',
+      'Sự kiện sớm',
+      'Họp nhóm đồ án',
+      'Đã xong chưa rõ',
+    ]);
   });
 
-  it('ưu tiên sắp diễn ra, nhóm đã qua gần nhất trước', () => {
+  it('ưu tiên chưa rõ thời điểm cần bổ sung, tiếp theo đang/sắp diễn ra, đã qua gần nhất trước', () => {
     const tomorrow = makeEvent(input({ title: 'Ngày mai', startValue: '2026-10-22T09:00' }), NOW);
     const nextMonth = makeEvent(input({ title: 'Tháng sau', startValue: '2026-11-20T09:00' }), NOW);
     const lastMonth = makeEvent(
@@ -119,13 +129,13 @@ describe('events', () => {
     );
     const unknown = makeEvent(input({ title: 'Chưa rõ', startValue: null, endValue: null }), NOW);
 
-    const sorted = sortEvents([unknown, lastMonth, nextMonth, yesterday, tomorrow], NOW);
+    const sorted = sortEvents([lastMonth, nextMonth, unknown, yesterday, tomorrow], NOW);
     expect(sorted.map((event) => event.title)).toEqual([
+      'Chưa rõ',
       'Ngày mai',
       'Tháng sau',
       'Hôm qua',
       'Tháng trước',
-      'Chưa rõ',
     ]);
   });
 
@@ -226,5 +236,23 @@ describe('events', () => {
     );
     const sorted = sortEvents([past, upcoming, ongoing], NOW);
     expect(sorted.map((event) => event.title)).toEqual(['Đang diễn ra', 'Sắp tới', 'Đã qua']);
+  });
+
+  it('sortEventsByMode hỗ trợ newest và oldest theo ngày bắt đầu', () => {
+    const t1 = new Date(2026, 9, 20, 8, 0, 0);
+    const t2 = new Date(2026, 9, 21, 9, 0, 0);
+    const ePast = makeEvent(input({ title: 'Quá khứ', startValue: '2026-10-18T09:00', endValue: null }), t1);
+    const eFuture = makeEvent(input({ title: 'Tương lai', startValue: '2026-10-25T09:00', endValue: null }), t2);
+    const eNoTime = makeEvent(input({ title: 'Chưa rõ', startValue: null, endValue: null }), t2);
+
+    expect(sortEventsByMode([ePast, eNoTime, eFuture], 'oldest', NOW).map((e) => e.title)).toEqual([
+      'Quá khứ',
+      'Tương lai',
+      'Chưa rõ',
+    ]);
+    expect(sortEventsByMode([ePast, eFuture], 'newest', NOW).map((e) => e.title)).toEqual([
+      'Tương lai',
+      'Quá khứ',
+    ]);
   });
 });

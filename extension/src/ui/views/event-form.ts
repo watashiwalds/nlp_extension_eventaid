@@ -6,13 +6,10 @@ import { escapeAttr, escapeHtml, icon } from '../components';
 import { formatCharCount, shorten } from '../format';
 
 function errorSummary(errors: Record<string, string>): string {
-  const messages = [...new Set(Object.values(errors))];
-  if (messages.length === 0) return '';
+  if (!errors.form) return '';
   return `<div class="alert alert--danger" role="alert">
     ${icon('alert')}
-    <div><strong>Chưa lưu được sự kiện.</strong><ul>${messages
-      .map((message) => `<li>${escapeHtml(message)}</li>`)
-      .join('')}</ul></div>
+    <div><strong>Chưa lưu được lịch trình.</strong><p>${escapeHtml(errors.form)}</p></div>
   </div>`;
 }
 
@@ -36,7 +33,7 @@ export function eventFormView(state: AppState): string {
 
   const profileOptions =
     state.profiles.length === 0
-      ? `<p class="muted small">Chưa có hồ sơ. <button type="button" class="link-btn" data-action="goto-profiles">Tạo hồ sơ</button> để gắn vào sự kiện.</p>`
+      ? `<p class="muted small">Chưa có hồ sơ. <button type="button" class="link-btn" data-action="goto-profiles">Tạo hồ sơ</button> để gắn vào lịch trình.</p>`
       : `<div class="check-list">
           ${state.profiles
             .map(
@@ -58,11 +55,11 @@ export function eventFormView(state: AppState): string {
     <div class="modal-dialog active" role="dialog" aria-modal="true" aria-labelledby="event-form-title">
       <div class="modal-head">
         <div>
-          <div class="modal-title" id="event-form-title">${editing ? 'Chỉnh sửa sự kiện' : 'Thêm sự kiện mới'}</div>
+          <div class="modal-title" id="event-form-title">${editing ? 'Chỉnh sửa lịch trình' : 'Tạo lịch trình mới'}</div>
           <div class="muted small">${
             editing
-              ? 'Cập nhật thông tin sự kiện.'
-              : 'Sự kiện mới được lưu ở trạng thái Chưa lưu để bạn kiểm tra lại.'
+              ? 'Cập nhật thông tin lịch trình.'
+              : 'Lưu trực tiếp vào danh sách lịch trình của bạn.'
           }</div>
         </div>
         <button type="button" class="toast-close" data-action="cancel-event-form" aria-label="Đóng">×</button>
@@ -84,6 +81,10 @@ export function eventFormView(state: AppState): string {
             <label class="form-label" for="event-start-time">Giờ bắt đầu</label>
             <input class="form-input" id="event-start-time" name="startTime" type="time" value="${escapeAttr(values.startTime)}">
           </div>
+        </div>
+        <div class="time-chips">
+          <button type="button" class="time-chip" data-action="quick-fill-start-date" data-offset="0">Hôm nay</button>
+          <button type="button" class="time-chip" data-action="quick-fill-start-date" data-offset="1">Ngày mai</button>
         </div>
         ${errors.start ? `<p class="field__error">${escapeHtml(errors.start)}</p>` : ''}
 
@@ -154,13 +155,13 @@ export function eventFormView(state: AppState): string {
 
         ${
           editing && editing.sources.length > 0
-            ? `<p class="muted small">${icon('link')} Sự kiện này đang giữ ${editing.sources.length} nguồn trích đã lưu.</p>`
+            ? `<p class="muted small">${icon('link')} Lịch trình này đang giữ ${editing.sources.length} nguồn trích đã lưu.</p>`
             : ''
         }
 
         <div class="modal-actions">
           <button type="button" class="btn" data-action="cancel-event-form">Huỷ</button>
-          <button type="submit" class="btn btn--primary">${editing ? 'Lưu thay đổi' : 'Tạo sự kiện'}</button>
+          <button type="submit" class="btn btn--primary">${editing ? 'Lưu thay đổi' : 'Lưu lịch trình'}</button>
         </div>
       </form>
     </div>

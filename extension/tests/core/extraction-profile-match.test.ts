@@ -168,4 +168,66 @@ describe('khớp hồ sơ sau khi trích', () => {
     expect(matched.relatedProfiles).toEqual(['prf_an']);
     expect(matched.title).toBe('Họp nhóm đồ án');
   });
+
+  it('tự tách tên riêng duy nhất để khớp khi không nhập biệt danh', () => {
+    const son = profile('prf_son', 'Lê Sơn');
+    const duong = profile('prf_duong', 'Trần Thuỳ Dương');
+
+    expect(
+      matchProfileIds(
+        { title: 'Họp nhóm', summary: [], quote: 'Sơn gửi slide cho Dương trước 17:00.' },
+        [son, duong],
+      ),
+    ).toEqual(['prf_son', 'prf_duong']);
+
+    expect(
+      matchProfileIds(
+        { title: 'Họp với anh sơn', summary: [], quote: 'Chiều họp với anh sơn.' },
+        [son],
+      ),
+    ).toEqual(['prf_son']);
+
+    expect(
+      matchProfileIds(
+        { title: 'Sơn nhà', summary: [], quote: 'Cuối tuần sơn nhà và dọn phòng.' },
+        [son],
+      ),
+    ).toEqual([]);
+  });
+
+  it('không tự tách tên riêng khi có nhiều hồ sơ trùng tên cuối', () => {
+    const an1 = profile('prf_an1', 'Nguyễn Văn An');
+    const an2 = profile('prf_an2', 'Trần Minh An');
+
+    expect(
+      matchProfileIds({ title: 'An báo cáo', summary: [], quote: 'An báo cáo lúc 9:00.' }, [an1, an2]),
+    ).toEqual([]);
+    expect(
+      matchProfileIds(
+        { title: 'Báo cáo', summary: [], quote: 'Minh An báo cáo lúc 9:00.' },
+        [an1, an2],
+      ),
+    ).toEqual(['prf_an2']);
+  });
+
+  it('khớp từ khoá, vai trò và đơn vị trong title/summary của sự kiện', () => {
+    const gv = profile('prf_gv', 'Thầy Hùng', {
+      role: 'Giảng viên hướng dẫn',
+      org: 'Khoa CNTT',
+      keywords: ['bảo vệ thử'],
+    });
+
+    expect(
+      matchProfileIds(
+        { title: 'Nộp đề cương cho giảng viên hướng dẫn', summary: [], quote: 'Nộp trước 17:00.' },
+        [gv],
+      ),
+    ).toEqual(['prf_gv']);
+    expect(
+      matchProfileIds(
+        { title: 'Lịch trình', summary: ['Chuẩn bị slide bảo vệ thử'], quote: 'Thứ 6 lúc 9:00.' },
+        [gv],
+      ),
+    ).toEqual(['prf_gv']);
+  });
 });

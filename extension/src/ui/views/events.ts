@@ -1,4 +1,4 @@
-import { filterEvents, isOverdue } from '../../core/events';
+import { filterEvents, isOverdue, sortEventsByMode } from '../../core/events';
 import { countDrafts, sortDraftsForReview } from '../../core/event-review';
 import { duplicateSuggestionKey, suggestDuplicates } from '../../core/extraction/similar';
 import type { DuplicateSuggestion } from '../../core/extraction/similar';
@@ -47,6 +47,15 @@ function filterBar(state: AppState): string {
             </select>`
           : ''
       }
+      ${
+        state.reviewMode
+          ? ''
+          : `<select class="profile-select" name="sortMode" aria-label="Sắp xếp lịch trình">
+              <option value="time" ${!filter.sortMode || filter.sortMode === 'time' ? 'selected' : ''}>Theo thời gian</option>
+              <option value="oldest" ${filter.sortMode === 'oldest' ? 'selected' : ''}>Ngày tăng dần</option>
+              <option value="newest" ${filter.sortMode === 'newest' ? 'selected' : ''}>Mới thêm gần đây</option>
+            </select>`
+      }
     </div>
     ${
       state.reviewMode
@@ -92,7 +101,9 @@ export function eventsView(state: AppState): string {
       : state.eventFilter.status === 'dang_theo_doi'
         ? rawFiltered.filter((e) => !isOverdue(e))
         : rawFiltered;
-  const visible = state.reviewMode ? sortDraftsForReview(filtered) : filtered;
+  const visible = state.reviewMode
+    ? sortDraftsForReview(filtered)
+    : sortEventsByMode(filtered, state.eventFilter.sortMode ?? 'time');
   const suggestions = suggestDuplicates(state.events);
   const selectedVisible = state.reviewMode
     ? visible.filter((event) => state.selectedDraftIds.includes(event.id))

@@ -169,7 +169,7 @@ export async function saveEventFromForm(form: HTMLFormElement): Promise<void> {
         errors: {},
       },
     }));
-    showToast('success', editing ? 'Đã lưu thay đổi.' : 'Đã tạo lịch trình ở trạng thái Nháp.');
+    showToast('success', editing ? 'Đã lưu thay đổi.' : 'Đã lưu lịch trình.');
   } catch (error) {
     showToast('error', messageOf(error));
   } finally {

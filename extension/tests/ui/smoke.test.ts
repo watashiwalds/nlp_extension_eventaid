@@ -253,7 +253,7 @@ describe('render side panel', () => {
     const state = store.get();
     expect(state.eventForm.errors.title).toBeTruthy();
     expect(state.eventForm.open).toBe(true);
-    expect(renderApp(state)).toContain('Chưa lưu được sự kiện');
+    expect(renderApp(state)).toContain('Tiêu đề không được để trống');
   });
 });
 

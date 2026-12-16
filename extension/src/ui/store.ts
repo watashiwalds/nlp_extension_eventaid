@@ -8,7 +8,7 @@ import type {
   NormalizedDocument,
   Profile,
 } from '../shared/contracts';
-import type { EventFilter } from '../core/events';
+import type { EventFilter, EventSortMode } from '../core/events';
 import type { FormErrors } from '../core/forms';
 import { pruneDraftSelectionIds } from '../core/event-review';
 import { listDocuments, listEvents, listProfiles } from '../platform/storage/db';
@@ -75,6 +75,8 @@ export interface EventFilterState {
   tag: string | 'all';
   /** Hồ sơ đang lọc; `'all'` = mọi hồ sơ, `'unassigned'` = chưa gán hồ sơ. */
   profileId?: string | 'all' | 'unassigned';
+  /** Kiểu sắp xếp trên tab Lịch trình; mặc định `'time'`. */
+  sortMode?: EventSortMode;
   query: string;
 }
 
@@ -233,7 +235,7 @@ export const store = createStore<AppState>({
   activeDocumentId: null,
   profiles: [],
   events: [],
-  eventFilter: { status: 'all', label: 'all', tag: 'all', profileId: 'all', query: '' },
+  eventFilter: { status: 'all', label: 'all', tag: 'all', profileId: 'all', sortMode: 'time', query: '' },
   reviewMode: false,
   reviewReturnStatus: 'all',
   selectedDraftIds: [],

@@ -21,7 +21,7 @@ export interface ProfileMatchInput {
   documentTitle?: string;
 }
 
-type MatchKind = 'name' | 'nickname' | 'email' | 'keyword';
+type MatchKind = 'name' | 'nickname' | 'email' | 'givenName' | 'keyword';
 type SourceKind = 'quote' | 'title' | 'summary' | 'documentTitle';
 
 interface MatchTerm {
@@ -38,6 +38,8 @@ interface MatchSource {
   kind: SourceKind;
   text: string;
   raw: string;
+  /** Các từ gốc giữ nguyên hoa/thường để nhận diện tên riêng viết hoa hoặc sau danh xưng. */
+  originalWords: string[];
   weight: number;
 }
 
@@ -47,9 +49,29 @@ interface ScoredProfile {
 }
 
 const NAME_WEIGHT = 100;
-const NICKNAME_WEIGHT = 80;
 const EMAIL_WEIGHT = 100;
+const NICKNAME_WEIGHT = 80;
+const LAST_TWO_NAME_WEIGHT = 75;
+const GIVEN_NAME_WEIGHT = 65;
 const KEYWORD_WEIGHT = 40;
+
+const HONORIFICS = new Set([
+  'anh',
+  'chi',
+  'em',
+  'ban',
+  'thay',
+  'co',
+  'sep',
+  'ong',
+  'ba',
+  'chu',
+  'bac',
+  'mr',
+  'ms',
+  'mrs',
+  'dr',
+]);
 
 const SOURCE_WEIGHTS: Record<SourceKind, number> = {
   quote: 3,
@@ -92,7 +114,36 @@ function termText(text: string, minSingleTokenLength: number): string | null {
   return normalized;
 }
 
+function splitOriginalWords(text: string): string[] {
+  const words = text.match(/[\p{L}\p{N}]+/gu);
+  return words ?? [];
+}
+
+function isCapitalized(word: string): boolean {
+  const first = word.charAt(0);
+  return first !== '' && first === first.toUpperCase() && first !== first.toLowerCase();
+}
+
+function containsGivenName(source: MatchSource, term: MatchTerm): boolean {
+  const words = source.originalWords;
+  for (let i = 0; i < words.length; i += 1) {
+    const word = words[i] ?? '';
+    const keepDiacritics = word.toLowerCase();
+    const matched =
+      keepDiacritics === term.raw ||
+      (term.text.length >= 3 && normalizeForMatch(word) === term.text);
+    if (!matched) continue;
+    // Chữ cái đầu của `title` luôn viết hoa theo quy tắc tiêu đề (vd "Sơn nhà"),
+    // không tự coi đó là tên riêng nếu không có danh xưng.
+    if (isCapitalized(word) && !(source.kind === 'title' && i === 0)) return true;
+    const prev = i > 0 ? normalizeForMatch(words[i - 1] ?? '') : '';
+    if (prev && HONORIFICS.has(prev)) return true;
+  }
+  return false;
+}
+
 function containsTerm(source: MatchSource, term: MatchTerm): boolean {
+  if (term.kind === 'givenName') return containsGivenName(source, term);
   if (!term.singleToken) return containsPhrase(source.text, term.text);
 
   // Token đơn như "An" phải khớp nguyên dạng có dấu, tránh "án" → "an".
@@ -102,7 +153,21 @@ function containsTerm(source: MatchSource, term: MatchTerm): boolean {
   return term.text.length >= 3 && containsPhrase(source.text, term.text);
 }
 
-function profileTerms(profile: Profile, keywordIsUnique: (keyword: string) => boolean): MatchTerm[] {
+interface UniquenessChecks {
+  namePartIsUnique: (part: string) => boolean;
+  keywordIsUnique: (keyword: string) => boolean;
+}
+
+function splitNameParts(name: string): { lastTwo?: string; lastOne?: string } {
+  const tokens = normalizeWordsKeepDiacritics(name).split(' ').filter(Boolean);
+  if (tokens.length < 2) return {};
+  return {
+    lastTwo: tokens.slice(-2).join(' '),
+    lastOne: tokens[tokens.length - 1],
+  };
+}
+
+function profileTerms(profile: Profile, checks: UniquenessChecks): MatchTerm[] {
   const terms: MatchTerm[] = [];
   const add = (text: string, kind: MatchKind, weight: number, minSingleTokenLength: number) => {
     const normalized = termText(text, minSingleTokenLength);
@@ -117,14 +182,23 @@ function profileTerms(profile: Profile, keywordIsUnique: (keyword: string) => bo
   };
 
   add(profile.name, 'name', NAME_WEIGHT, 2);
+  const { lastTwo, lastOne } = splitNameParts(profile.name);
+  if (lastTwo && checks.namePartIsUnique(normalizeForMatch(lastTwo))) {
+    add(lastTwo, 'nickname', LAST_TWO_NAME_WEIGHT, 2);
+  }
+  if (lastOne && checks.namePartIsUnique(normalizeForMatch(lastOne))) {
+    add(lastOne, 'givenName', GIVEN_NAME_WEIGHT, 2);
+  }
   for (const nickname of profile.nicknames) add(nickname, 'nickname', NICKNAME_WEIGHT, 2);
   if (profile.email) add(profile.email, 'email', EMAIL_WEIGHT, 2);
-  for (const keyword of profile.keywords) {
-    const normalized = termText(keyword, 3);
-    if (normalized && keywordIsUnique(normalized)) {
+
+  const weakTexts = [...profile.keywords, profile.role, profile.org].filter(Boolean);
+  for (const rawText of weakTexts) {
+    const normalized = termText(rawText, 3);
+    if (normalized && checks.keywordIsUnique(normalized)) {
       terms.push({
         text: normalized,
-        raw: normalizeWordsKeepDiacritics(keyword),
+        raw: normalizeWordsKeepDiacritics(rawText),
         singleToken: normalized.split(' ').length === 1,
         kind: 'keyword',
         weight: KEYWORD_WEIGHT,
@@ -134,36 +208,22 @@ function profileTerms(profile: Profile, keywordIsUnique: (keyword: string) => bo
   return terms;
 }
 
+function makeSource(kind: SourceKind, rawInput: string): MatchSource {
+  return {
+    kind,
+    text: normalizeForMatch(rawInput),
+    raw: normalizeWordsKeepDiacritics(rawInput),
+    originalWords: splitOriginalWords(rawInput),
+    weight: SOURCE_WEIGHTS[kind],
+  };
+}
+
 function buildSources(input: ProfileMatchInput): MatchSource[] {
-  const quote = input.quote ?? '';
-  const title = input.title;
-  const summary = input.summary.join(' ');
-  const documentTitle = input.documentTitle ?? '';
   return [
-    {
-      kind: 'quote',
-      text: normalizeForMatch(quote),
-      raw: normalizeWordsKeepDiacritics(quote),
-      weight: SOURCE_WEIGHTS.quote,
-    },
-    {
-      kind: 'title',
-      text: normalizeForMatch(title),
-      raw: normalizeWordsKeepDiacritics(title),
-      weight: SOURCE_WEIGHTS.title,
-    },
-    {
-      kind: 'summary',
-      text: normalizeForMatch(summary),
-      raw: normalizeWordsKeepDiacritics(summary),
-      weight: SOURCE_WEIGHTS.summary,
-    },
-    {
-      kind: 'documentTitle',
-      text: normalizeForMatch(documentTitle),
-      raw: normalizeWordsKeepDiacritics(documentTitle),
-      weight: SOURCE_WEIGHTS.documentTitle,
-    },
+    makeSource('quote', input.quote ?? ''),
+    makeSource('title', input.title),
+    makeSource('summary', input.summary.join(' ')),
+    makeSource('documentTitle', input.documentTitle ?? ''),
   ];
 }
 
@@ -189,14 +249,14 @@ function matchWeak(
   profile: Profile,
   sources: MatchSource[],
 ): ScoredProfile | null {
-  const quote = sources.find((source) => source.kind === 'quote');
-  if (!quote) return null;
-
+  const eventSources = sources.filter((source) => source.kind !== 'documentTitle');
   let best = 0;
   for (const term of terms) {
     if (term.kind !== 'keyword') continue;
-    if (containsTerm(quote, term)) {
-      best = Math.max(best, term.weight * quote.weight);
+    for (const source of eventSources) {
+      if (containsTerm(source, term)) {
+        best = Math.max(best, term.weight * source.weight);
+      }
     }
   }
   return best > 0 ? { profile, score: best } : null;
@@ -223,20 +283,32 @@ export function matchProfileIds(input: ProfileMatchInput, profiles: Profile[]): 
   if (profiles.length === 0) return [];
 
   const keywordOwners = new Map<string, Set<string>>();
+  const namePartOwners = new Map<string, Set<string>>();
+  const addOwner = (map: Map<string, Set<string>>, raw: string, profileId: string) => {
+    const normalized = normalizeForMatch(raw);
+    if (!normalized) return;
+    const owners = map.get(normalized) ?? new Set<string>();
+    owners.add(profileId);
+    map.set(normalized, owners);
+  };
+
   for (const profile of profiles) {
-    for (const keyword of profile.keywords) {
-      const normalized = normalizeForMatch(keyword);
-      if (!normalized) continue;
-      const owners = keywordOwners.get(normalized) ?? new Set<string>();
-      owners.add(profile.id);
-      keywordOwners.set(normalized, owners);
-    }
+    for (const keyword of profile.keywords) addOwner(keywordOwners, keyword, profile.id);
+    if (profile.role) addOwner(keywordOwners, profile.role, profile.id);
+    if (profile.org) addOwner(keywordOwners, profile.org, profile.id);
+    const { lastTwo, lastOne } = splitNameParts(profile.name);
+    if (lastTwo) addOwner(namePartOwners, lastTwo, profile.id);
+    if (lastOne) addOwner(namePartOwners, lastOne, profile.id);
   }
-  const keywordIsUnique = (keyword: string): boolean => (keywordOwners.get(keyword)?.size ?? 0) === 1;
+
+  const checks: UniquenessChecks = {
+    namePartIsUnique: (part) => (namePartOwners.get(part)?.size ?? 0) === 1,
+    keywordIsUnique: (keyword) => (keywordOwners.get(keyword)?.size ?? 0) === 1,
+  };
 
   const sources = buildSources(input);
   const termsByProfile = new Map(
-    profiles.map((profile) => [profile.id, profileTerms(profile, keywordIsUnique)] as const),
+    profiles.map((profile) => [profile.id, profileTerms(profile, checks)] as const),
   );
 
   const strong: ScoredProfile[] = [];

@@ -1,6 +1,7 @@
 import { DOCUMENT_PREVIEW_CHARS, FILTER_DECISION_TEXT, METHOD_TEXT } from '../../shared/constants';
 import type { FilterMode, NormalizedDocument } from '../../shared/contracts';
 import { unlinkedDocuments } from '../../core/documents';
+import { sortEvents } from '../../core/events';
 import { endpointOrigin } from '../../core/inference/provider-choice';
 import type { AppState } from '../store';
 import { activeDocument } from '../store';
@@ -245,7 +246,7 @@ function inlineResultsBlock(state: AppState): string {
   // Chỉ hiển thị kết quả của lượt trích xuất hiện tại; sự kiện chưa lưu ở phiên cũ xem ở tab Sự kiện -> Chưa lưu
   const docEvents =
     summary.eventIds && summary.eventIds.length > 0
-      ? state.events.filter((e) => summary.eventIds!.includes(e.id))
+      ? sortEvents(state.events.filter((e) => summary.eventIds!.includes(e.id)))
       : [];
 
   if (summary && summary.documentId === doc.documentId && summary.savedCount === 0 && !state.extraction) {

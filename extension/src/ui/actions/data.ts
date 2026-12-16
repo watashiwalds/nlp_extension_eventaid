@@ -89,11 +89,21 @@ export function applyFilterFromForm(form: HTMLFormElement): void {
   const labelValue = valueOf(form, 'label');
   const tagValue = valueOf(form, 'tag').trim();
   const profileIdValue = valueOf(form, 'profileId');
+  const sortModeValue = valueOf(form, 'sortMode');
   const status = state.reviewMode ? 'nhap' : (STATUS_VALUES.find((item) => item === statusValue) ?? 'all');
   const label = LABEL_VALUES.find((item) => item === labelValue) ?? 'all';
   const profileId = profileIdValue && profileIdValue !== 'all' ? profileIdValue : 'all';
+  const sortMode =
+    sortModeValue === 'newest' || sortModeValue === 'oldest' ? sortModeValue : 'time';
   store.set({
-    eventFilter: { status, label, tag: tagValue || 'all', profileId, query: valueOf(form, 'query') },
+    eventFilter: {
+      status,
+      label,
+      tag: tagValue || 'all',
+      profileId,
+      sortMode,
+      query: valueOf(form, 'query'),
+    },
     selectedDraftIds: [],
   });
 }
@@ -106,6 +116,7 @@ export function clearFilter(): void {
       label: 'all',
       tag: 'all',
       profileId: 'all',
+      sortMode: 'time',
       query: '',
     },
     selectedDraftIds: [],

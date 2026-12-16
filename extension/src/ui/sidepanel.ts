@@ -244,11 +244,14 @@ function handleClick(event: MouseEvent): void {
     case 'delete-unlinked-documents':
       actions.deleteUnlinkedDocumentsAction();
       break;
-    case 'new-event':
-      actions.openEventForm({
-        sourceDocumentId: trigger.dataset.docId ?? activeDocument(store.get())?.documentId ?? null,
-      });
+    case 'new-event': {
+      const current = store.get();
+      const sourceDocumentId =
+        trigger.dataset.docId ??
+        (current.tab === 'capture' ? activeDocument(current)?.documentId ?? null : null);
+      actions.openEventForm({ sourceDocumentId });
       break;
+    }
     case 'edit-event':
       if (id) actions.openEventForm({ eventId: id });
       break;
@@ -256,6 +259,22 @@ function handleClick(event: MouseEvent): void {
       if (trigger.dataset.backdrop === 'true' && target !== trigger) break;
       actions.closeEventForm();
       break;
+    case 'quick-fill-start-date': {
+      const offset = Number(trigger.dataset.offset ?? '0');
+      const d = new Date();
+      d.setDate(d.getDate() + (Number.isFinite(offset) ? offset : 0));
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const dateInput = root.querySelector<HTMLInputElement>('#event-start-date');
+      if (dateInput) dateInput.value = iso;
+      store.setSilent((current) => ({
+        ...current,
+        eventForm: {
+          ...current.eventForm,
+          values: { ...current.eventForm.values, startDate: iso },
+        },
+      }));
+      break;
+    }
     case 'delete-event':
       if (id) actions.deleteEventAction(id);
       break;

@@ -32,6 +32,8 @@ export interface EventInput {
   sources: SourceRef[];
   /** `'manual'` (mặc định) hoặc `'llm'`. */
   origin?: EventOrigin;
+  /** Trạng thái khởi tạo khi tạo mới; mặc định `'nhap'`. */
+  status?: EventStatus;
   /** Chỉ có khi `origin === 'llm'`. */
   extractionMeta?: ExtractionMeta;
   /** Khoá `uncertain` do pipeline sinh (vd. `nam_chua_ro`), hợp nhất với kết quả suy ra. */
@@ -176,7 +178,7 @@ export function makeEvent(input: EventInput, now: Date = new Date()): Event {
     {
       id: newId('evt'),
       createdAt: now.toISOString(),
-      status: 'nhap',
+      status: input.status ?? 'nhap',
     },
     now,
   );
@@ -214,26 +216,54 @@ export function setEventStatus(event: Event, status: EventStatus, now: Date = ne
 }
 
 /**
- * Sắp xếp 4 nhóm: đang diễn ra → sắp tới (tăng dần) → đã qua (gần nhất trước)
- * → chưa có thời điểm (cuối, mới tạo trước).
+ * Sắp xếp 5 nhóm: chưa có thời điểm còn hiệu lực (mới tạo trước) → đang diễn ra
+ * → sắp tới (tăng dần) → đã qua (gần nhất trước) → đã xong/huỷ không rõ thời điểm.
  */
 export function sortEvents(events: Event[], now: Date = new Date()): Event[] {
   const rank = (event: Event): number => {
     const timing = eventTiming(event, now);
-    if (timing === 'ongoing') return 0;
-    if (timing === 'upcoming') return 1;
-    if (timing === 'past') return 2;
+    if (timing === 'unknown') {
+      return event.status === 'hoan_thanh' || event.status === 'huy' ? 4 : 0;
+    }
+    if (timing === 'ongoing') return 1;
+    if (timing === 'upcoming') return 2;
     return 3;
   };
   return [...events].sort((a, b) => {
     const rankA = rank(a);
     const rankB = rank(b);
     if (rankA !== rankB) return rankA - rankB;
-    if (rankA === 3) return b.createdAt.localeCompare(a.createdAt);
+    if (rankA === 0 || rankA === 4) return b.createdAt.localeCompare(a.createdAt);
     const startA = a.start.value ?? (a.start.date ? `${a.start.date}T00:00` : '');
     const startB = b.start.value ?? (b.start.date ? `${b.start.date}T00:00` : '');
-    return rankA === 2 ? startB.localeCompare(startA) : startA.localeCompare(startB);
+    const cmp = rankA === 3 ? startB.localeCompare(startA) : startA.localeCompare(startB);
+    return cmp !== 0 ? cmp : a.createdAt.localeCompare(b.createdAt);
   });
+}
+
+export type EventSortMode = 'time' | 'newest' | 'oldest';
+
+/** Sắp xếp danh sách sự kiện theo chế độ người dùng chọn trên tab Lịch trình. */
+export function sortEventsByMode(
+  events: Event[],
+  mode: EventSortMode = 'time',
+  now: Date = new Date(),
+): Event[] {
+  if (mode === 'newest') {
+    return [...events].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  }
+  if (mode === 'oldest') {
+    return [...events].sort((a, b) => {
+      const startA = a.start.value ?? (a.start.date ? `${a.start.date}T00:00` : '');
+      const startB = b.start.value ?? (b.start.date ? `${b.start.date}T00:00` : '');
+      if (!startA && !startB) return a.createdAt.localeCompare(b.createdAt);
+      if (!startA) return 1;
+      if (!startB) return -1;
+      const cmp = startA.localeCompare(startB);
+      return cmp !== 0 ? cmp : a.createdAt.localeCompare(b.createdAt);
+    });
+  }
+  return sortEvents(events, now);
 }
 
 export function filterEvents(events: Event[], filter: EventFilter, now: Date = new Date()): Event[] {

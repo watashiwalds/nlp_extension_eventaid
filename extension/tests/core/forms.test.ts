@@ -26,6 +26,7 @@ describe('form sự kiện', () => {
     expect(result.event?.title).toBe('Bảo vệ đồ án');
     expect(result.event?.summary).toEqual(['Hội đồng: 3 giảng viên', 'Địa điểm: phòng B1-201']);
     expect(result.event?.durationMinutes).toBe(120);
+    expect(result.event?.status).toBe('dang_theo_doi');
   });
 
   it('báo lỗi khi thiếu tiêu đề', () => {
@@ -88,7 +89,7 @@ describe('form sự kiện', () => {
     expect(created).toBeDefined();
     const updated = buildEventFromForm(values({ title: 'Bảo vệ đồ án (đổi giờ)' }), created ?? null, NOW);
     expect(updated.event?.id).toBe(created?.id);
-    expect(updated.event?.status).toBe('nhap');
+    expect(updated.event?.status).toBe('dang_theo_doi');
   });
 
   it('lưu nhãn tuỳ chỉnh, khử trùng và giữ thứ tự nhập', () => {

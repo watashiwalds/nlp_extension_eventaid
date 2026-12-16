@@ -1691,6 +1691,46 @@ input[type='datetime-local'] {
   color: var(--warning);
 }
 
+.notice-banner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--warning) 28%, transparent);
+  background: var(--warning-soft);
+  color: var(--warning);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.notice-banner:hover {
+  filter: brightness(0.97);
+}
+
+.notice-banner__body {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.notice-banner__body svg {
+  flex-shrink: 0;
+}
+
+.notice-banner__arrow {
+  flex-shrink: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
 .alert--danger {
   background: var(--danger-soft);
   border: 1px solid #fecdca;
