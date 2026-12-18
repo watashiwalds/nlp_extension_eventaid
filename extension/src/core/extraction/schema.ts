@@ -118,15 +118,32 @@ export function stripCodeFence(text: string): string {
 }
 
 /**
+ * Đoán JSON có bị cắt giữa chừng không: bỏ chuỗi literal rồi đếm ngoặc mở/đóng.
+ * Chỉ dùng cho thông điệp lỗi (case endpoint không báo `finish_reason` chuẩn).
+ */
+function looksTruncated(text: string): boolean {
+  const withoutStrings = text.replace(/"(?:[^"\\]|\\.)*"/g, '');
+  const opens = (withoutStrings.match(/[{[]/g) ?? []).length;
+  const closes = (withoutStrings.match(/[}\]]/g) ?? []).length;
+  return opens > closes;
+}
+
+/**
  * Parse output thô. Mọi sai lệch (JSON hỏng, thiếu trường, sai kiểu, quá số
  * lượng) đều bị TỪ CHỐI — không bao giờ tự "vá" để tạo sự kiện rác.
  */
 export function parseRawExtraction(raw: string): RawParseResult {
+  const cleaned = stripCodeFence(stripThinking(raw));
   let json: unknown;
   try {
-    json = JSON.parse(stripCodeFence(stripThinking(raw)));
+    json = JSON.parse(cleaned);
   } catch {
-    return { ok: false, error: 'Output không phải JSON hợp lệ' };
+    return {
+      ok: false,
+      error: looksTruncated(cleaned)
+        ? 'Output bị cắt giữa chừng (có thể do hết token)'
+        : 'Output không phải JSON hợp lệ',
+    };
   }
   const parsed = RawExtractionSchema.safeParse(json);
   if (!parsed.success) {

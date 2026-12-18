@@ -19,6 +19,7 @@ export function createInferenceProvider(settings: LlmSettings): InferenceProvide
       apiKey: settings.apiKey,
       model: settings.model,
       timeoutMs: settings.timeoutMs,
+      reasoningEffort: settings.reasoningEffort,
     });
   }
 

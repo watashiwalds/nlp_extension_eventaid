@@ -124,6 +124,26 @@ function providerChoices(llm: LlmSettings): string {
             }),
             hint: 'Để trống để extension tự chọn model chat mới nhất.',
           })}
+          ${field({
+            id: 'llm-reasoning-effort',
+            label: 'Mức suy luận (reasoning)',
+            control: `<select id="llm-reasoning-effort" name="reasoningEffort" class="form-input">
+              ${(
+                [
+                  ['none', 'Tắt — nhanh và rẻ nhất'],
+                  ['low', 'Thấp (mặc định)'],
+                  ['medium', 'Vừa'],
+                  ['high', 'Cao — chậm nhất'],
+                ] as const
+              )
+                .map(
+                  ([value, text]) =>
+                    `<option value="${value}" ${llm.reasoningEffort === value ? 'selected' : ''}>${text}</option>`,
+                )
+                .join('')}
+            </select>`,
+            hint: 'Model thinking (Gemini) tiêu token suy luận vào budget; mức thấp giúp trả JSON nhanh hơn.',
+          })}
         </details>
 
         <div class="consent-box">
@@ -149,6 +169,10 @@ function providerChoices(llm: LlmSettings): string {
             control: textInput('llm-max-tokens', 'maxTokens', String(llm.maxTokens), {
               type: 'number',
             }),
+            hint:
+              llm.provider === 'openai-compatible'
+                ? 'Endpoint ngoài chạy tối thiểu 4096 token để model thinking không bị cắt JSON.'
+                : undefined,
           })}
           ${field({
             id: 'llm-timeout',

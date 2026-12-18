@@ -151,4 +151,31 @@ describe('chạy job trong offscreen', () => {
     );
     expect(created).toBe(0);
   });
+
+  it('endpoint ngoài áp sàn maxTokens, máy này giữ nguyên giá trị đặt', async () => {
+    const seen: number[] = [];
+    const capturing = () =>
+      new MockProvider((request) => {
+        seen.push(request.maxTokens);
+        return MOCK_EXTRACTION;
+      }, 0);
+
+    // Máy này: giữ 1200.
+    await runExtractionJob('doc_offscreen', deps({ saved: [], createProvider: capturing }), () => {});
+
+    // Endpoint ngoài: sàn 4096 dù người dùng đặt 1200.
+    const remote = LlmSettingsSchema.parse({
+      provider: 'openai-compatible',
+      endpoint: 'https://example.test/v1',
+      maxTokens: 1200,
+      consentByOrigin: { 'https://example.test': '2026-10-26T00:00:00.000Z' },
+    });
+    await runExtractionJob(
+      'doc_offscreen',
+      deps({ saved: [], settings: remote, createProvider: capturing }),
+      () => {},
+    );
+
+    expect(seen).toEqual([1200, 4096]);
+  });
 });

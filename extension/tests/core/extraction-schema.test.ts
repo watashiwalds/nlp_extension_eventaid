@@ -40,6 +40,18 @@ describe('schema output của model', () => {
     expect(result.ok).toBe(false);
   });
 
+  it('JSON bị cắt giữa chừng báo lỗi hết token thay vì thông điệp chung', () => {
+    const result = parseRawExtraction('{"events": [{"title": "Họp", "start": "2026-11-02T09');
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error).toContain('cắt giữa chừng');
+  });
+
+  it('JSON hỏng không do cắt giữ nguyên thông điệp chung', () => {
+    const result = parseRawExtraction('Đây là kết quả: {events: []}');
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error).toBe('Output không phải JSON hợp lệ');
+  });
+
   it('từ chối khi thiếu trường bắt buộc', () => {
     const result = parseRawExtraction(JSON.stringify({ events: [{ title: 'Thiếu hết' }] }));
     expect(result.ok).toBe(false);

@@ -121,6 +121,7 @@ export function readSettingsForm(
     consentByOrigin: { ...current.consentByOrigin, ...sessionConsent },
     temperature: Number(valueOf(form, 'temperature').trim()),
     maxTokens: Number(valueOf(form, 'maxTokens').trim()),
+    reasoningEffort: valueOf(form, 'reasoningEffort'),
     timeoutMs: Number(valueOf(form, 'timeoutMs').trim()),
     chunkChars: Number(valueOf(form, 'chunkChars').trim()),
     maxChunks: Number(valueOf(form, 'maxChunks').trim()),

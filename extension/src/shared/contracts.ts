@@ -266,6 +266,11 @@ export const LLM_PROVIDERS = ['local', 'openai-compatible'] as const;
 export const LlmProviderSchema = z.enum(LLM_PROVIDERS);
 export type LlmProvider = z.infer<typeof LlmProviderSchema>;
 
+/** Mức suy luận gửi kèm `reasoning_effort` cho endpoint tương thích OpenAI. */
+export const REASONING_EFFORTS = ['none', 'low', 'medium', 'high'] as const;
+export const ReasoningEffortSchema = z.enum(REASONING_EFFORTS);
+export type ReasoningEffort = z.infer<typeof ReasoningEffortSchema>;
+
 /**
  * Cấu hình nơi chạy suy luận — đọc lên phải validate bằng Zod.
  * Bản ghi cũ thiếu `provider`/`consentByOrigin` được đọc với mặc định local.
@@ -282,6 +287,8 @@ export const LlmSettingsSchema = z.object({
   // Gemini nhận temperature tới 2). Chỉ chặn giá trị vô nghĩa (âm, 0).
   temperature: z.number().min(0).default(0.1),
   maxTokens: z.number().int().positive().default(1200),
+  /** Mặc định 'low': model thinking (Gemini) tiêu token suy luận vào budget `max_tokens`. */
+  reasoningEffort: ReasoningEffortSchema.default('low'),
   timeoutMs: z.number().int().positive().default(120_000),
   chunkChars: z.number().int().positive().default(5_000),
   maxChunks: z.number().int().positive().default(4),

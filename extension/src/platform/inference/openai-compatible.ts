@@ -6,6 +6,7 @@ import type {
   InferenceRequest,
   InferenceResult,
 } from '../../core/ports/inference';
+import type { ReasoningEffort } from '../../shared/contracts';
 import {
   authHeaders,
   fetchWithTimeout,
@@ -35,6 +36,8 @@ export interface OpenAiCompatibleOptions {
   model?: string;
   apiKey?: string;
   timeoutMs?: number;
+  /** Gửi kèm `reasoning_effort`; model thinking tiêu token suy luận vào `max_tokens`. */
+  reasoningEffort?: ReasoningEffort;
 }
 
 interface ChatCompletionBody {
@@ -98,9 +101,12 @@ export class OpenAiCompatibleProvider implements InferenceProvider {
   private readonly endpoint: string;
   private readonly apiKey: string;
   private readonly timeoutMs: number;
+  private readonly reasoningEffort: ReasoningEffort;
   private model: string;
   /** Gemini và một số endpoint từ chối `json_schema`; hạ xuống JSON mode nếu cần. */
   private responseFormatMode: ResponseFormatMode = 'json_schema';
+  /** Đổi vĩnh viễn khi endpoint trả 400 nhắc tới `reasoning_effort`. */
+  private sendReasoningEffort = true;
 
   constructor(options: OpenAiCompatibleOptions) {
     this.endpoint = trimEndpoint(options.endpoint);
@@ -108,6 +114,7 @@ export class OpenAiCompatibleProvider implements InferenceProvider {
     this.model = normalizeModelId(options.model ?? '');
     this.apiKey = options.apiKey ?? '';
     this.timeoutMs = options.timeoutMs ?? 120_000;
+    this.reasoningEffort = options.reasoningEffort ?? 'low';
   }
 
   async health(): Promise<InferenceHealth> {
@@ -176,16 +183,21 @@ export class OpenAiCompatibleProvider implements InferenceProvider {
       response = await this.postCompletion(request);
     }
 
-    // Gemini có thể từ chối toàn bộ `json_schema` bằng 400/422 INVALID_ARGUMENT
-    // (schema quá nhiều trạng thái hoặc khác dialect). Hạ đúng một lần sang JSON
-    // mode; `parseRawExtraction` + Zod vẫn kiểm tra lại nên hợp đồng không đổi.
-    // Chỉ hạ khi còn ở `json_schema`: đoạn sau lỗi 400 vì lý do khác thì không
-    // gửi lặp vô ích.
-    if (
-      this.responseFormatMode === 'json_schema' &&
-      (response.status === 400 || response.status === 422)
-    ) {
-      this.responseFormatMode = 'json_object';
+    // Endpoint có thể từ chối từng tham số bằng 400/422 INVALID_ARGUMENT. Hạ cấp
+    // tối đa hai lần, mỗi lần một tham số và chặn vĩnh viễn (không lặp vô ích):
+    // 1. `reasoning_effort` bị từ chối (thân lỗi nhắc tới "reasoning") ⇒ bỏ.
+    // 2. `json_schema` quá nhiều trạng thái/khác dialect ⇒ hạ xuống JSON mode;
+    //    `parseRawExtraction` + Zod vẫn kiểm tra lại nên hợp đồng không đổi.
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      if (response.status !== 400 && response.status !== 422) break;
+      const detail = await response.clone().text().catch(() => '');
+      if (this.sendReasoningEffort && /reasoning/i.test(detail)) {
+        this.sendReasoningEffort = false;
+      } else if (this.responseFormatMode === 'json_schema') {
+        this.responseFormatMode = 'json_object';
+      } else {
+        break;
+      }
       response = await this.postCompletion(request);
     }
 
@@ -215,6 +227,15 @@ export class OpenAiCompatibleProvider implements InferenceProvider {
         'invalid-response',
         blocked ?? finishReasonError(choice?.finish_reason),
       );
+    }
+    // Hết token dù content không rỗng: JSON gần như chắc chắn bị cắt giữa chừng
+    // (model thinking tính cả token suy luận vào `max_tokens`). Ném lỗi chuyên
+    // biệt ngay để pipeline không retry với cùng budget — retry chắc chắn thất
+    // bại và đốt thêm quota.
+    const finishReason =
+      typeof choice?.finish_reason === 'string' ? choice.finish_reason.trim().toUpperCase() : '';
+    if (finishReason === 'LENGTH' || finishReason === 'MAX_TOKENS') {
+      throw new InferenceError('invalid-response', finishReasonError(choice?.finish_reason));
     }
 
     return {
@@ -246,6 +267,7 @@ export class OpenAiCompatibleProvider implements InferenceProvider {
             },
     };
     if (this.model) body.model = this.model;
+    if (this.sendReasoningEffort) body.reasoning_effort = this.reasoningEffort;
 
     return this.request(
       `${this.endpoint}/chat/completions`,

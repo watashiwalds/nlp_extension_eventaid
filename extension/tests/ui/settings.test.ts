@@ -159,6 +159,25 @@ describe('form Cài đặt — nơi chạy suy luận', () => {
     expect(read.parsed.local).toBe(true);
     expect(read.parsed.origin).toBe('http://localhost:8080');
   });
+
+  it('mức suy luận (reasoningEffort) hiển thị đúng và đọc lại từ form', () => {
+    const remote = LlmSettingsSchema.parse({
+      provider: 'openai-compatible',
+      endpoint: `${REMOTE_ORIGIN}/v1`,
+      model: 'gemini-test',
+      reasoningEffort: 'high',
+    });
+    store.set({ llm: remote });
+    renderSettings();
+
+    const select = document.querySelector<HTMLSelectElement>('#llm-reasoning-effort');
+    expect(select?.value).toBe('high');
+
+    setRemoteForm(`${REMOTE_ORIGIN}/v1`, 'key', 'gemini-test');
+    const read = readSettingsForm(formElement(), remote);
+    expect(read.ok).toBe(true);
+    if (read.ok) expect(read.parsed.settings.reasoningEffort).toBe('high');
+  });
 });
 
 describe('lưu endpoint ngoài — consent và health', () => {

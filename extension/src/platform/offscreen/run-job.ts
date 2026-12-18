@@ -55,6 +55,13 @@ export interface ExtractionJobResult {
   filterNote: string | null;
 }
 
+/**
+ * Sàn `max_tokens` cho endpoint ngoài: model thinking (Gemini …) tính cả token
+ * suy luận vào `max_tokens` nên budget thấp làm JSON bị cắt giữa chừng. Không
+ * áp dụng cho llama-server local vì n_ctx nhỏ (6144) — giữ nguyên giá trị đặt.
+ */
+const REMOTE_MAX_TOKENS_FLOOR = 4096;
+
 /** Giá trị trung tính khi không chạy bước sàng lọc (chế độ `off`, nguồn bôi đen/dán). */
 const EMPTY_FILTER_RESULT = {
   filterApplied: false,
@@ -238,7 +245,10 @@ export async function runExtractionJob(
     settings: {
       chunkChars: settings.chunkChars,
       maxChunks: settings.maxChunks,
-      maxTokens: settings.maxTokens,
+      maxTokens:
+        settings.provider === 'openai-compatible'
+          ? Math.max(settings.maxTokens, REMOTE_MAX_TOKENS_FLOOR)
+          : settings.maxTokens,
       temperature: settings.temperature,
     },
     provider,
