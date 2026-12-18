@@ -19,7 +19,8 @@ export const RawEventSchema = z.object({
   summary: z.array(z.string().trim().min(1).max(300)).max(5).default([]),
   confidence: z.number().min(0).max(1),
   uncertain: z.array(z.string()).max(10).default([]),
-  quote: z.string().max(300).default(''),
+  /** Một câu nguyên văn; trần 500 khớp `clip(quote, 500)` ở normalize. */
+  quote: z.string().max(500).default(''),
 });
 export type RawEvent = z.infer<typeof RawEventSchema>;
 
@@ -62,7 +63,7 @@ export const EXTRACTION_RESPONSE_SCHEMA = {
           summary: { type: 'array', maxItems: 5, items: { type: 'string' } },
           confidence: { type: 'number', minimum: 0, maximum: 1 },
           uncertain: { type: 'array', maxItems: 10, items: { type: 'string' } },
-          quote: { type: 'string', maxLength: 300 },
+          quote: { type: 'string', maxLength: 500 },
         },
       },
     },

@@ -73,6 +73,16 @@ describe('schema output của model', () => {
     expect(parseRawExtraction(JSON.stringify({ events })).ok).toBe(false);
   });
 
+  it('nhận quote một câu tới 500 ký tự, từ chối vượt trần', () => {
+    const base = MOCK_EXTRACTION.events[0];
+    expect(
+      parseRawExtraction(JSON.stringify({ events: [{ ...base, quote: 'Q'.repeat(500) }] })).ok,
+    ).toBe(true);
+    expect(
+      parseRawExtraction(JSON.stringify({ events: [{ ...base, quote: 'Q'.repeat(501) }] })).ok,
+    ).toBe(false);
+  });
+
   it('JSON Schema gửi kèm response_format khớp RawEventSchema', () => {
     const items = EXTRACTION_RESPONSE_SCHEMA.properties.events.items;
     expect([...items.required].sort()).toEqual(Object.keys(RawEventSchema.shape).sort());

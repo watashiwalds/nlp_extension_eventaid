@@ -394,7 +394,8 @@ Quy tắc:
 5. Không suy được theo 3–4 mà vẫn thiếu năm/giờ → start/end=null + nam_chua_ro/gio_chua_ro.
 6. startRaw/endRaw là đúng đoạn mô tả start/end, không hoán đổi.
 7. Hai mốc riêng lẻ là hai sự kiện, trừ khi văn bản nói rõ một khoảng.
-8. summary 1–5 ý; quote nguyên văn ≤ 40 từ; confidence 0–1.
+8. summary 1–5 ý; quote là một câu nguyên văn (trần 500 ký tự; câu dài hơn thì trích
+   mệnh đề liên tiếp chứa đủ thời điểm và tên sự kiện); confidence 0–1.
 9. Không có sự kiện nào thì trả {"events": []}; chỉ trả JSON đúng schema.
 ```
 
@@ -428,10 +429,11 @@ User message:
 
 - Few-shot: 5 ví dụ ngắn — thông báo lớp có 2 sự kiện (hạn nộp suy năm), chỉ có ngày,
   khoảng rõ ràng, email không có sự kiện, giờ mơ hồ + thiếu năm.
-- `PROMPT_VERSION = 'v5'` được lưu vào `extractionMeta` để so sánh giữa các lần đo.
+- `PROMPT_VERSION = 'v7'` được lưu vào `extractionMeta` để so sánh giữa các lần đo.
   v2 thêm nhắc đếm thứ cẩn thận cho ngày tương đối; v3 bỏ hồ sơ khỏi prompt và chuyển
   sang khớp hồ sơ sau khi trích; v4 thêm ngày chỉ có ngày và ánh xạ raw rõ ràng;
-  v5 thêm suy năm từ ngữ cảnh và bảng giờ mơ hồ.
+  v5 thêm suy năm từ ngữ cảnh và bảng giờ mơ hồ; v7 (2026-12-18) đổi quote sang
+  **một câu nguyên văn** thay vì "≤ 40 từ", trần ký tự 500 đồng bộ schema (§6.2).
 
 ### 6.2. JSON Schema cho `response_format`
 
@@ -459,7 +461,7 @@ User message:
           "summary": { "type": "array", "maxItems": 5, "items": { "type": "string" } },
           "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
           "uncertain": { "type": "array", "maxItems": 10, "items": { "type": "string" } },
-          "quote": { "type": "string", "maxLength": 300 }
+          "quote": { "type": "string", "maxLength": 500 }
         }
       }
     }

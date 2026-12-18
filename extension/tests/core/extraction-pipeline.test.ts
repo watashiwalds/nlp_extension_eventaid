@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { extractEvents } from '../../src/core/extraction/pipeline';
 import { MOCK_EXTRACTION, MockProvider } from '../../src/core/extraction/mock-provider';
-import { RETRY_SUFFIX } from '../../src/core/extraction/prompt';
+import { PROMPT_VERSION, RETRY_SUFFIX } from '../../src/core/extraction/prompt';
 import { eventDedupInput } from '../../src/core/extraction/dedup';
 import { InferenceError } from '../../src/core/ports/inference';
 import { makeEvent } from '../../src/core/events';
@@ -82,7 +82,7 @@ describe('pipeline trích xuất', () => {
       runId: outcome.runId,
       provider: 'mock',
       model: 'mock-v1',
-      promptVersion: 'v6',
+      promptVersion: PROMPT_VERSION,
       chunkIndex: 0,
       chunkCount: 1,
     });

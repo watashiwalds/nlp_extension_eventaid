@@ -250,6 +250,15 @@ describe('candidateToEvent', () => {
     expect(event.durationMinutes).toBe(90);
   });
 
+  it('giữ nguyên quote một câu dài dưới trần 500 ký tự trong nguồn trích', () => {
+    const quote = `Họp nhóm đồ án lúc 9:00 ngày 2/11/2026: ${'nội dung câu nguyên văn kéo dài '.repeat(10)}kết thúc.`;
+    const candidate = normalizeEvent(raw({ quote }), context());
+    const event = candidateToEvent(candidate, { document, run }, NOW);
+    expect(quote.length).toBeGreaterThan(300);
+    expect(quote.length).toBeLessThanOrEqual(500);
+    expect(event.sources[0]?.quote).toBe(quote);
+  });
+
   it('giữ nguyên chuỗi gốc và uncertain của model khi thiếu năm', () => {
     const candidate = normalizeEvent(raw({ start: null, startRaw: '15/11 lúc 8h' }), context());
     const event = candidateToEvent(candidate, { document, run }, NOW);

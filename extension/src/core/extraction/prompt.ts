@@ -3,7 +3,7 @@ import type { BuiltPrompt, PromptContext, TextChunk } from './types';
 import { VAGUE_TIME_RULE_TEXT } from './vague-time';
 
 /** Tăng mỗi khi sửa prompt; lưu vào `extractionMeta` để so sánh giữa các lần đo. */
-export const PROMPT_VERSION = 'v6';
+export const PROMPT_VERSION = 'v7';
 
 export const DEFAULT_TIMEZONE = 'Asia/Ho_Chi_Minh';
 
@@ -37,8 +37,9 @@ const RULES = `Quy tắc:
    gán start là "Hôm nay"). Các phiên/mốc được liệt kê riêng ("Phiên A lúc…, Phiên B
    lúc…") là những sự kiện RIÊNG, kể cả cùng ngày — không gộp thành một.
 8. summary gồm 1–5 ý, mỗi ý tối đa 25 từ, chỉ dùng thông tin có trong văn bản.
-9. quote là đoạn nguyên văn ngắn nhất (≤ 40 từ) chứa thời điểm và tên sự kiện. Nếu văn
-   bản có tên người liên quan, chọn đoạn chứa cả tên người đó.
+9. quote là MỘT câu nguyên văn, ngắn nhất, chứa thời điểm và tên sự kiện. Nếu văn bản
+   có tên người liên quan, chọn câu chứa cả tên người đó. Nếu câu vượt 500 ký tự,
+   trích mệnh đề liên tiếp chứa đủ thời điểm và tên sự kiện.
 10. confidence từ 0 đến 1, phản ánh độ chắc chắn của toàn bộ sự kiện.
 11. Không có sự kiện nào thì trả {"events": []}.
 12. Chỉ trả JSON đúng schema, không giải thích, không markdown.
@@ -141,7 +142,7 @@ export function formatCalendarRef(now: Date, timezone: string): string {
   return `Lịch tham chiếu (14 ngày tới): ${entries.join(', ')}.`;
 }
 
-/** System prompt v6 — model chỉ trích sự kiện, không biết danh sách hồ sơ. */
+/** System prompt v7 — model chỉ trích sự kiện, không biết danh sách hồ sơ. */
 export function buildSystemPrompt(context: PromptContext): string {
   return [
     'Bạn là bộ trích xuất sự kiện lịch trình từ văn bản tiếng Việt.',
