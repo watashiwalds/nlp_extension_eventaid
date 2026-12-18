@@ -213,6 +213,22 @@ export const FilterSettingsSchema = z.object({
 });
 export type FilterSettings = z.infer<typeof FilterSettingsSchema>;
 
+/* ------------------ tự động liên kết hồ sơ sau khi trích ------------------ */
+
+/** Cách gán `relatedProfiles` cho sự kiện vừa trích (mặc định giữ hành vi cũ). */
+export const PROFILE_LINK_MODES = ['basic', 'llm', 'off'] as const;
+export const ProfileLinkModeSchema = z.enum(PROFILE_LINK_MODES);
+export type ProfileLinkMode = z.infer<typeof ProfileLinkModeSchema>;
+
+/**
+ * Cấu hình bước tự liên kết hồ sơ. Dùng chung provider/consent với trích xuất,
+ * nên chỉ cần một lựa chọn chế độ — không có endpoint/key riêng.
+ */
+export const ProfileLinkSettingsSchema = z.object({
+  mode: ProfileLinkModeSchema.default('basic'),
+});
+export type ProfileLinkSettings = z.infer<typeof ProfileLinkSettingsSchema>;
+
 export const ExtractionJobStatusSchema = z.enum([
   'queued',
   'running',
@@ -256,6 +272,8 @@ export const ExtractionJobSchema = z.object({
   filterLatencyMs: z.number().int().nonnegative().default(0),
   /** Ghi chú fail-open, ví dụ "Sàng lọc không phản hồi — đã trích xuất toàn bộ". */
   filterNote: z.string().nullable().default(null),
+  /** Ghi chú khi liên kết hồ sơ bằng AI phải fallback về thuật toán cơ bản. */
+  profileLinkNote: z.string().nullable().default(null),
   error: z.string().nullable(),
   startedAt: z.string(),
   updatedAt: z.string(),

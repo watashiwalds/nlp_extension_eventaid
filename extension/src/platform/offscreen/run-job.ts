@@ -6,6 +6,7 @@ import type {
   LlmSettings,
   NormalizedDocument,
   Profile,
+  ProfileLinkSettings,
 } from '../../shared/contracts';
 import { FILTER_EMPTY_NOTE, FILTER_REPORT_NOTE, FILTER_SKIPPED_STAGE } from '../../shared/constants';
 import { providerAccessProblem, providerLabel } from '../../core/inference/provider-choice';
@@ -31,6 +32,7 @@ export interface ExtractionJobDeps {
   listEvents(): Promise<Event[]>;
   loadLlmSettings(): Promise<LlmSettings>;
   loadFilterSettings(): Promise<FilterSettings>;
+  loadProfileLinkSettings(): Promise<ProfileLinkSettings>;
   saveEvent(event: Event): Promise<void>;
   createProvider(settings: LlmSettings): InferenceProvider;
   createFilter(settings: FilterSettings): ContentFilter;
@@ -53,6 +55,8 @@ export interface ExtractionJobResult {
   filterConfidence: number | null;
   filterLatencyMs: number;
   filterNote: string | null;
+  /** Ghi chú khi liên kết hồ sơ bằng AI phải fallback về thuật toán cơ bản. */
+  profileLinkNote: string | null;
 }
 
 /**
@@ -184,12 +188,14 @@ export async function runExtractionJob(
     throw new Error('Không tìm thấy nội dung đã đọc. Hãy quét lại trang rồi thử lại.');
   }
 
-  const [profiles, existingEvents, settings, filterSettings] = await Promise.all([
-    deps.listProfiles(),
-    deps.listEvents(),
-    deps.loadLlmSettings(),
-    deps.loadFilterSettings(),
-  ]);
+  const [profiles, existingEvents, settings, filterSettings, profileLinkSettings] =
+    await Promise.all([
+      deps.listProfiles(),
+      deps.listEvents(),
+      deps.loadLlmSettings(),
+      deps.loadFilterSettings(),
+      deps.loadProfileLinkSettings(),
+    ]);
   if (signal?.aborted) throw new Error('Đã huỷ trích xuất.');
 
   // Defense in depth: UI đã hỏi consent trước khi gửi job, nhưng settings có thể
@@ -228,6 +234,7 @@ export async function runExtractionJob(
       duplicateEventIds: [],
       chunkCount: 0,
       truncated: false,
+      profileLinkNote: null,
       ...filterFields(report),
     };
   }
@@ -255,6 +262,7 @@ export async function runExtractionJob(
     now,
     signal,
     existing: existingEvents.map(eventDedupInput),
+    profileLinking: profileLinkSettings.mode,
     onProgress: (progress) => onProgress({ ...progress, stage: `${progress.stage} · ${label}` }),
   });
 
@@ -289,6 +297,7 @@ export async function runExtractionJob(
     duplicateEventIds: outcome.duplicateEventIds ?? [],
     chunkCount: outcome.chunkCount,
     truncated: outcome.truncated,
+    profileLinkNote: outcome.profileLinkNote,
     ...filterFields(report, reportNote),
   };
 }

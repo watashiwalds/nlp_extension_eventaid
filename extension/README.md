@@ -16,6 +16,11 @@ Tổng quan tính năng và cách chạy: xem [`../README.md`](../README.md).
 > trích xuất đã chạy **sàng lọc → quyết định → LLM** (`offscreen/run-job.ts`); tab Quét nội dung có
 > checkbox, dòng kết luận (độ chắc chắn, số câu giao việc, thời gian) và nút **"Trích xuất toàn bộ"**.
 >
+> **Đã có:** cài đặt **"Tự động liên kết hồ sơ"** — 3 chế độ: **Thuật toán cơ bản** (mặc định,
+> `core/extraction/profile-match.ts`), **Mô hình LLM** (1-pass sau khử trùng,
+> `core/extraction/profile-link.ts`, dùng đúng AI của trích xuất; lỗi thì tự quay về thuật toán cơ
+> bản kèm ghi chú) và **Tắt**. Xem `../docs/kiem-thu-demo.md` §10 để kiểm thủ công.
+>
 > **Chưa có:** mặc định đang là **`report`** (`DEFAULT_FILTER_MODE`) — bước sàng lọc chạy và báo cáo
 > nhưng **không bỏ qua** lần gọi LLM. Chỉ đổi sang `screen` (hoặc chọn tay trong Cài đặt) sau khi F3
 > đo xong và chứng minh **0 tài liệu dương bị bỏ sót**. Nghiệm thu tay P7 với `uvicorn` thật còn chờ.
@@ -96,7 +101,7 @@ uvicorn app:app --host 127.0.0.1 --port 8081
 | `src/core/profiles.ts` | Tạo/cập nhật/tìm hồ sơ |
 | `src/core/forms.ts` | Validate form bằng Zod, map lỗi về từng trường |
 | `src/core/text.ts` | Chuẩn hoá, hash, tách tóm tắt/danh sách/nhãn tuỳ chỉnh |
-| `src/core/extraction/*` | Chunk, prompt, schema, normalize, dedup, profile-match, pipeline (thuần, test bằng Node) |
+| `src/core/extraction/*` | Chunk, prompt, schema, normalize, dedup, profile-match, profile-link, pipeline (thuần, test bằng Node) |
 | `src/core/ports/inference.ts` | Interface `InferenceProvider` (`llama.cpp`, `openai-compatible`, `mock`) |
 | `src/core/inference/provider-choice.ts` | Quy tắc thuần: chuẩn hoá/validate endpoint, local vs remote, consent, endpoint hiệu lực |
 | `src/core/ports/content-filter.ts` | Interface `ContentFilter`, `FilterError`, `isFilterAborted()` (Slice F) |

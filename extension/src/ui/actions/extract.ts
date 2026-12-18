@@ -43,6 +43,7 @@ function summaryOf(job: ExtractionJob): ExtractionSummary {
     filterConfidence: job.filterConfidence,
     filterLatencyMs: job.filterLatencyMs,
     filterNote: job.filterNote,
+    profileLinkNote: job.profileLinkNote,
   };
 }
 
@@ -56,6 +57,7 @@ function doneMessage(job: ExtractionJob): string {
       : ['Không tìm thấy lịch trình mới nào.'];
   if (job.duplicateCount > 0) parts.push(`Bỏ qua ${job.duplicateCount} lịch trình trùng.`);
   if (job.truncated) parts.push('Tài liệu dài nên chỉ xử lý phần đầu.');
+  if (job.profileLinkNote) parts.push(job.profileLinkNote);
   return parts.join(' ');
 }
 

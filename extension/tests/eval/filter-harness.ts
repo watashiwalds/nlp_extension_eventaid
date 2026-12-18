@@ -13,6 +13,7 @@ import type {
 import { runExtractionJob } from '../../src/platform/offscreen/run-job';
 import type { ExtractionJobDeps, ExtractionJobResult } from '../../src/platform/offscreen/run-job';
 import { DEFAULT_FILTER_SETTINGS } from '../../src/platform/storage/filter-settings';
+import { DEFAULT_PROFILE_LINK_SETTINGS } from '../../src/platform/storage/profile-link-settings';
 import type {
   Event,
   EventCandidate,
@@ -137,6 +138,7 @@ export async function runFilterCase(
     listEvents: async () => [],
     loadLlmSettings: async () => parts.llmSettings,
     loadFilterSettings: async () => filterSettings,
+    loadProfileLinkSettings: async () => DEFAULT_PROFILE_LINK_SETTINGS,
     saveEvent: async (event) => {
       saved.push(event);
     },

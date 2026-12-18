@@ -8,6 +8,7 @@ import type { ExtractionJobDeps } from '../../src/platform/offscreen/run-job';
 import { LlamaCppProvider } from '../../src/platform/inference/llama-cpp';
 import { PhobertTaskFilter } from '../../src/platform/inference/phobert-filter';
 import { DEFAULT_FILTER_SETTINGS } from '../../src/platform/storage/filter-settings';
+import { DEFAULT_PROFILE_LINK_SETTINGS } from '../../src/platform/storage/profile-link-settings';
 import { DEFAULT_LLM_SETTINGS } from '../../src/platform/storage/settings';
 import type { Event as AppEvent, FilterSettings, NormalizedDocument } from '../../src/shared/contracts';
 
@@ -135,6 +136,7 @@ describeLive('LIVE CHROME ACCEPTANCE: C0 Default và 2 Fixture HTML', () => {
         temperature: 0.1,
       }),
       loadFilterSettings: async () => options.filterSettings ?? DEFAULT_FILTER_SETTINGS,
+      loadProfileLinkSettings: async () => DEFAULT_PROFILE_LINK_SETTINGS,
       saveEvent: async (event) => {
         savedEvents.push(event);
       },

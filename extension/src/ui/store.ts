@@ -7,6 +7,7 @@ import type {
   LlmSettings,
   NormalizedDocument,
   Profile,
+  ProfileLinkSettings,
 } from '../shared/contracts';
 import type { EventFilter, EventSortMode } from '../core/events';
 import type { FormErrors } from '../core/forms';
@@ -17,6 +18,10 @@ import {
   DEFAULT_FILTER_SETTINGS,
   loadFilterSettings,
 } from '../platform/storage/filter-settings';
+import {
+  DEFAULT_PROFILE_LINK_SETTINGS,
+  loadProfileLinkSettings,
+} from '../platform/storage/profile-link-settings';
 
 /** Store pub/sub tối giản — không dùng Redux/Zustand. */
 export function createStore<T>(initial: T) {
@@ -147,6 +152,8 @@ export interface ExtractionSummary {
   filterConfidence: number | null;
   filterLatencyMs: number;
   filterNote: string | null;
+  /** Ghi chú khi liên kết hồ sơ bằng AI phải fallback về thuật toán cơ bản. */
+  profileLinkNote?: string | null;
 }
 
 export interface ExportDialogState {
@@ -191,6 +198,8 @@ export interface AppState {
   llm: LlmSettings;
   /** Cấu hình bước sàng lọc nội dung (Slice F). */
   contentFilter: FilterSettings;
+  /** Cách tự gán hồ sơ cho sự kiện vừa trích (thuật toán cơ bản / LLM / tắt). */
+  profileLink: ProfileLinkSettings;
   /** Người dùng có bật sàng lọc cho lần trích tới hay không (chỉ UI state). */
   filterScreenEnabled: boolean;
   extraction: ExtractionState | null;
@@ -256,6 +265,7 @@ export const store = createStore<AppState>({
   advancedOptionsOpen: false,
   llm: DEFAULT_LLM_SETTINGS,
   contentFilter: DEFAULT_FILTER_SETTINGS,
+  profileLink: DEFAULT_PROFILE_LINK_SETTINGS,
   filterScreenEnabled: true,
   extraction: null,
   lastExtraction: null,
@@ -283,12 +293,13 @@ export function editingProfile(state: AppState): Profile | null {
 
 export async function loadAll(): Promise<void> {
   try {
-    const [documents, profiles, events, llm, contentFilter] = await Promise.all([
+    const [documents, profiles, events, llm, contentFilter, profileLink] = await Promise.all([
       listDocuments(),
       listProfiles(),
       listEvents(),
       loadLlmSettings(),
       loadFilterSettings(),
+      loadProfileLinkSettings(),
     ]);
     const current = store.get();
     const mergedDocuments = mergeById(documents, current.documents, (doc) => doc.documentId).sort(
@@ -309,6 +320,7 @@ export async function loadAll(): Promise<void> {
       selectedDraftIds: pruneDraftSelectionIds(current.selectedDraftIds, mergedEvents),
       llm,
       contentFilter,
+      profileLink,
       activeDocumentId: activeId,
       overviewProfileId:
         current.overviewProfileId &&

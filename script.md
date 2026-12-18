@@ -177,6 +177,10 @@ Văn bản chính (sau lọc nhiễu) → Sàng lọc PhoBERT (Slice F, chưa tr
            → Validation (thiếu năm? thiếu múi giờ? → đánh dấu "chưa xác định", KHÔNG tự suy diễn)
            → Deduplication (so với sự kiện đã lưu)
            → So khớp hồ sơ người dùng (liên quan đến tôi? nhãn: công vụ/giải trí/cá nhân/kỷ niệm...)
+             — chạy theo cài đặt **"Tự động liên kết hồ sơ"** (tab Cài đặt): **Thuật toán cơ bản**
+             (mặc định — khớp tên/biệt danh/email/từ khoá chạy tức thì), **Mô hình LLM** (1-pass với
+             toàn bộ sự kiện vừa trích + toàn bộ hồ sơ hiện có, dùng đúng AI của trích xuất; lỗi thì
+             tự quay về thuật toán cơ bản kèm ghi chú) hoặc **Tắt** (người dùng tự gắn khi duyệt).
 ```
 
 **Luồng thay thế:**

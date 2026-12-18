@@ -20,6 +20,7 @@ import type { InferenceProvider, InferenceRequest } from '../../src/core/ports/i
 import { runExtractionJob } from '../../src/platform/offscreen/run-job';
 import type { ExtractionJobDeps } from '../../src/platform/offscreen/run-job';
 import { DEFAULT_FILTER_SETTINGS } from '../../src/platform/storage/filter-settings';
+import { DEFAULT_PROFILE_LINK_SETTINGS } from '../../src/platform/storage/profile-link-settings';
 import { FILTER_FAIL_OPEN_NOTE, FILTER_REPORT_NOTE } from '../../src/shared/constants';
 import { LlmSettingsSchema } from '../../src/shared/contracts';
 import type {
@@ -121,6 +122,7 @@ function createJobHarness(options: {
     listEvents: async () => [],
     loadLlmSettings: async () => llmSettings,
     loadFilterSettings: async () => filterSettings,
+    loadProfileLinkSettings: async () => DEFAULT_PROFILE_LINK_SETTINGS,
     saveEvent: async (event) => {
       saved.push(event);
     },

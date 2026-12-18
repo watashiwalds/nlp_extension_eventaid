@@ -104,7 +104,7 @@ Tài liệu này liệt kê các chức năng theo **kế hoạch chính thức*
 | C6 | Chuẩn hoá ngày giờ tiếng Việt ("8h tối mai", "thứ 3 tuần sau") | 🟡 | Hỗ trợ `d/m/yyyy`, `d-m-yyyy`, `yyyy-mm-dd`, "ngày d tháng m năm yyyy"; thiếu năm/giờ → `uncertain`, không bịa. Chưa phủ hết "8h tối mai" |
 | C7 | Validate kết quả và gắn `validation.uncertain[]`, không bịa dữ liệu | 🟡 | Đã validate output model + đối chiếu ngày với nguồn, giữ `DateTimeRef.date`; vẫn cần đo chất lượng trên bộ mẫu (Slice E) |
 | C8 | Dedup + merge sự kiện trùng từ nhiều nguồn | 🟡 | Có dedup candidate trong lần chạy + với sự kiện cũ; **chưa có gợi ý/gộp paraphrase** (Slice D) |
-| C9 | So khớp hồ sơ tự động theo tên/biệt danh/từ khoá | ✅ | `profile-match.ts` chạy sau normalize, event-first; người dùng vẫn sửa được |
+| C9 | So khớp hồ sơ tự động theo tên/biệt danh/từ khoá | ✅ | `profile-match.ts` chạy sau normalize, event-first; người dùng vẫn sửa được. Cài đặt "Tự động liên kết hồ sơ" thêm chế độ **Mô hình LLM** (1-pass, `profile-link.ts`, fallback về thuật toán cơ bản khi lỗi) và **Tắt**; mặc định giữ thuật toán cơ bản |
 | C10 | Chunking văn bản dài + merge kết quả từng đoạn | ✅ | `chunk.ts` + `pipeline.ts`; `maxChunks × chunkChars`, báo khi cắt |
 | C11 | Phòng chống prompt injection từ nội dung tài liệu | 🟡 | Prompt coi `<document>` là dữ liệu và output vẫn qua Zod; chưa có red-team/đo prompt injection |
 

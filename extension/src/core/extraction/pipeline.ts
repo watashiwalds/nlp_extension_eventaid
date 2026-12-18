@@ -1,4 +1,4 @@
-import type { EventCandidate, NormalizedDocument, Profile } from '../../shared/contracts';
+import type { EventCandidate, NormalizedDocument, Profile, ProfileLinkMode } from '../../shared/contracts';
 import { newId } from '../ids';
 import { InferenceError } from '../ports/inference';
 import type { InferenceProvider } from '../ports/inference';
@@ -6,6 +6,7 @@ import { chunkText } from './chunk';
 import { dedupeCandidates } from './dedup';
 import { normalizeEvents } from './normalize';
 import { attachProfiles } from './profile-match';
+import { linkProfilesWithLlm } from './profile-link';
 import { buildPrompt, DEFAULT_TIMEZONE, RETRY_SUFFIX } from './prompt';
 import { parseRawExtraction } from './schema';
 import type { CandidateRunMeta, DedupInput } from './types';
@@ -42,6 +43,12 @@ export interface ExtractRequest {
   signal?: AbortSignal;
   /** Sự kiện đã có trong DB, để không sinh trùng khi quét lại. */
   existing?: DedupInput[];
+  /**
+   * Chế độ tự liên kết hồ sơ; mặc định `'basic'` giữ đúng hành vi cũ
+   * (gắn theo từng chunk trước khử trùng). `'llm'` hoãn việc gắn tới sau khử
+   * trùng rồi chạy 1-pass; `'off'` bỏ trống `relatedProfiles`.
+   */
+  profileLinking?: ProfileLinkMode;
   onProgress?: (progress: ExtractionProgress) => void;
 }
 
@@ -60,6 +67,10 @@ export interface ExtractionOutcome {
   truncated: boolean;
   totalChars: number;
   latencyMs: number;
+  /** Ghi chú khi chế độ `llm` phải fallback về thuật toán cơ bản. */
+  profileLinkNote: string | null;
+  /** Thời gian lần gọi liên kết hồ sơ (để đo riêng khỏi `latencyMs`). */
+  profileLinkLatencyMs: number;
 }
 
 function assertNotAborted(signal: AbortSignal | undefined): void {
@@ -69,6 +80,7 @@ function assertNotAborted(signal: AbortSignal | undefined): void {
 export async function extractEvents(request: ExtractRequest): Promise<ExtractionOutcome> {
   const now = request.now ?? new Date();
   const timezone = request.timezone ?? DEFAULT_TIMEZONE;
+  const linking = request.profileLinking ?? 'basic';
   const { chunks, truncated, totalChars } = chunkText(request.document.text, {
     chunkChars: request.settings.chunkChars,
     maxChunks: request.settings.maxChunks,
@@ -124,13 +136,17 @@ export async function extractEvents(request: ExtractRequest): Promise<Extraction
       chunkCount: chunks.length,
       latencyMs: result.latencyMs,
     };
-    const candidates = normalizeEvents(parsed.value.events, {
+    const normalized = normalizeEvents(parsed.value.events, {
       now,
       timezone,
       sourceText: chunk.text,
-    }).map((candidate) =>
-      attachProfiles(candidate, request.profiles, request.document.title),
-    );
+    });
+    const candidates =
+      linking === 'basic'
+        ? normalized.map((candidate) =>
+            attachProfiles(candidate, request.profiles, request.document.title),
+          )
+        : normalized;
     for (const candidate of candidates) collected.push({ candidate, run });
   }
 
@@ -140,14 +156,45 @@ export async function extractEvents(request: ExtractRequest): Promise<Extraction
   );
   const duplicateSet = new Set(deduped.duplicates);
 
+  let items = collected.filter((item) => !duplicateSet.has(item.candidate));
+  let profileLinkNote: string | null = null;
+  let profileLinkLatencyMs = 0;
+
+  // Liên kết hồ sơ bằng LLM chạy SAU khử trùng để không tốn token cho bản trùng.
+  if (linking === 'llm' && items.length > 0 && request.profiles.length > 0) {
+    assertNotAborted(request.signal);
+    request.onProgress?.({
+      stage: 'Đang liên kết hồ sơ…',
+      chunkIndex: chunks.length,
+      chunkCount: chunks.length,
+    });
+    const linked = await linkProfilesWithLlm({
+      candidates: items.map((item) => item.candidate),
+      profiles: request.profiles,
+      documentTitle: request.document.title,
+      provider: request.provider,
+      maxTokens: request.settings.maxTokens,
+      temperature: request.settings.temperature,
+      signal: request.signal,
+    });
+    items = items.map((item, index) => ({
+      ...item,
+      candidate: linked.candidates[index] ?? item.candidate,
+    }));
+    profileLinkNote = linked.note;
+    profileLinkLatencyMs = linked.latencyMs;
+  }
+
   return {
     runId,
-    items: collected.filter((item) => !duplicateSet.has(item.candidate)),
+    items,
     duplicates: deduped.duplicates,
     duplicateEventIds: deduped.duplicateMatchedEventIds ?? [],
     chunkCount: chunks.length,
     truncated,
     totalChars,
     latencyMs,
+    profileLinkNote,
+    profileLinkLatencyMs,
   };
 }

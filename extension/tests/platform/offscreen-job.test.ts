@@ -5,6 +5,7 @@ import { makeEvent } from '../../src/core/events';
 import type { ExtractionProgress } from '../../src/core/extraction/pipeline';
 import { runExtractionJob } from '../../src/platform/offscreen/run-job';
 import { DEFAULT_FILTER_SETTINGS } from '../../src/platform/storage/filter-settings';
+import { DEFAULT_PROFILE_LINK_SETTINGS } from '../../src/platform/storage/profile-link-settings';
 import { LlmSettingsSchema } from '../../src/shared/contracts';
 import type { Event, LlmSettings, NormalizedDocument, Profile } from '../../src/shared/contracts';
 
@@ -49,6 +50,7 @@ function deps(overrides: {
     loadLlmSettings: async () => overrides.settings ?? settings,
     // Các ca ở file này không đo bước sàng lọc: tắt hẳn để giữ hành vi cũ.
     loadFilterSettings: async () => ({ ...DEFAULT_FILTER_SETTINGS, mode: 'off' }),
+    loadProfileLinkSettings: async () => DEFAULT_PROFILE_LINK_SETTINGS,
     createFilter: () => new MockContentFilter(),
     createProvider:
       overrides.createProvider ??

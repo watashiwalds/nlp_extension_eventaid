@@ -91,6 +91,7 @@ export function donePatch(message: Extract<RuntimeMessage, { type: 'JOB_DONE' }>
     filterConfidence: message.filterConfidence,
     filterLatencyMs: message.filterLatencyMs,
     filterNote: message.filterNote,
+    profileLinkNote: message.profileLinkNote,
     error: null,
   };
 }

@@ -202,6 +202,21 @@ bấm **Kiểm tra kết nối** (phải hiện model + `device`). Với các ca
       lọc; không có host remote.
 - [ ] Tắt dịch vụ → không có request nền lặp lại.
 
+## 10. Tự động liên kết hồ sơ — 3 chế độ, có code + test tự động, chờ chạy Chrome
+
+- [ ] Tab **Cài đặt** thấy card **"Tự động liên kết hồ sơ"** với 3 lựa chọn radio; mặc định chọn
+      **Thuật toán cơ bản**.
+- [ ] Chế độ **Thuật toán cơ bản** (mặc định): trích một trang có tên người trong hồ sơ → sự kiện
+      nháp gắn đúng hồ sơ như trước (hành vi cũ không đổi).
+- [ ] Chế độ **Mô hình LLM**: đổi chế độ, Lưu, trích lại → sự kiện được gán hồ sơ theo AI; tiến
+      trình có bước "Đang liên kết hồ sơ…". So với thuật toán cơ bản, các trường hợp chỉ gợi ý
+      bằng từ khoá yếu được xử lý hợp lý hơn.
+- [ ] Chế độ **Mô hình LLM** + AI lỗi (tắt `llama-server` sau khi job bắt đầu) → thông báo hoàn tất
+      kèm ghi chú "đã dùng thuật toán cơ bản", sự kiện vẫn được gán theo thuật toán cố định.
+- [ ] Chế độ **Tắt**: trích lại → sự kiện nháp không gán hồ sơ nào; mở chi tiết sự kiện → tự tick
+      hồ sơ thủ công được.
+- [ ] Với nguồn **vùng chọn / dán tay**: 3 chế độ áp dụng như trang web (không bị loại riêng).
+
 ---
 
 # VẤN ĐỀ

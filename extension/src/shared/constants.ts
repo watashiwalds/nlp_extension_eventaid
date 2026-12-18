@@ -5,6 +5,7 @@ import type {
   FilterDecision,
   FilterMode,
   Label,
+  ProfileLinkMode,
   SourceKind,
 } from './contracts';
 
@@ -135,3 +136,14 @@ export const FILTER_REPORT_NOTE = 'Chế độ phân tích: vẫn gửi toàn v�
 
 /** Kết luận khi tài liệu rỗng hoặc quá ngắn để kết luận. */
 export const FILTER_EMPTY_NOTE = 'Kiểm tra nhanh không thấy nội dung lịch trình nào. Bạn vẫn có thể phân tích toàn bộ nếu cần.';
+
+/* ------------------ tự động liên kết hồ sơ sau khi trích ------------------ */
+
+/** Khoá cài đặt liên kết hồ sơ trong object store `settings`. */
+export const PROFILE_LINK_SETTINGS_KEY = 'profileLink';
+
+export const PROFILE_LINK_MODE_TEXT: Record<ProfileLinkMode, string> = {
+  basic: 'Thuật toán cơ bản',
+  llm: 'Mô hình LLM',
+  off: 'Tắt',
+};

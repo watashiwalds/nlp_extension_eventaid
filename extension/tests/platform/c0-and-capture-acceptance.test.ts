@@ -8,6 +8,7 @@ import type { ExtractionJobDeps } from '../../src/platform/offscreen/run-job';
 import { extractEventsAction } from '../../src/ui/actions/extract';
 import { store } from '../../src/ui/store';
 import { DEFAULT_FILTER_SETTINGS } from '../../src/platform/storage/filter-settings';
+import { DEFAULT_PROFILE_LINK_SETTINGS } from '../../src/platform/storage/profile-link-settings';
 import { DEFAULT_LLM_SETTINGS } from '../../src/platform/storage/settings';
 import type { FilterSettings, NormalizedDocument } from '../../src/shared/contracts';
 import { MockContentFilter, mockAnalysis } from '../../src/core/extraction/mock-filter';
@@ -240,6 +241,7 @@ describe('Nghiệm thu C0 mặc định trên 3 nguồn đầu vào (Spy / Trace
       listEvents: async () => [],
       loadLlmSettings: async () => DEFAULT_LLM_SETTINGS,
       loadFilterSettings: async () => options.filterSettings ?? DEFAULT_FILTER_SETTINGS,
+      loadProfileLinkSettings: async () => DEFAULT_PROFILE_LINK_SETTINGS,
       saveEvent: async () => {},
       createProvider: () => mockProvider,
       createFilter: () => ({

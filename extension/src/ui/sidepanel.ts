@@ -382,8 +382,9 @@ function handleSubmit(event: SubmitEvent): void {
     void actions.saveProfileFromForm(form);
     return;
   }
-  if (form.id === 'llm-settings-form' || form.id === 'filter-settings-form') {
-    submitSettingsForm(form);
+  // `submitSettingsForm` tự nhận diện form Cài đặt (LLM + sàng lọc + liên kết hồ sơ);
+  // thêm form mới chỉ cần sửa `settings-wiring.ts`.
+  if (submitSettingsForm(form)) {
     return;
   }
   if (form.id === 'filter-form') {

@@ -19,6 +19,7 @@ import {
 } from '../components';
 import { formatCharCount } from '../format';
 import { filterSettingsCard } from './filter-settings';
+import { profileLinkSettingsCard } from './profile-link-settings';
 
 function formatConsentTime(iso: string): string {
   const date = new Date(iso);
@@ -220,6 +221,8 @@ export function settingsView(state: AppState): string {
     ${providerChoices(state.llm)}
 
     ${filterSettingsCard(state.contentFilter)}
+
+    ${profileLinkSettingsCard(state.profileLink)}
 
     <section class="card">
       ${sectionHeader('Dữ liệu cục bộ')}

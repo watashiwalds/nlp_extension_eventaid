@@ -7,6 +7,7 @@ import { createInferenceProvider } from '../inference/factory';
 import { PhobertTaskFilter } from '../inference/phobert-filter';
 import { getDocument, listEvents, listProfiles, saveEvent } from '../storage/db';
 import { loadFilterSettings } from '../storage/filter-settings';
+import { loadProfileLinkSettings } from '../storage/profile-link-settings';
 import { loadLlmSettings } from '../storage/settings';
 import { runExtractionJob } from './run-job';
 
@@ -49,6 +50,7 @@ async function start(jobId: string, documentId: string, filterRunMode?: FilterRu
         listEvents,
         loadLlmSettings,
         loadFilterSettings,
+        loadProfileLinkSettings,
         saveEvent,
         now: () => new Date(),
         createProvider: createInferenceProvider,

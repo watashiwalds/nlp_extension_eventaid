@@ -75,6 +75,7 @@ export const RuntimeMessageSchema = z.union([
     filterConfidence: z.number().min(0).max(1).nullable().default(null),
     filterLatencyMs: z.number().int().nonnegative().default(0),
     filterNote: z.string().nullable().default(null),
+    profileLinkNote: z.string().nullable().default(null),
   }),
   z.object({
     to: z.literal('background'),
