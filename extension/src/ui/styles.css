@@ -3348,3 +3348,57 @@ input[type='datetime-local'] {
 }
 .form-input:focus { border-color: var(--accent); }
 .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+/* Ô ngày dd/mm/yyyy + nút mở lịch chọn ngày của trình duyệt */
+.date-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.date-input[hidden] {
+  display: none;
+}
+.date-input .form-input {
+  width: 100%;
+  padding-right: 32px;
+}
+.date-input__toggle {
+  position: absolute;
+  right: 3px;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.date-input__toggle:hover {
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
+.date-input__toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+/* Lịch gốc của trình duyệt: ẩn khỏi giao diện nhưng vẫn giữ layout box để showPicker() hoạt động */
+.date-input__native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  border: 0;
+  padding: 0;
+}
+.date-input--sm {
+  flex: 0 1 auto;
+}
+.date-input--sm .input--sm {
+  width: 104px;
+  padding-right: 26px;
+}

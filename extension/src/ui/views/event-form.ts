@@ -1,9 +1,23 @@
 import { LABEL_TEXT } from '../../shared/constants';
 import { LABELS } from '../../shared/contracts';
+import { formatDateDmy } from '../../core/dates';
 import { editingEvent } from '../store';
 import type { AppState } from '../store';
 import { escapeAttr, escapeHtml, icon } from '../components';
 import { formatCharCount, shorten } from '../format';
+
+/**
+ * Ô ngày dd/mm/yyyy (đồng bộ với định dạng hiển thị) + nút mở lịch chọn ngày
+ * của trình duyệt. Ô `<input type="date">` gốc ẩn đi nhưng vẫn giữ layout box
+ * để `showPicker()` hoạt động.
+ */
+function dateInputGroup(id: string, name: string, value: string, pickerLabel: string): string {
+  return `<div class="date-input">
+    <input class="form-input" id="${id}" name="${name}" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="dd/mm/yyyy" value="${escapeAttr(formatDateDmy(value))}">
+    <button type="button" class="date-input__toggle" data-action="open-date-picker" title="${escapeAttr(pickerLabel)}" aria-label="${escapeAttr(pickerLabel)}">${icon('calendar')}</button>
+    <input class="date-input__native" type="date" tabindex="-1" aria-hidden="true">
+  </div>`;
+}
 
 function errorSummary(errors: Record<string, string>): string {
   if (!errors.form) return '';
@@ -75,7 +89,7 @@ export function eventFormView(state: AppState): string {
         <div class="form-grid-2">
           <div class="form-field ${errors.start ? 'field--error' : ''}">
             <label class="form-label" for="event-start-date">Ngày bắt đầu</label>
-            <input class="form-input" id="event-start-date" name="startDate" type="date" value="${escapeAttr(values.startDate)}">
+            ${dateInputGroup('event-start-date', 'startDate', values.startDate, 'Chọn ngày bắt đầu')}
           </div>
           <div class="form-field ${errors.start ? 'field--error' : ''}">
             <label class="form-label" for="event-start-time">Giờ bắt đầu</label>
@@ -115,7 +129,7 @@ export function eventFormView(state: AppState): string {
           <div class="form-grid-2">
             <div class="form-field ${errors.end ? 'field--error' : ''}">
               <label class="form-label" for="event-end-date">Ngày kết thúc</label>
-              <input class="form-input" id="event-end-date" name="endDate" type="date" value="${escapeAttr(values.endDate)}">
+              ${dateInputGroup('event-end-date', 'endDate', values.endDate, 'Chọn ngày kết thúc')}
             </div>
             <div class="form-field ${errors.end ? 'field--error' : ''}">
               <label class="form-label" for="event-end-time">Giờ kết thúc</label>

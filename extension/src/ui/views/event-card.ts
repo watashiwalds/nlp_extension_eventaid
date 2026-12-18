@@ -11,7 +11,7 @@ import {
   nextStatusOptions,
 } from '../../core/events';
 import type { EventDisplayKind } from '../../core/events';
-import { formatDate, formatDateTimeLong, formatDuration, relativeDayLabel } from '../../core/dates';
+import { formatDate, formatDateDmy, formatDateTimeLong, formatDuration, relativeDayLabel } from '../../core/dates';
 import { DUPLICATE_REASON_TEXT, isSummaryRedundant } from '../../core/extraction/similar';
 import type { DuplicateSuggestion } from '../../core/extraction/similar';
 import type { AppState } from '../store';
@@ -260,7 +260,11 @@ function quickTimePopover(event: Event): string {
   return `<div class="popover" id="quick-time-${idAttr}">
     <div class="time-chips">${presets}</div>
     <div class="quick-custom-row">
-      <input type="date" name="quickDate" class="input input--sm" value="${escapeAttr(event.start.date ?? todayIso)}" ${hasDate ? 'hidden' : ''}>
+      <div class="date-input date-input--sm" ${hasDate ? 'hidden' : ''}>
+        <input type="text" name="quickDate" class="input input--sm" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="dd/mm/yyyy" value="${escapeAttr(formatDateDmy(event.start.date ?? todayIso))}">
+        <button type="button" class="date-input__toggle" data-action="open-date-picker" title="Chọn ngày" aria-label="Chọn ngày">${icon('calendar', 13)}</button>
+        <input class="date-input__native" type="date" tabindex="-1" aria-hidden="true">
+      </div>
       <input type="time" name="quickTime" class="input input--sm" value="09:00">
       <button type="button" class="btn btn--small btn--primary" data-action="apply-custom-datetime" data-id="${idAttr}">Áp dụng</button>
     </div>

@@ -1,7 +1,7 @@
 import type { EventStatus, SourceRef } from '../../shared/contracts';
 import { buildGoogleCalendarUrl, checkCalendarExport } from '../../core/calendar-export';
 import { buildEventFromForm } from '../../core/forms';
-import { joinDateTimeLocal, splitDateTimeLocal } from '../../core/dates';
+import { joinDateTimeLocal, parseDateDmy, splitDateTimeLocal } from '../../core/dates';
 import { setEventStatus } from '../../core/events';
 import { pruneDraftSelectionIds } from '../../core/event-review';
 import { deleteEvent, listEvents, saveEvent } from '../../platform/storage/db';
@@ -83,15 +83,20 @@ export async function saveEventFromForm(form: HTMLFormElement): Promise<void> {
   const state = store.get();
   const formData = new FormData(form);
   const attachInput = form.elements.namedItem('attachSource');
-  const start = joinDateTimeLocal(valueOf(form, 'startDate'), valueOf(form, 'startTime'));
-  const end = joinDateTimeLocal(valueOf(form, 'endDate'), valueOf(form, 'endTime'));
+  // Ô ngày nhận dd/mm/yyyy (hoặc ISO); đổi về ISO trước khi ghép với giờ.
+  const startRaw = valueOf(form, 'startDate');
+  const endRaw = valueOf(form, 'endDate');
+  const startDateIso = parseDateDmy(startRaw);
+  const endDateIso = parseDateDmy(endRaw);
+  const start = joinDateTimeLocal(startDateIso ?? '', valueOf(form, 'startTime'));
+  const end = joinDateTimeLocal(endDateIso ?? '', valueOf(form, 'endTime'));
   const draft: EventDraft = {
     title: valueOf(form, 'title'),
     label: valueOf(form, 'label'),
     tags: valueOf(form, 'tags'),
-    startDate: valueOf(form, 'startDate'),
+    startDate: startRaw,
     startTime: valueOf(form, 'startTime'),
-    endDate: valueOf(form, 'endDate'),
+    endDate: endRaw,
     endTime: valueOf(form, 'endTime'),
     duration: valueOf(form, 'duration'),
     summary: valueOf(form, 'summary'),
@@ -100,8 +105,16 @@ export async function saveEventFromForm(form: HTMLFormElement): Promise<void> {
   };
 
   const dateErrors: Record<string, string> = {};
-  if (start.error) dateErrors.start = start.error;
-  if (end.error) dateErrors.end = end.error;
+  if (startRaw.trim() && !startDateIso) {
+    dateErrors.start = 'Ngày bắt đầu không hợp lệ (dd/mm/yyyy)';
+  } else if (start.error) {
+    dateErrors.start = start.error;
+  }
+  if (endRaw.trim() && !endDateIso) {
+    dateErrors.end = 'Ngày kết thúc không hợp lệ (dd/mm/yyyy)';
+  } else if (end.error) {
+    dateErrors.end = end.error;
+  }
   if (Object.keys(dateErrors).length > 0) {
     store.set((current) => ({
       ...current,

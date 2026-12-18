@@ -4,8 +4,10 @@ import {
   durationMinutes,
   formatDate,
   formatDateTimeLong,
+  formatDateDmy,
   formatDuration,
   joinDateTimeLocal,
+  parseDateDmy,
   parseLocalDateTime,
   relativeLabel,
   splitDateTimeLocal,
@@ -83,5 +85,25 @@ describe('dates', () => {
     expect(joinDateTimeLocal('', '09:30').error).toBe('Cần nhập ngày');
     expect(joinDateTimeLocal('2026-11-31', '09:30').error).toBe('Ngày hoặc giờ không hợp lệ');
     expect(joinDateTimeLocal('2026-11-02', '99:99').error).toBe('Ngày hoặc giờ không hợp lệ');
+  });
+
+  it('formatDateDmy hiển thị dd/mm/yyyy và giữ nguyên bản nháp không phải ISO', () => {
+    expect(formatDateDmy('2026-12-25')).toBe('25/12/2026');
+    expect(formatDateDmy('2026-01-05')).toBe('05/01/2026');
+    expect(formatDateDmy('')).toBe('');
+    expect(formatDateDmy('31/02/2026')).toBe('31/02/2026');
+    expect(formatDateDmy('2/11')).toBe('2/11');
+  });
+
+  it('parseDateDmy đọc dd/mm/yyyy và từ chối giá trị không có thật', () => {
+    expect(parseDateDmy('25/12/2026')).toBe('2026-12-25');
+    expect(parseDateDmy('5/1/2026')).toBe('2026-01-05');
+    expect(parseDateDmy(' 02/11/2026 ')).toBe('2026-11-02');
+    expect(parseDateDmy('2026-11-02')).toBe('2026-11-02');
+    expect(parseDateDmy('31/02/2026')).toBeNull();
+    expect(parseDateDmy('12/31/2026')).toBeNull();
+    expect(parseDateDmy('25/12/26')).toBeNull();
+    expect(parseDateDmy('abc')).toBeNull();
+    expect(parseDateDmy('')).toBeNull();
   });
 });

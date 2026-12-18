@@ -38,6 +38,24 @@ export function isValidDateOnly(value: string): boolean {
   return parseDateOnly(value) !== null;
 }
 
+/** Ô nhập ngày hiển thị `DD/MM/YYYY`; nhận `YYYY-MM-DD`, chuỗi khác trả nguyên văn (bản nháp đang gõ). */
+export function formatDateDmy(value: string): string {
+  const date = parseDateOnly(value);
+  if (!date) return value;
+  return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()}`;
+}
+
+/** Ô nhập ngày `DD/MM/YYYY` (chấp nhận cả `YYYY-MM-DD`) → `YYYY-MM-DD`; null nếu không đọc được. */
+export function parseDateDmy(value: string): string | null {
+  const text = value.trim();
+  if (!text) return null;
+  if (isValidDateOnly(text)) return text;
+  const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(text);
+  if (!match) return null;
+  const iso = `${match[3]}-${pad(Number(match[2]))}-${pad(Number(match[1]))}`;
+  return parseDateOnly(iso) ? iso : null;
+}
+
 export function toDateOnly(date: Date): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }

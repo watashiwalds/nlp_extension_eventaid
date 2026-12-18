@@ -1,8 +1,9 @@
 import { EXTRACTION_JOB_KEY, PENDING_CAPTURE_KEY, PENDING_OPEN_KEY } from '../shared/constants';
 import type { EventStatus } from '../shared/contracts';
+import { formatDateDmy, parseDateDmy, toDateOnly } from '../core/dates';
 import { parseStoredJob } from '../platform/background/jobs';
 import { refreshTabReadState, requestWebReadPermissionIfNeeded } from '../platform/permissions';
-import { activeDocument, hideToast, loadAll, store } from './store';
+import { activeDocument, hideToast, loadAll, showToast, store } from './store';
 import { acceptConfirm, closeConfirm, secondaryConfirm } from './actions/confirm';
 import type { Tab } from './store';
 import { renderApp } from './render';
@@ -126,9 +127,14 @@ function handleClick(event: MouseEvent): void {
     case 'apply-custom-datetime': {
       if (!id) break;
       const pop = root.querySelector(`#quick-time-${CSS.escape(id)}`);
-      const dateInput = pop?.querySelector<HTMLInputElement>('input[name="quickDate"]')?.value ?? '';
+      const dateRaw = pop?.querySelector<HTMLInputElement>('input[name="quickDate"]')?.value ?? '';
       const timeInput = pop?.querySelector<HTMLInputElement>('input[name="quickTime"]')?.value ?? '';
-      if (dateInput) void actions.setQuickStartDateTimeAction(id, dateInput, timeInput || null);
+      const dateIso = parseDateDmy(dateRaw);
+      if (dateRaw.trim() && !dateIso) {
+        showToast('error', 'Ngày không hợp lệ. Hãy nhập theo định dạng dd/mm/yyyy.');
+        break;
+      }
+      if (dateIso) void actions.setQuickStartDateTimeAction(id, dateIso, timeInput || null);
       break;
     }
     case 'edit-title-inline': {
@@ -259,13 +265,27 @@ function handleClick(event: MouseEvent): void {
       if (trigger.dataset.backdrop === 'true' && target !== trigger) break;
       actions.closeEventForm();
       break;
+    case 'open-date-picker': {
+      const field = trigger.closest('.date-input');
+      const native = field?.querySelector<HTMLInputElement>('input[type="date"]');
+      if (!native) break;
+      const text = field?.querySelector<HTMLInputElement>('input[type="text"]');
+      // Lấy ngày đã nhập để lịch mở đúng tháng; nhập sai/rỗng thì để lịch mở ở hôm nay.
+      native.value = parseDateDmy(text?.value ?? '') ?? '';
+      try {
+        native.showPicker();
+      } catch {
+        text?.focus(); // trình duyệt chặn showPicker — người dùng gõ trực tiếp dd/mm/yyyy
+      }
+      break;
+    }
     case 'quick-fill-start-date': {
       const offset = Number(trigger.dataset.offset ?? '0');
       const d = new Date();
       d.setDate(d.getDate() + (Number.isFinite(offset) ? offset : 0));
-      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const iso = toDateOnly(d);
       const dateInput = root.querySelector<HTMLInputElement>('#event-start-date');
-      if (dateInput) dateInput.value = iso;
+      if (dateInput) dateInput.value = formatDateDmy(iso);
       store.setSilent((current) => ({
         ...current,
         eventForm: {
@@ -375,6 +395,11 @@ function handleChange(event: Event): void {
   const target = event.target;
   if (!(target instanceof HTMLInputElement || target instanceof HTMLSelectElement)) return;
 
+  if (target instanceof HTMLInputElement && target.classList.contains('date-input__native')) {
+    applyNativeDatePick(target);
+    return;
+  }
+
   if (target instanceof HTMLInputElement && target.id === 'import-file') {
     const file = target.files?.[0];
     target.value = '';
@@ -412,6 +437,27 @@ function handleChange(event: Event): void {
 
   const filterForm = target.closest<HTMLFormElement>('#filter-form');
   if (filterForm) actions.applyFilterFromForm(filterForm);
+}
+
+/**
+ * Ngày chọn từ lịch gốc: điền vào ô văn bản theo dd/mm/yyyy; nếu là ô của
+ * form sự kiện thì đồng bộ luôn giá trị ISO vào store (như chip Hôm nay/Ngày mai)
+ * để lần render lại không mất lựa chọn.
+ */
+function applyNativeDatePick(native: HTMLInputElement): void {
+  if (!native.value) return;
+  const field = native.closest('.date-input');
+  const text = field?.querySelector<HTMLInputElement>('input[type="text"]');
+  if (!text) return;
+  text.value = formatDateDmy(native.value);
+  if (!native.closest('#event-form')) return;
+  store.setSilent((current) => ({
+    ...current,
+    eventForm: {
+      ...current.eventForm,
+      values: { ...current.eventForm.values, [text.name]: native.value },
+    },
+  }));
 }
 
 function closeAllPopovers(): void {
