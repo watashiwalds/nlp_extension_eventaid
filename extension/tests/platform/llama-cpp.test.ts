@@ -122,14 +122,34 @@ describe('LlamaCppProvider.run', () => {
     });
   });
 
-  it('để trống model thì không gửi trường model, dùng model máy chủ đang nạp', async () => {
-    const fetchMock = vi.fn().mockResolvedValue(completion('{"events":[]}'));
+  it('để trống model thì tự dò từ /v1/models và gửi đúng model đã dò', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse({ data: [{ id: 'prismml/bonsai2-9b' }] }))
+      .mockResolvedValueOnce(completion('{"events":[]}'));
     vi.stubGlobal('fetch', fetchMock);
 
-    await provider({ model: '' }).run(request);
+    const result = await provider({ model: '' }).run(request);
 
-    const body = JSON.parse(String((fetchMock.mock.calls[0]?.[1] as RequestInit).body));
-    expect(body).not.toHaveProperty('model');
+    // Lần 1: dò model; lần 2: gọi completion với model vừa dò. Build llama-server
+    // mới (b12218) trả 400 "model name is missing" nếu thiếu trường model.
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls[0]?.[0]).toBe('http://127.0.0.1:8080/v1/models');
+    const body = JSON.parse(String((fetchMock.mock.calls[1]?.[1] as RequestInit).body));
+    expect(body.model).toBe('prismml/bonsai2-9b');
+    expect(result.model).toBe('qwen-test'); // tên server echo lại trong phản hồi
+  });
+
+  it('không dò được model thì báo lỗi rõ ràng thay vì gửi request thiếu model', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ data: [] }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(provider({ model: '' }).run(request)).rejects.toMatchObject({
+      kind: 'http',
+      message: expect.stringContaining('Tên model'),
+    });
+    // Chỉ gọi /v1/models; không gửi POST /v1/chat/completions chắc chắn 400.
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it('build từ chối schema thì lùi dần OpenAI → schema trần → json_object', async () => {

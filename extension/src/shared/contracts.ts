@@ -278,11 +278,13 @@ export const LlmSettingsSchema = z.object({
   model: z.string().trim().max(200).default(''),
   /** origin -> ISO thời điểm đồng ý; chỉ dùng cho origin remote. */
   consentByOrigin: z.record(z.string(), z.string().min(1)).default({}),
-  temperature: z.number().min(0).max(1).default(0.1),
-  maxTokens: z.number().int().positive().max(2048).default(1200),
-  timeoutMs: z.number().int().positive().max(180_000).default(120_000),
-  chunkChars: z.number().int().positive().max(8_000).default(5_000),
-  maxChunks: z.number().int().positive().max(20).default(4),
+  // Thông số nâng cao không có trần cứng: mỗi endpoint/model có dải riêng (ví dụ
+  // Gemini nhận temperature tới 2). Chỉ chặn giá trị vô nghĩa (âm, 0).
+  temperature: z.number().min(0).default(0.1),
+  maxTokens: z.number().int().positive().default(1200),
+  timeoutMs: z.number().int().positive().default(120_000),
+  chunkChars: z.number().int().positive().default(5_000),
+  maxChunks: z.number().int().positive().default(4),
 });
 export type LlmSettings = z.infer<typeof LlmSettingsSchema>;
 

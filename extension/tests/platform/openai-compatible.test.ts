@@ -151,13 +151,32 @@ describe('OpenAiCompatibleProvider.run', () => {
     });
   });
 
-  it('để trống model thì không gửi trường model', async () => {
-    const fetchMock = vi.fn().mockResolvedValue(completion('{"events":[]}'));
+  it('để trống model thì tự dò từ /models và gửi đúng model đã dò', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse({ data: [{ id: 'models/gemini-3.8-flash' }] }))
+      .mockResolvedValueOnce(completion('{"events":[]}'));
     vi.stubGlobal('fetch', fetchMock);
 
     await provider({ model: '' }).run(request);
-    const body = JSON.parse(String((fetchMock.mock.calls[0]?.[1] as RequestInit).body));
-    expect(body).not.toHaveProperty('model');
+
+    // Lần 1: dò model; lần 2: gọi completion với model vừa dò (đã bỏ tiền tố models/).
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls[0]?.[0]).toBe('https://example.test/v1/models');
+    const body = JSON.parse(String((fetchMock.mock.calls[1]?.[1] as RequestInit).body));
+    expect(body.model).toBe('gemini-3.8-flash');
+  });
+
+  it('không dò được model thì báo lỗi rõ ràng thay vì gửi request thiếu model', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ data: [] }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(provider({ model: '' }).run(request)).rejects.toMatchObject({
+      kind: 'http',
+      message: expect.stringContaining('Tên model'),
+    });
+    // Chỉ gọi /models; không gửi POST /chat/completions chắc chắn 400.
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it('429/5xx được thử lại đúng một lần', async () => {

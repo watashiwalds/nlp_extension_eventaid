@@ -68,7 +68,8 @@ export class LlamaCppProvider implements InferenceProvider {
   readonly id = 'llama.cpp' as const;
 
   private readonly endpoint: string;
-  private readonly model: string;
+  /** Tên model sẽ gửi trong request; trống = tự dò từ `/v1/models`. */
+  private model: string;
   private readonly apiKey: string;
   private readonly timeoutMs: number;
 
@@ -88,6 +89,9 @@ export class LlamaCppProvider implements InferenceProvider {
       if (response.status === 200) {
         // Đọc tên model thật để UI không phải giả định một model cố định.
         const model = await this.detectModel();
+        // Nhớ model đang nạp khi ô model để trống để request luôn có trường
+        // `model` — build mới (b12218) trả 400 "model name is missing" khi thiếu.
+        if (!this.model && model) this.model = model;
         return model ? { ok: true, model } : { ok: true };
       }
       if (response.status === 503) return { ok: false, reason: 'Máy chủ đang tải model, hãy thử lại sau ít phút.' };
@@ -100,8 +104,27 @@ export class LlamaCppProvider implements InferenceProvider {
     }
   }
 
+  /**
+   * Đảm bảo có tên model trước khi gọi `/v1/chat/completions`. Build llama-server
+   * mới (b12218) trả 400 "model name is missing from the request" khi body thiếu
+   * `model` — khác build cũ chấp nhận dùng model đang nạp. Không dò được ⇒ báo
+   * lỗi rõ ràng thay vì gửi một request chắc chắn 400.
+   */
+  private async ensureModel(): Promise<void> {
+    if (this.model) return;
+    const detected = await this.detectModel();
+    if (!detected) {
+      throw new InferenceError(
+        'http',
+        'Không đọc được tên model đang nạp từ llama-server (/v1/models). Hãy kiểm tra llama-server hoặc nhập “Tên model” trong Cài đặt.',
+      );
+    }
+    this.model = detected;
+  }
+
   async run(request: InferenceRequest): Promise<InferenceResult> {
     const started = Date.now();
+    await this.ensureModel();
     let response = await this.postCompletion(request);
 
     // Build cũ/mới có thể từ chối dạng OpenAI. Hạ cấp dần OpenAI → schema trần →

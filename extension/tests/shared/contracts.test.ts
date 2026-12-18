@@ -130,7 +130,7 @@ describe('hợp đồng lớp trích xuất LLM', () => {
     expect(EventSchema.parse(event).extractionMeta?.provider).toBe('openai-compatible');
   });
 
-  it('LlmSettings điền mặc định và từ chối giá trị ngoài ngưỡng', () => {
+  it('LlmSettings điền mặc định, bỏ trần thông số nâng cao và từ chối giá trị vô nghĩa', () => {
     const settings = LlmSettingsSchema.parse({});
     expect(settings.provider).toBe('local');
     expect(settings.consentByOrigin).toEqual({});
@@ -139,8 +139,13 @@ describe('hợp đồng lớp trích xuất LLM', () => {
     expect(settings.chunkChars).toBe(5000);
     expect(settings.maxChunks).toBe(4);
     expect(() => LlmSettingsSchema.parse({ endpoint: 'không-phải-url' })).toThrow();
-    expect(() => LlmSettingsSchema.parse({ temperature: 2 })).toThrow();
+    // Trần cứng đã bỏ: temperature > 1, token lớn… tuỳ endpoint tự chặn.
+    expect(LlmSettingsSchema.parse({ temperature: 2 }).temperature).toBe(2);
+    expect(LlmSettingsSchema.parse({ maxTokens: 8_192 }).maxTokens).toBe(8_192);
+    expect(LlmSettingsSchema.parse({ maxChunks: 50 }).maxChunks).toBe(50);
+    // Giá trị vô nghĩa (0/âm) vẫn bị chặn.
     expect(() => LlmSettingsSchema.parse({ maxChunks: 0 })).toThrow();
+    expect(() => LlmSettingsSchema.parse({ maxTokens: -1 })).toThrow();
   });
 
   it('ExtractionJob chỉ nhận trạng thái trong enum', () => {

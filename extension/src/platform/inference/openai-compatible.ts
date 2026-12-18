@@ -133,8 +133,40 @@ export class OpenAiCompatibleProvider implements InferenceProvider {
     }
   }
 
+  /**
+   * Đảm bảo có tên model trước khi gọi `/chat/completions`. Khác llama-server,
+   * endpoint chuẩn OpenAI (Gemini, Groq…) không có khái niệm "model đang nạp" và
+   * trả 400 khi body thiếu `model`. Không dò được ⇒ báo lỗi rõ ràng thay vì gửi
+   * một request chắc chắn 400.
+   */
+  private async ensureModel(): Promise<void> {
+    if (this.model) return;
+    try {
+      const response = await this.request(
+        `${this.endpoint}/models`,
+        { method: 'GET' },
+        REMOTE_HEALTH_TIMEOUT_MS,
+      );
+      if (response.ok) {
+        const data = (await response.json().catch(() => null)) as ModelsBody | null;
+        const detected = firstChatModelId(data);
+        if (detected) {
+          this.model = detected;
+          return;
+        }
+      }
+    } catch {
+      // Đi xuống thông báo thống nhất bên dưới; thông điệp mạng không chứa key.
+    }
+    throw new InferenceError(
+      'http',
+      'Endpoint này yêu cầu tên model nhưng không dò được từ /models. Hãy nhập “Tên model” trong Cài đặt.',
+    );
+  }
+
   async run(request: InferenceRequest): Promise<InferenceResult> {
     const started = Date.now();
+    await this.ensureModel();
     let response = await this.postCompletion(request);
 
     // 429/5xx: thử lại đúng một lần, chờ theo Retry-After nhưng tối đa 2 giây.
