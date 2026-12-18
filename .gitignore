@@ -17,3 +17,5 @@ EventAid_Models.zip
 # venv cho skill viết báo cáo
 .venv/
 __pycache__/
+
+learning/
